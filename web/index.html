@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feuria test table</title>
+<style>
+:root {
+  --bg: #f3efe6; --card: #fffdf8; --ink: #24211b; --mute: #6d6658; --line: #dcd4c3; --track: #e8e1d2;
+  --good: #2f7a53; --bad: #b23a25; --acc: #7a5a1e; --now: #f0e3bf;
+  --roots: #5b8a3a; --orbs: #c9962b; --inovta: #3f7fb8; --ambio: #b8456f; --unity: #8a5bb0; --people: #c9643f; --independence: #4c8f8f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171511; --card: #211e18; --ink: #ece5d6; --mute: #a29985; --line: #3a352b; --track: #2e2a22;
+    --good: #6fca9a; --bad: #f08a72; --acc: #e0bd6c; --now: #3d3520;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+h1 { font: 600 22px/1.2 Georgia, serif; margin: 0 auto 0 0; }
+h1 small { font: 400 14px system-ui, sans-serif; color: var(--mute); margin-left: 8px; }
+h2 { font: 600 12px system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 8px; }
+.btn { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; }
+.btn:hover:not(:disabled) { border-color: var(--acc); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.main { background: var(--acc); border-color: var(--acc); color: var(--bg); font-weight: 600; padding: 10px 18px; }
+input[type=number] { font: inherit; width: 110px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--ink); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: 360px 1fr; gap: 12px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+/* briefing */
+.briefing { max-width: 680px; margin: 24px auto; padding: 28px 32px; border-top: 5px solid var(--acc); }
+.briefing h3 { font: 600 28px/1.2 Georgia, serif; margin: 0 0 14px; }
+.briefing p { font: 17px/1.6 Georgia, serif; margin: 0 0 14px; }
+.briefing p:last-of-type { font-weight: 600; }
+.briefing .main { margin-top: 6px; }
+
+/* quest */
+.quest { border-left: 5px solid var(--acc); display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px 28px; }
+@media (max-width: 860px) { .quest { grid-template-columns: 1fr; } }
+.quest h3 { font: 600 19px/1.3 Georgia, serif; margin: 0 0 4px; }
+.quest .when { color: var(--acc); font-weight: 600; font-size: 13.5px; }
+.quest p { margin: 0 0 6px; color: var(--mute); }
+.quest ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.quest li { margin: 3px 0; }
+.quest .todo { font-weight: 600; }
+
+/* timeline */
+.weeks { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
+.wk { border: 1px solid var(--line); border-radius: 6px; padding: 4px 2px 6px; text-align: center; min-height: 54px; font-size: 12px; color: var(--mute); }
+.wk.past { opacity: .55; }
+.wk.now { background: var(--now); color: var(--ink); border-color: var(--acc); font-weight: 600; }
+.mark { display: block; font-size: 15px; line-height: 1.25; cursor: help; }
+.mark.ok { color: var(--good); } .mark.no { color: var(--bad); }
+.legend { margin-top: 8px; font-size: 12.5px; color: var(--mute); }
+
+/* parameters */
+.p { display: grid; grid-template-columns: 128px 1fr 34px 34px; gap: 8px; align-items: center; margin: 7px 0; }
+.track { position: relative; height: 14px; border-radius: 7px; background: var(--track); overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 7px; transition: width .25s; }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.track.open { overflow: visible; }
+.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.chg { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.up { color: var(--good); } .down { color: var(--bad); }
+.backing { font-size: 13.5px; color: var(--mute); margin-top: 8px; }
+.i { width: 17px; height: 17px; padding: 0; margin-left: 5px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--mute); font: italic 600 11px/15px Georgia, serif; vertical-align: 1px; }
+.i:hover, .i[aria-expanded=true] { border-color: var(--acc); color: var(--acc); }
+.info { font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 2px 0 10px; }
+.info div { margin: 2px 0; }
+.info .k { display: inline-block; min-width: 54px; font-weight: 600; }
+.info .auto { color: var(--mute); border-top: 1px solid var(--line); margin-top: 6px; padding-top: 5px; }
+.score { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 6px; }
+.need { margin: 6px 0; font-size: 14px; }
+.need b { font-weight: 600; }
+.need span { white-space: nowrap; }
+.none { color: var(--mute); font-size: 14px; }
+
+/* events */
+.ev h3 { font: 600 17px/1.3 Georgia, serif; margin: 2px 0 4px; }
+.from { font-size: 12.5px; color: var(--mute); }
+.late { color: var(--bad); font-weight: 600; }
+.ev p { margin: 0 0 10px; color: var(--mute); }
+.opt { display: block; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin-top: 6px; }
+.opt:hover:not(:disabled) { border-color: var(--acc); }
+.opt:disabled { opacity: .5; cursor: not-allowed; }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+.tag.bold { background: var(--ambio); color: #fff; } .tag.safe { background: var(--track); color: var(--mute); }
+.opt .fx { display: block; font-size: 13.5px; margin-top: 2px; }
+.opt .fx i { font-style: normal; margin-right: 10px; white-space: nowrap; }
+.opt .amb, .quest .amb { color: var(--mute); font-weight: 400; }
+.end { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.end span { color: var(--mute); font-size: 14px; }
+.over { text-align: center; padding: 26px 14px; }
+.over h3 { font: 600 26px/1.2 Georgia, serif; margin: 4px 0 10px; }
+.over.win h3 { color: var(--good); } .over.lose h3 { color: var(--bad); }
+.flags { color: var(--mute); font-size: 13.5px; overflow-wrap: anywhere; }
+
+
+/* ---------- The Weekly Orb: aged paper and ink. Its colours are its own, in light and dark mode alike. ---------- */
+.paper { --ink: #2b2118; --faint: #6d5a43; --rise: #2f5a36; --fall: #8a2a1c;
+  color: var(--ink); margin-bottom: 12px; padding: 20px 26px 22px; border: 1px solid #b9a67e; border-radius: 2px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 15.5px; line-height: 1.5;
+  background-color: #e9dcbd;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .28  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .2 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse at 18% 8%, rgba(255, 249, 230, .6), transparent 55%),
+    radial-gradient(circle at 82% 14%, rgba(132, 92, 40, .13) 0 5%, transparent 9%),
+    radial-gradient(ellipse at 90% 95%, rgba(120, 86, 44, .26), transparent 60%);
+  box-shadow: inset 0 0 70px rgba(96, 64, 26, .3), 0 2px 12px rgba(0, 0, 0, .28); }
+.mast { display: block; margin: 0; }
+.paper h1, .paper h2, .paper h3, .paper h4 { color: var(--ink); text-transform: none; letter-spacing: 0; margin: 0; }
+.mast h1 { display: flex; align-items: center; justify-content: center; gap: 10px; font: 900 clamp(30px, 5.4vw, 54px)/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .03em; text-align: center; }
+.emblem { width: clamp(64px, 10vw, 104px); flex: none; margin-top: -8px; }
+.dateline { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 4px 2px; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.dateline .motto { font-style: italic; text-transform: none; letter-spacing: .02em; font-size: 13px; }
+.lead { padding: 14px 0 12px; overflow: hidden; }
+.headline { font: 700 clamp(26px, 4.2vw, 42px)/1.06 "Iowan Old Style", Palatino, Georgia, serif !important; margin-bottom: 10px !important; text-wrap: balance; }
+.art { float: right; width: 44%; margin: 2px 0 8px 18px; padding: 6px; border: 1px solid var(--ink); background: rgba(255, 250, 235, .25); }
+.art img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; mix-blend-mode: multiply; }
+.art.missing img { display: none; }
+.art figcaption { font-size: 12px; font-style: italic; color: var(--faint); border-top: 1px solid var(--faint); margin-top: 6px; padding-top: 4px; }
+.art figcaption span { float: right; font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.article { margin: 0; font-size: 17px; line-height: 1.55; text-align: justify; hyphens: auto; }
+.article::first-letter { float: left; font: 700 54px/.82 "Iowan Old Style", Palatino, Georgia, serif; padding: 5px 7px 0 0; }
+.also { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
+.also .h { font-variant: small-caps; letter-spacing: .08em; font-weight: 700; }
+.byline { clear: left; margin-top: 10px; font-size: 12.5px; font-style: italic; color: var(--faint); }
+.byline .src { font-style: normal; font-family: system-ui, sans-serif; font-size: 10.5px; border: 1px solid var(--faint); border-radius: 3px; padding: 0 5px; margin-left: 6px; }
+.paper h3 { font: 700 13px/1.2 "Iowan Old Style", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: .14em; text-align: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 3px 0; margin: 0 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; border-top: 4px double var(--ink); padding-top: 12px; }
+@media (max-width: 620px) { .cols { grid-template-columns: 1fr; } .art { float: none; width: 100%; margin: 0 0 10px; } }
+.cols p { margin: 0 0 6px; }
+.cols small { color: var(--faint); }
+.ticker { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 600 14.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+.tk.rise { color: var(--rise); } .tk.fall { color: var(--fall); }
+.council { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.council li { margin-bottom: 6px; }
+.council .left { font-style: italic; color: var(--faint); margin-left: 4px; }
+.council .met { color: var(--rise); margin-right: 8px; white-space: nowrap; } .council .unmet { color: var(--fall); margin-right: 8px; white-space: nowrap; }
+.letters { border-top: 4px double var(--ink); margin-top: 14px; padding-top: 12px; }
+.letter { margin-bottom: 16px; }
+.letter h4 { font: 700 19px/1.25 "Iowan Old Style", Palatino, Georgia, serif; }
+.letter .late { font: 600 12px system-ui, sans-serif; color: var(--fall); margin-left: 6px; }
+.letter blockquote { margin: 4px 0 2px; font-style: italic; font-size: 16.5px; }
+.letter blockquote::before { content: "\201C"; } .letter blockquote::after { content: "\201D"; }
+.letter .sig { text-align: right; font-size: 14px; color: var(--faint); margin-bottom: 6px; }
+.letter.answered { opacity: .6; } .letter.answered .sig { text-align: left; }
+.paper .opt { background: rgba(255, 250, 235, .35); border: 1px solid var(--ink); border-radius: 3px; color: var(--ink); font-family: inherit; }
+.paper .opt:hover:not(:disabled) { background: rgba(255, 250, 235, .75); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.paper .opt .fx { font-family: system-ui, sans-serif; }
+.paper .up { color: var(--rise); } .paper .down { color: var(--fall); } .paper .amb { color: var(--faint); }
+.paper .tag.bold { background: var(--ink); color: #e9dcbd; } .paper .tag.safe { background: none; border: 1px solid var(--faint); color: var(--faint); }
+
+/* The Inovta Desk and its flip card. The front is Feuria's paper; the back is deliberately our world: plain and modern. */
+.desk { border-top: 4px double var(--ink); margin-top: 14px; padding-top: 12px; }
+.flip { display: grid; perspective: 1600px; }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.3, .1, .2, 1); padding: 14px 16px; border: 1px solid var(--ink); }
+.face.front { background: rgba(255, 250, 235, .3); }
+.face.back { transform: rotateY(180deg); background: #f6f7f9; color: #14181f; border-color: #14181f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; pointer-events: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
+.flip.on .front { transform: rotateY(180deg); pointer-events: none; }
+.flip.on .back { transform: rotateY(360deg); pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .face { transition: none; } }
+.front h4 { font: 700 21px/1.2 "Iowan Old Style", Palatino, Georgia, serif; margin-bottom: 6px; }
+.front p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+.turn { font: 600 13px system-ui, sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; background: var(--ink); color: #e9dcbd; border: 1px solid var(--ink); }
+.back .turn { background: #fff; color: #14181f; border-color: #14181f; }
+.turn:hover { opacity: .85; }
+.kicker { font: 700 11px system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #5b6472; margin-bottom: 8px; }
+.status { display: inline-block; font: 700 11px system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; border-radius: 4px; padding: 2px 8px; }
+.status.now { background: #0f6b4f; color: #fff; } .status.scenario { background: #7a4b00; color: #fff; }
+.back .mapping { font-size: 18px; font-weight: 650; line-height: 1.35; margin: 8px 0 10px; }
+.back .summary { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+.back .source { margin: 0 0 10px; font-size: 13px; color: #5b6472; }
+.back .source a { color: #0b57a4; }
+.back .via { border: 1px solid #b6bcc6; border-radius: 3px; padding: 0 5px; margin-left: 6px; font-size: 11px; }
+.back .unlock { margin: 0 0 12px; padding-top: 8px; border-top: 1px solid #d5d9e0; font-size: 14px; }
+.back .wait { color: #5b6472; font-style: italic; }
+.decoder { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.decoder li { padding: 3px 0; border-top: 1px solid var(--line); }
+.decoder li:first-child { border-top: 0; }
+.decoder .locked { color: var(--mute); letter-spacing: .05em; }
+.decoder .found b::before { content: "✓ "; color: var(--good); }
+.decoder small { color: var(--mute); letter-spacing: 0; }
+.paper .decoder li { border-color: var(--faint); font-size: 15.5px; }
+.paper .decoder.two { columns: 2; column-gap: 24px; }
+.paper .decoder small { color: var(--faint); }
+
+/* log */
+.log { max-height: 320px; overflow: auto; font-size: 13.5px; }
+.log div { padding: 3px 0; border-top: 1px solid var(--line); }
+.log div:first-child { border-top: 0; }
+.log .w { color: var(--mute); display: inline-block; width: 44px; }
+.log .big { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Feuria <small>test table</small></h1>
+    <label>Seed <input id="seed" type="number" min="0"></label>
+    <button class="btn" id="restart">Start this seed</button>
+    <button class="btn" id="new">New random game</button>
+    <button class="btn" id="undo">Undo</button>
+    <button class="btn" id="brief">Briefing</button>
+  </header>
+  <div id="app"></div>
+</div>
+
+<script type="module">
+import { createGame, PARAMS, PARAM_LABEL, inovtaDrift, inovtaFeedback, inovtaGainFactor } from '/src/game/engine.ts';
+import { content } from '/src/game/content.ts';
+import { tick, weeksLeft } from '/src/news/paper.ts';
+
+const game = createGame(content);
+const app = document.getElementById('app');
+const seedInput = document.getElementById('seed');
+let s, history = [];
+const infoOpen = new Set(); // which meter notes are unfolded
+let briefingOpen = !!content.briefing; // the opening text is shown first
+
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const signed = (n) => (n > 0 ? '+' : '−') + Math.abs(n);
+const fx = (d) => PARAMS.filter((p) => d?.[p]).map((p) => `<i class="${d[p] > 0 ? 'up' : 'down'}">${PARAM_LABEL[p]} ${signed(d[p])}</i>`).join('');
+
+function start(seed) {
+  s = game.newGame(seed);
+  history = [];
+  seedInput.value = seed;
+  render();
+}
+function act(action) {
+  history.push(s);
+  s = game.step(s, action);
+  render();
+}
+
+// The anchor: what to do now, and what the whole game is for.
+function quest() {
+  if (s.over) return '';
+  const win = content.endings.find((e) => e.win);
+  const need = (p, min) => s.params[p] >= min
+    ? `<li class="up">✓ ${PARAM_LABEL[p]} is ${s.params[p]} (needs ${min})</li>`
+    : `<li class="todo"><span class="down">✗</span> Raise ${PARAM_LABEL[p]} by ${min - s.params[p]} <span class="amb">(now ${s.params[p]}, needs ${min})</span></li>`;
+
+  // Next: the soonest main task or turning point.
+  const next = [
+    ...game.upcomingTasks(s).map((t) => ({ week: t.deadline, kind: 'Main task', title: t.title, text: t.text, needs: t.needs })),
+    ...game.upcomingTurningPoints(s).map((t) => ({ week: t.week, kind: 'Turning point', title: t.title, text: t.text, needs: { ambio: t.minAmbio } })),
+  ].sort((a, b) => a.week - b.week)[0];
+  const left = next ? next.week - s.week : 0;
+  const when = !next ? '' : left === 0 ? 'decided when this week ends' : `decided at the end of week ${next.week}, ${left} week${left > 1 ? 's' : ''} from now`;
+  const now = next
+    ? `<div><h2>Do this next</h2><h3>${esc(next.title)}</h3><div class="when">${next.kind} · ${when}</div>
+       ${next.text ? `<p>${esc(next.text)}</p>` : ''}<ul>${PARAMS.filter((p) => next.needs[p] !== undefined).map((p) => need(p, next.needs[p])).join('')}</ul></div>`
+    : `<div><h2>Do this next</h2><h3>Hold the line</h3><p>No deadlines left. Keep the meters on the right above their minimums until week ${game.rules.weeks} ends.</p></div>`;
+
+  // Goal: the winning ending's conditions.
+  const flags = win.when?.anyFlags ?? [];
+  const tps = content.turningPoints.filter((t) => (t.pursued.setFlags ?? []).some((f) => flags.includes(f)));
+  let turning = '';
+  if (tps.length) {
+    const open = tps.filter((t) => !s.turningPoints[t.id]);
+    if (tps.some((t) => s.turningPoints[t.id] === 'pursued')) turning = '<li class="up">✓ A turning point pursued</li>';
+    else if (open.length) turning = `<li class="todo"><span class="down">✗</span> Pursue a turning point <span class="amb">(${open.map((t) => `${esc(t.title)}: Ambio ${t.minAmbio} by week ${t.week}`).join(', or ')})</span></li>`;
+    else turning = '<li class="down todo">✗ Every turning point was missed: this game can no longer be won</li>';
+  }
+  const mins = PARAMS.filter((p) => win.when?.min?.[p] !== undefined).map((p) => {
+    const min = win.when.min[p], ok = s.params[p] >= min;
+    return `<li class="${ok ? 'up' : 'todo'}">${ok ? '✓' : '<span class="down">✗</span>'} ${PARAM_LABEL[p]} at least ${min} <span class="amb">(now ${s.params[p]})</span></li>`;
+  }).join('');
+  const goal = `<div><h2>Your quest</h2><h3>${esc(win.title)}</h3><p>When week ${game.rules.weeks} ends, all of this must be true:</p><ul>${turning}${mins}</ul></div>`;
+  return `<div class="card quest">${now}${goal}</div>`;
+}
+
+function timeline() {
+  const cells = [];
+  for (let w = 1; w <= game.rules.weeks; w++) {
+    const marks = [];
+    for (const t of content.tasks) {
+      if (t.deadline !== w || !s.activeTasks.includes(t.id)) continue;
+      const st = s.tasks[t.id];
+      marks.push(`<span class="mark ${st === 'happened' ? 'ok' : st === 'passed' ? 'no' : ''}" title="${esc(t.title)}${st ? ': ' + st : ' (deadline)'}">◆</span>`);
+    }
+    for (const t of content.turningPoints) {
+      if (t.week !== w) continue;
+      const st = s.turningPoints[t.id];
+      marks.push(`<span class="mark ${st === 'pursued' ? 'ok' : st === 'missed' ? 'no' : ''}" title="${esc(t.title)}${st ? ': ' + st : ` (needs Ambio ${t.minAmbio})`}">★</span>`);
+    }
+    const cls = s.over || w < s.week ? 'past' : w === s.week ? 'now' : '';
+    cells.push(`<div class="wk ${cls}">${w}${marks.join('')}</div>`);
+  }
+  return `<div class="card"><div class="weeks" style="--n:${game.rules.weeks}">${cells.join('')}</div>
+    <div class="legend">◆ main task deadline · ★ turning point · <span class="up">green</span> = happened or pursued · <span class="down">red</span> = passed or missed</div></div>`;
+}
+
+// What drives a meter: the notes from the data file, plus the automatic rules with this week's numbers.
+const PILLAR = { roots: 'Flourish', people: 'Flourish', orbs: 'Flourish', independence: 'Self-reliance', inovta: 'Self-reliance', unity: 'Harmony' };
+function meterInfo(p) {
+  const r = game.rules, m = content.meterInfo?.[p];
+  const auto = [];
+  if (p === 'orbs') auto.push('An option you cannot pay for cannot be taken.');
+  if (p === 'inovta') {
+    auto.push(`Drift: −${inovtaDrift(s.week, r)} when this week ends, growing to −${inovtaDrift(r.weeks, r)} in week ${r.weeks}.`);
+    auto.push(`Gains from options are multiplied by ${inovtaGainFactor(s.params.ambio, r).toFixed(2)} at your Ambio of ${s.params.ambio}; higher Ambio, bigger gains.`);
+  }
+  if (p === 'ambio') {
+    const loop = inovtaFeedback(s.params.inovta, r);
+    auto.push(`A bold option that works: +${r.boldAmbioGain}. One that fails (${Math.round(r.boldFailChance * 100)}% chance): −${r.boldFailAmbioLoss}.`);
+    auto.push(`Inovta loop: ${loop > 0 ? '+' + loop : loop < 0 ? '−' + -loop : '0'} when this week ends (Inovta above ${r.inovtaAmbioPivot} lifts Ambio, below it drains it).`);
+    auto.push(`Each event left open: −${r.openAmbioPenalty} a week.`);
+  }
+  if (p === 'people') auto.push(`Each event left open: −${r.openPeoplePenalty} a week.`);
+  const used = [];
+  if (PILLAR[p]) used.push(`counts toward the ${PILLAR[p]} pillar of Feuria's Future`);
+  const min = content.endings.find((e) => e.win)?.when?.min?.[p];
+  if (min !== undefined) used.push(`must be at least ${min} at the end to win`);
+  for (const t of game.upcomingTasks(s)) if (t.needs[p] !== undefined) used.push(`${t.title} needs ${t.needs[p]} by week ${t.deadline}`);
+  if (p === 'ambio') for (const t of game.upcomingTurningPoints(s)) used.push(`${t.title} needs ${t.minAmbio} by week ${t.week}`);
+  if (p === 'ambio') used.push("not part of Feuria's Future");
+  return `<div class="info">${m ? `<div>${esc(m.what)}</div><div><span class="k up">Up</span>${esc(m.up)}</div><div><span class="k down">Down</span>${esc(m.down)}</div>` : ''}
+    ${auto.length ? `<div class="auto">${auto.map((a) => `<div>${a}</div>`).join('')}</div>` : ''}
+    ${used.length ? `<div class="auto"><span class="k">Matters</span>${used.join('; ')}.</div>` : ''}</div>`;
+}
+const FUTURE_INFO = `<div class="info"><div>The goal score: is Feuria still Feuria, and doing well?</div>
+  <div><span class="k">Flourish</span>average of Roots, People and Orbs</div>
+  <div><span class="k">Self-rel.</span>average of Independence and Inovta</div>
+  <div><span class="k">Harmony</span>Unity</div>
+  <div class="auto">Feuria's Future is the geometric mean of the three pillars, so one weak pillar drags it down hard. Ambio is not part of it.</div>
+  <div class="auto">The forecast extends each meter's average change over the last ${content.rules.forecastWeeks} weeks to week ${content.rules.weeks}, with the known Inovta drift, and shows the ending that points to.</div></div>`;
+const infoButton = (id, label) => `<button class="i" data-info="${id}" aria-expanded="${infoOpen.has(id)}" aria-label="What drives ${label}" title="What drives ${label}?">i</button>`;
+
+function parameters() {
+  const before = history.length ? history[history.length - 1] : null;
+  const change = (now, was) => {
+    const d = Math.round((now - was) * 10) / 10;
+    return was === undefined || !d ? '' : `<span class="chg ${d > 0 ? 'up' : 'down'}">${signed(d)}</span>`;
+  };
+  const ticks = game.upcomingTurningPoints(s).map((t) => `<div class="tick" style="left:${t.minAmbio}%" title="${esc(t.title)}: Ambio ${t.minAmbio}"></div>`).join('');
+  const rows = PARAMS.map((p) => `<div class="p"><span>${PARAM_LABEL[p]}${infoButton(p, PARAM_LABEL[p])}</span>
+    <div class="track ${p === 'ambio' ? 'open' : ''}"><div class="fill" style="width:${s.params[p]}%;background:var(--${p})"></div>${p === 'ambio' ? ticks : ''}</div>
+    <span class="num">${s.params[p]}</span>${change(s.params[p], before?.params[p]) || '<span></span>'}</div>${infoOpen.has(p) ? meterInfo(p) : ''}`).join('');
+  const backing = s.backings.map((b) => `<div class="backing">Backing ${esc(b.who)}: Ambio +${b.ambioPerWeek} a week, ${b.weeksLeft} week${b.weeksLeft > 1 ? 's' : ''} left</div>`).join('');
+  const sc = s.score, fe = game.endingById(s.forecast.ending);
+  const zoneColor = { thriving: 'var(--good)', holding: 'var(--acc)', fading: 'var(--bad)' };
+  const score = `<div class="score"><div class="p"><span><b>Feuria's Future</b>${infoButton('future', "Feuria's Future")}</span>
+    <div class="track"><div class="fill" style="width:${sc.future}%;background:${zoneColor[sc.zone]}"></div></div>
+    <span class="num">${sc.future}</span>${change(sc.future, before?.score.future) || '<span></span>'}</div>${infoOpen.has('future') ? FUTURE_INFO : ''}
+    <div class="backing"><b style="color:${zoneColor[sc.zone]}">${sc.zone.toUpperCase()}</b> · Flourish ${sc.flourish} · Self-reliance ${sc.selfReliance} · Harmony ${sc.harmony}</div>
+    ${s.over ? '' : `<div class="backing">Forecast: <b class="${fe?.win ? 'up' : 'down'}">${esc(fe?.title)}</b> · Future ${s.forecast.future}, ${s.forecast.zone}</div>`}</div>`;
+  const all = [...PARAMS, 'future'].every((id) => infoOpen.has(id));
+  return `<div class="card"><h2>Meters <button class="btn" id="allinfo" style="float:right;font-size:12px;padding:2px 8px;text-transform:none;letter-spacing:0">${all ? 'Hide' : 'Show'} all notes</button></h2>${rows}${backing}${score}</div>`;
+}
+
+function upcoming() {
+  const a = s.params.ambio;
+  const tasks = game.upcomingTasks(s).map((t) => `<div class="need"><b>Week ${t.deadline} · ${esc(t.title)}</b><br>` +
+    PARAMS.filter((p) => t.needs[p] !== undefined).map((p) => {
+      const ok = s.params[p] >= t.needs[p];
+      return `<span class="${ok ? 'up' : 'down'}">${ok ? '✓' : '✗'} ${PARAM_LABEL[p]} ≥ ${t.needs[p]} (now ${s.params[p]})</span>`;
+    }).join(' &nbsp; ') + '</div>').join('');
+  const tps = game.upcomingTurningPoints(s).map((t) => `<div class="need"><b>Week ${t.week} · ${esc(t.title)}</b><br>
+    <span class="${a >= t.minAmbio ? 'up' : 'down'}">${a >= t.minAmbio ? '✓' : '✗'} Ambio ≥ ${t.minAmbio} (now ${a})</span></div>`).join('');
+  return `<div class="card"><h2>Main tasks</h2>${tasks || '<div class="none">None open.</div>'}
+    <h2 style="margin-top:14px">Turning points</h2>${tps || '<div class="none">None left.</div>'}</div>`;
+}
+
+// ---------- The Weekly Orb ----------
+// The edition object comes from the engine (facts). The lead text starts as the template from the data file;
+// the server may hand back a version written by Gemini, which replaces it if it arrives in time and passes the checks.
+const leadTexts = new Map();
+const leadKey = () => [s.seed, s.edition.number, s.edition.lead.kind, s.edition.lead.id ?? '', s.edition.lead.outcome ?? '', s.edition.lead.madeWeek ?? ''].join(':');
+function leadText() {
+  const key = leadKey();
+  if (!leadTexts.has(key)) {
+    leadTexts.set(key, null);
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s.edition) })
+      .then((r) => r.json())
+      .then((lead) => { leadTexts.set(key, lead); if (lead.source === 'gemini' && leadKey() === key) render(); })
+      .catch(() => {});
+  }
+  return leadTexts.get(key) ?? { ...s.edition.lead.template, source: 'template' };
+}
+
+const RAYS = Array.from({ length: 9 }, (_, i) => {
+  const a = (-170 + i * 20) * Math.PI / 180;
+  return `<line x1="${(60 + 19 * Math.cos(a)).toFixed(1)}" y1="${(40 + 19 * Math.sin(a)).toFixed(1)}" x2="${(60 + (i % 2 ? 27 : 33) * Math.cos(a)).toFixed(1)}" y2="${(40 + (i % 2 ? 27 : 33) * Math.sin(a)).toFixed(1)}"/>`;
+}).join('');
+const EMBLEM = `<svg class="emblem" viewBox="0 0 120 56" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+  ${RAYS}<circle cx="60" cy="40" r="13" fill="currentColor" fill-opacity=".14"/><path d="M52.5 36.5a9 9 0 0 1 6-5.5"/>
+  <path d="M8 53h36M76 53h36"/><path d="M47 53c4-3 9-3 13 0s9 3 13 0"/></g></svg>`;
+
+function optionButtons(eventId) {
+  return game.offeredOptions(s, eventId).map((x) => {
+    const bold = x.option.style === 'bold';
+    const terms = [
+      x.cost ? `<i class="${x.affordable ? '' : 'down'}">Costs ${x.cost} Orbs${x.affordable ? '' : ' (not enough)'}</i>` : '',
+      fx(x.effects),
+      x.option.back ? `<i class="up">then Ambio +${x.option.back.ambioPerWeek} a week for ${x.option.back.weeks} weeks</i>` : '',
+      bold ? `<i class="amb">fails ${Math.round(x.failChance * 100)}%: Orbs lost, Ambio −${game.rules.boldFailAmbioLoss}</i>` : '',
+    ].join('');
+    return `<button class="opt" data-event="${esc(eventId)}" data-option="${x.index}" ${x.affordable ? '' : 'disabled'}>
+      <span class="tag ${bold ? 'bold' : 'safe'}">${bold ? 'BOLD' : 'SAFE'}</span><b>${esc(x.option.label)}</b>
+      <span class="fx">${terms}</span></button>`;
+  }).join('');
+}
+
+// ---------- The Inovta Desk: an in-world explainer, with an "In our world" card on its back ----------
+const worldCards = new Map();   // topic id -> card from the server (Tavily result or the checked fallback)
+const flipped = new Set();      // cards currently showing their back
+
+function worldBack(id) {
+  const topic = game.deskTopic(id), c = worldCards.get(id);
+  if (!c) return '<p class="wait">Looking in our world…</p>';
+  const n = c.news;
+  const news = n ? `<p class="summary">${esc(n.summary)}</p>
+    <p class="source">Source: <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.source)}</a>${n.date ? `, ${esc(n.date)}` : ''}
+    <span class="via">${n.via === 'tavily' ? 'found by Tavily' : 'stored card'}</span></p>` : '';
+  return `<span class="status ${c.status}">${esc(c.label)}</span><p class="mapping">${esc(c.mapping)}</p>
+    ${c.scenario ? `<p class="summary">${esc(c.scenario)}</p>` : ''}${news}
+    <p class="unlock">Decoder unlocked: <b>${esc(topic.decoder.term)}</b> = ${esc(topic.decoder.meaning)}</p>`;
+}
+
+function deskSection(d) {
+  const on = flipped.has(d.id);
+  return `<section class="desk"><h3>The Inovta Desk</h3>
+    <div class="flip ${on ? 'on' : ''}" id="flip-${esc(d.id)}">
+      <div class="face front"><h4>${esc(d.title)}</h4><p>${esc(d.article)}</p>
+        <button class="turn" data-flip="${esc(d.id)}">In our world ↻</button></div>
+      <div class="face back"><div class="kicker">In our world</div><div id="world-${esc(d.id)}">${worldBack(d.id)}</div>
+        <button class="turn" data-flip="${esc(d.id)}">Back to Feuria ↻</button></div>
+    </div></section>`;
+}
+
+function flipCard(id) {
+  const el = document.getElementById(`flip-${id}`);
+  const on = !flipped.has(id);
+  on ? flipped.add(id) : flipped.delete(id);
+  el?.classList.toggle('on', on);                      // the turn itself is a CSS transition; no re-render
+  if (!on) return;
+  if (!s.decoded.includes(id)) {                       // first flip: the decoder line unlocks, in the game state
+    history.push(s);
+    s = game.step(s, { type: 'flip', topic: id });
+    document.getElementById('decoder').outerHTML = decoder();
+    document.getElementById('undo').disabled = false;
+  }
+  if (!worldCards.has(id)) {
+    fetch(`/api/world?topic=${encodeURIComponent(id)}`).then((r) => r.json()).then((card) => {
+      worldCards.set(id, card);
+      const back = document.getElementById(`world-${id}`);
+      if (back) back.innerHTML = worldBack(id);
+    }).catch(() => { const back = document.getElementById(`world-${id}`); if (back) back.innerHTML = '<p class="wait">Could not reach the server.</p>'; });
+  }
+}
+
+function decoderLines() {
+  return game.decoder(s).map((l) => l.revealed
+    ? `<li class="${l.unlocked ? 'found' : ''}"><b>${esc(l.term)}</b> = ${esc(l.meaning)}${s.over && !l.unlocked ? ' <small>(not found)</small>' : ''}</li>`
+    : `<li class="locked">? ? ? <small>Inovta Desk, week ${l.week}</small></li>`).join('');
+}
+function decoder() {
+  const lines = game.decoder(s);
+  if (!lines.length) return '<div id="decoder"></div>';
+  const found = lines.filter((l) => l.unlocked).length;
+  return `<div class="card" id="decoder"><h2>Feuria decoder <span style="float:right;text-transform:none;letter-spacing:0">${found} of ${lines.length} found</span></h2>
+    <ul class="decoder">${decoderLines()}</ul>
+    ${s.over ? '' : '<div class="none" style="font-size:13px;margin-top:6px">Flip the Inovta Desk card each week to unlock a line.</div>'}</div>`;
+}
+
+function paper() {
+  const e = s.edition, name = content.paper?.name ?? 'The Paper', lead = leadText();
+  const [first, ...rest] = name.split(' ');
+  const last = rest.pop() ?? '';
+  const ending = (id) => game.endingById(id);
+  const also = e.alsoHappened.map((a) => `<li>${esc(a.subject)}${a.option ? `: ${esc(a.option)}` : ''} <em>(${esc(a.outcome)})</em></li>`).join('');
+  const council = e.council.map((c) => `<li><b>${esc(c.title)}</b> <span class="left">${weeksLeft(c.weeksLeft)}</span><br>
+    ${c.needs.map((n) => `<span class="${n.met ? 'met' : 'unmet'}">${n.met ? '✓' : '✗'} ${PARAM_LABEL[n.param]} ${n.min} <small>(now ${n.now})</small></span>`).join(' ')}</li>`).join('');
+  const open = new Set(s.open.map((o) => o.id));
+  const letters = e.letters.map((l) => open.has(l.event)
+    ? `<div class="letter"><h4>${esc(l.title)}${l.weeksOpen ? ` <span class="late">unanswered for ${l.weeksOpen} week${l.weeksOpen > 1 ? 's' : ''}, costs +${Math.round(100 * game.rules.openCostGrowth * l.weeksOpen)}%</span>` : ''}</h4>
+        <blockquote>${esc(l.body)}</blockquote><div class="sig">— ${esc(l.writer)}</div>${optionButtons(l.event)}</div>`
+    : `<div class="letter answered"><h4>${esc(l.title)}</h4><div class="sig">Answered. ${esc(s.log.filter((x) => x.id === l.event && (x.kind === 'choice' || x.kind === 'fail')).at(-1)?.text.split(' -> ')[1] ?? '')}</div></div>`).join('');
+  const exchange = e.exchange.length
+    ? e.exchange.map((x) => `<span class="tk ${x.change > 0 ? 'rise' : 'fall'}">${tick(x)}</span>`).join('')
+    : '<span class="tk">No movement</span>';
+  const fe = ending(e.seers.forecast);
+  return `<article class="paper">
+    <header class="mast">
+      <h1><span>${esc(first)} ${esc(rest.join(' '))}</span>${EMBLEM}<span>${esc(last)}</span></h1>
+      <div class="dateline"><span>${e.final ? 'Final edition' : `No. ${e.number}`}</span><span class="motto">${esc(content.paper?.motto ?? '')}</span><span>${e.final ? `After week ${game.rules.weeks}` : `Week ${e.week} of ${game.rules.weeks}`} · One orb</span></div>
+    </header>
+    <section class="lead">
+      <h2 class="headline">${esc(lead.headline)}</h2>
+      <figure class="art"><img src="/api/image?prompt=${encodeURIComponent(e.lead.image)}" alt="${esc(e.lead.image)}" onerror="this.parentNode.classList.add('missing')">
+        <figcaption>${esc(e.lead.image.charAt(0).toUpperCase() + e.lead.image.slice(1))}. <span>Engraving: F13</span></figcaption></figure>
+      <p class="article">${esc(lead.article)}</p>
+      ${also ? `<ul class="also"><li class="h">Also this week</li>${also}</ul>` : ''}
+      <div class="byline">From our Council correspondent${e.lead.madeWeek && e.lead.kind === 'consequence' ? ` · follows a decision of week ${e.lead.madeWeek}` : ''} <span class="src">text: ${lead.source === 'gemini' ? 'Gemini' : 'template'}</span></div>
+    </section>
+    <div class="cols">
+      <section><h3>News from beyond the borders</h3><p>${esc(e.beyond.template)}</p></section>
+      <section><h3>The Exchange</h3><div class="ticker">${exchange}</div></section>
+      <section><h3>Council notes</h3>${council ? `<ul class="council">${council}</ul>` : '<p>The Council has no deadlines left.</p>'}</section>
+      <section><h3>The seers say</h3><p>Feuria's Future stands at <b>${e.seers.future}</b>: <b>${e.seers.zone}</b>.<br><small>Flourish ${e.seers.flourish} · Self-reliance ${e.seers.selfReliance} · Harmony ${e.seers.harmony}</small></p>
+        ${e.final ? '' : `<p>They foresee: <b>${esc(fe?.title)}</b> <small>(Future ${e.seers.forecastFuture}, ${e.seers.forecastZone})</small></p>`}</section>
+    </div>
+    ${e.desk ? deskSection(e.desk) : ''}
+    ${e.final && game.decoder(s).length ? `<section class="desk"><h3>The Feuria decoder: what it all stood for</h3><ul class="decoder two">${decoderLines()}</ul></section>` : ''}
+    ${letters ? `<section class="letters"><h3>Letters from Feurians</h3>${letters}</section>` : ''}
+  </article>`;
+}
+
+function events() {
+  if (s.over) {
+    const e = game.ending(s);
+    return `${paper()}<div class="card over ${e.win ? 'win' : 'lose'}"><div class="from">${e.win ? 'You won' : 'You lost'} · seed ${s.seed}</div>
+      <h3>${esc(e.title)}</h3><div class="flags">World state: ${esc(s.flags.join(', ') || 'nothing changed')}</div></div>`;
+  }
+  const left = s.open.length;
+  const note = left ? `${left} letter${left > 1 ? 's' : ''} will stay unanswered: People −${left * game.rules.openPeoplePenalty}, Ambio −${left * game.rules.openAmbioPenalty}, and the costs grow.` : 'All letters answered.';
+  return `${paper()}<div class="card end"><button class="btn main" id="end">End week ${s.week} →</button><span>${note}</span></div>`;
+}
+
+function log() {
+  const rows = s.log.filter((l) => l.kind !== 'event').reverse().map((l) =>
+    `<div class="${['task', 'turning-point', 'ending', 'new-task', 'fail'].includes(l.kind) ? 'big' : ''}"><span class="w">wk ${l.week}</span>${esc(l.text)} ${fx(l.delta)}</div>`).join('');
+  return `<div class="card"><h2>What happened</h2><div class="log">${rows || '<div class="none">Nothing yet.</div>'}</div></div>`;
+}
+
+function briefing() {
+  const b = content.briefing;
+  return `<div class="card briefing"><h2>Briefing</h2><h3>${esc(b.title)}</h3>${b.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+    <button class="btn main" id="accept">${esc(b.accept)} →</button></div>`;
+}
+
+function render() {
+  document.getElementById('brief').hidden = !content.briefing;
+  if (briefingOpen) { app.innerHTML = briefing(); return; }
+  app.innerHTML = `${quest()}${timeline()}<div class="grid"><div>${parameters()}${upcoming()}${decoder()}</div><div>${events()}${log()}</div></div>`;
+  document.getElementById('undo').disabled = !history.length;
+}
+
+app.addEventListener('click', (ev) => {
+  if (ev.target.closest('#accept')) { briefingOpen = false; return render(); }
+  const turn = ev.target.closest('[data-flip]');
+  if (turn) return flipCard(turn.dataset.flip);
+  const info = ev.target.closest('.i');
+  if (info) { const id = info.dataset.info; infoOpen.has(id) ? infoOpen.delete(id) : infoOpen.add(id); return render(); }
+  if (ev.target.closest('#allinfo')) {
+    const ids = [...PARAMS, 'future'];
+    if (ids.every((id) => infoOpen.has(id))) infoOpen.clear(); else ids.forEach((id) => infoOpen.add(id));
+    return render();
+  }
+  const opt = ev.target.closest('.opt');
+  if (opt) return act({ type: 'choose', event: opt.dataset.event, option: Number(opt.dataset.option) });
+  if (ev.target.closest('#end')) act({ type: 'endWeek' });
+});
+document.getElementById('brief').addEventListener('click', () => { briefingOpen = !briefingOpen; render(); });
+document.getElementById('undo').addEventListener('click', () => {
+  if (!history.length) return;
+  s = history.pop();
+  for (const id of [...flipped]) if (!s.decoded.includes(id)) flipped.delete(id);
+  render();
+});
+document.getElementById('restart').addEventListener('click', () => start(Number(seedInput.value) || 0));
+document.getElementById('new').addEventListener('click', () => start(Math.floor(Math.random() * 1e6)));
+
+start(Math.floor(Math.random() * 1e6));
+</script>
+</body>
+</html>

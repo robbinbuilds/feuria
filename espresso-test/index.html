@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espresso test</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#23201b;--mute:#6f685c;--line:#ded7c8;--acc:#2f6b4f;--bad:#a8321f;--chk:#e9e4d8}
+@media (prefers-color-scheme:dark){:root{--bg:#191713;--card:#221f1a;--ink:#ece6d8;--mute:#a09784;--line:#3a352c;--acc:#7fc4a0;--bad:#ef8a73;--chk:#2b2721}}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+h1{font:600 26px/1.2 Georgia,serif;margin:0 0 4px}.sum{color:var(--mute);margin:0 0 24px}
+.sum b{color:var(--ink)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;max-width:1500px;margin:0 auto}
+.top{max-width:1500px;margin:0 auto}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2{font:600 17px Georgia,serif;margin:0}.t{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}.t.bad{color:var(--bad)}
+.prompt{color:var(--mute);margin:4px 0 10px;font-size:13.5px}.prompt b{color:var(--acc);font-weight:600}
+.pic{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid var(--line);
+ background:repeating-conic-gradient(var(--chk) 0 25%,transparent 0 50%) 0 0/20px 20px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pic.fail{display:grid;place-content:center;text-align:center;color:var(--bad);background:none}
+.slide{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:8px}.slide input{flex:1}
+.sw{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 4px}.sw i{width:18px;height:18px;border-radius:3px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{text-align:left;font-weight:500;color:var(--mute);white-space:nowrap;padding:3px 10px 3px 0;vertical-align:top}
+td{padding:3px 0;overflow-wrap:anywhere}tr+tr th,tr+tr td{border-top:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--bad);margin:8px 0 0}
+</style></head><body>
+<div class="top"><h1>Espresso API test</h1>
+<p class="sum">Run 2026-11-28 18:30 UTC · <b>10/10</b> pictures returned · median <b>12.4 s</b> · slowest <b>33.5 s</b> · key check: ok (espresso). The checkered pattern shows where a drawing is transparent.</p></div>
+<main>
+<article>
+  <header><h2>drake</h2><span class="t ">12.6 s</span></header>
+  <p class="prompt">“a green riding dragon with a leather saddle, standing”</p>
+  <div class="pic"><img class="svg" src="drake.svg" alt="drake"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#718939" title="#718939"></i><i style="background:#728a39" title="#728a39"></i><i style="background:#708938" title="#708938"></i><i style="background:#728b39" title="#728b39"></i><i style="background:#6b8339" title="#6b8339"></i><i style="background:#607634" title="#607634"></i><i style="background:#683b21" title="#683b21"></i><i style="background:#698036" title="#698036"></i><i style="background:#c5b864" title="#c5b864"></i><i style="background:#844724" title="#844724"></i><i style="background:#884924" title="#884924"></i><i style="background:#c1b767" title="#c1b767"></i><i style="background:#724125" title="#724125"></i><i style="background:#718937" title="#718937"></i><i style="background:#a9565b" title="#a9565b"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>52.6 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>127 (127 path)</td></tr><tr><th>Groups</th><td>254 (127 with an id)</td></tr><tr><th>Ids</th><td>127: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>122</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>golem</h2><span class="t ">12.2 s</span></header>
+  <p class="prompt">“a stone golem walking”</p>
+  <div class="pic"><img class="svg" src="golem.svg" alt="golem"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#a99a7a" title="#a99a7a"></i><i style="background:#ab9b7a" title="#ab9b7a"></i><i style="background:#b6a785" title="#b6a785"></i><i style="background:#b7a887" title="#b7a887"></i><i style="background:#a79876" title="#a79876"></i><i style="background:#b3a483" title="#b3a483"></i><i style="background:#a59777" title="#a59777"></i><i style="background:#a69777" title="#a69777"></i><i style="background:#ae9f7f" title="#ae9f7f"></i><i style="background:#b5a684" title="#b5a684"></i><i style="background:#ad9e7e" title="#ad9e7e"></i><i style="background:#9c8f70" title="#9c8f70"></i><i style="background:#9d8f6e" title="#9d8f6e"></i><i style="background:#b2a382" title="#b2a382"></i><i style="background:#a99a78" title="#a99a78"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>25.1 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>70 (70 path)</td></tr><tr><th>Groups</th><td>140 (70 with an id)</td></tr><tr><th>Ids</th><td>70: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>66</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>stable</h2><span class="t ">14.9 s</span></header>
+  <p class="prompt">“a wooden stable with a red roof”</p>
+  <div class="pic"><img class="svg" src="stable.svg" alt="stable"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#c7302e" title="#c7302e"></i><i style="background:#6f471c" title="#6f471c"></i><i style="background:#744b1e" title="#744b1e"></i><i style="background:#70471c" title="#70471c"></i><i style="background:#c6312d" title="#c6312d"></i><i style="background:#c79454" title="#c79454"></i><i style="background:#b98045" title="#b98045"></i><i style="background:#695641" title="#695641"></i><i style="background:#845e35" title="#845e35"></i><i style="background:#ba8246" title="#ba8246"></i><i style="background:#865e35" title="#865e35"></i><i style="background:#675d51" title="#675d51"></i><i style="background:#63594f" title="#63594f"></i><i style="background:#745939" title="#745939"></i><i style="background:#72593e" title="#72593e"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>39 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>150 (150 path)</td></tr><tr><th>Groups</th><td>300 (150 with an id)</td></tr><tr><th>Ids</th><td>150: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>151</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>forge</h2><span class="t ">14.8 s</span></header>
+  <p class="prompt">“a blacksmith forge with an anvil and fire”</p>
+  <div class="pic"><img class="svg" src="forge.svg" alt="forge"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#65432c" title="#65432c"></i><i style="background:#805831" title="#805831"></i><i style="background:#67432d" title="#67432d"></i><i style="background:#4c4339" title="#4c4339"></i><i style="background:#5a4f44" title="#5a4f44"></i><i style="background:#7b6646" title="#7b6646"></i><i style="background:#66432c" title="#66432c"></i><i style="background:#d5bd9b" title="#d5bd9b"></i><i style="background:#513a24" title="#513a24"></i><i style="background:#fc6e03" title="#fc6e03"></i><i style="background:#7f5730" title="#7f5730"></i><i style="background:#564b41" title="#564b41"></i><i style="background:#d5be9b" title="#d5be9b"></i><i style="background:#805931" title="#805931"></i><i style="background:#736659" title="#736659"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>54.4 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 1024</td></tr><tr><th>Shapes</th><td>136 (136 path)</td></tr><tr><th>Groups</th><td>272 (136 with an id)</td></tr><tr><th>Ids</th><td>136: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>130</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>crystal</h2><span class="t ">8.9 s</span></header>
+  <p class="prompt">“a large glowing blue crystal”</p>
+  <div class="pic"><img class="svg" src="crystal.svg" alt="crystal"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#65cdff" title="#65cdff"></i><i style="background:#67cfff" title="#67cfff"></i><i style="background:#44a7f7" title="#44a7f7"></i><i style="background:#5596eb" title="#5596eb"></i><i style="background:#184bad" title="#184bad"></i><i style="background:#66cbff" title="#66cbff"></i><i style="background:#187ed5" title="#187ed5"></i><i style="background:#3a84d4" title="#3a84d4"></i><i style="background:#2586f5" title="#2586f5"></i><i style="background:#0b37a3" title="#0b37a3"></i><i style="background:#0481f5" title="#0481f5"></i><i style="background:#2b8df3" title="#2b8df3"></i><i style="background:#093190" title="#093190"></i><i style="background:#2c5196" title="#2c5196"></i><i style="background:#4e8ce5" title="#4e8ce5"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>12.4 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>48 (48 path)</td></tr><tr><th>Groups</th><td>96 (48 with an id)</td></tr><tr><th>Ids</th><td>48: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>49</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>orb</h2><span class="t ">11.2 s</span></header>
+  <p class="prompt">“a glass orb glowing with golden light”</p>
+  <div class="pic"><img class="svg" src="orb.svg" alt="orb"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#e5b148" title="#e5b148"></i><i style="background:#ebc369" title="#ebc369"></i><i style="background:#fefbf6" title="#fefbf6"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>14.5 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>3 (3 path)</td></tr><tr><th>Groups</th><td>6 (3 with an id)</td></tr><tr><th>Ids</th><td>3: component-1, component-2, component-3</td></tr><tr><th>Fill colours</th><td>4</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>scene</h2><span class="t ">33.5 s</span></header>
+  <p class="prompt">“a fantasy valley with wooden stables, three green dragons and rolling hills”</p>
+  <div class="pic"><img class="svg" src="scene.svg" alt="scene"></div>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#8b9f46" title="#8b9f46"></i><i style="background:#dde9fc" title="#dde9fc"></i><i style="background:#81562f" title="#81562f"></i><i style="background:#48302d" title="#48302d"></i><i style="background:#e1ebfd" title="#e1ebfd"></i><i style="background:#825027" title="#825027"></i><i style="background:#4a2f25" title="#4a2f25"></i><i style="background:#89582b" title="#89582b"></i><i style="background:#939736" title="#939736"></i><i style="background:#f6f8fb" title="#f6f8fb"></i><i style="background:#8c5b31" title="#8c5b31"></i><i style="background:#694331" title="#694331"></i><i style="background:#804f2a" title="#804f2a"></i><i style="background:#654435" title="#654435"></i><i style="background:#798227" title="#798227"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>340.7 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>103 (103 path)</td></tr><tr><th>Groups</th><td>206 (103 with an id)</td></tr><tr><th>Ids</th><td>103: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>104</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>chart</h2><span class="t ">1.6 s</span></header>
+  <p class="prompt">“line chart of orbs per season: Spring 100, Summer 92, Autumn 81, Winter 64, Next spring 50”</p>
+  <div class="pic"><img class="svg" src="chart.svg" alt="chart"></div>
+  <div class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#000000" title="#000000"></i><i style="background:#ffcf22" title="#ffcf22"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>6.3 KB</td></tr><tr><th>viewBox</th><td>0 0 640 400</td></tr><tr><th>Shapes</th><td>33 (2 path, 6 rect, 5 circle, 20 line)</td></tr><tr><th>Groups</th><td>8 (0 with an id)</td></tr><tr><th>Ids</th><td>2: dv560be0-t, dv560be0-d</td></tr><tr><th>Fill colours</th><td>3</td></tr><tr><th>Text elements</th><td>14: Orbs per season · Orbs · 40 · 50 · 60 · 70 · 80 · 90 · 100 · Spring</td></tr><tr><th>Background rect</th><td>yes (#ffffff)</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>map</h2><span class="t ">7.5 s</span></header>
+  <p class="prompt">“map of Europe with France, Germany and the Netherlands highlighted”</p>
+  <div class="pic"><img class="svg" src="map.svg" alt="map"></div>
+  <div class="sw"><i style="background:#ffffff" title="#ffffff"></i><i style="background:#e8e8e880" title="#e8e8e880"></i><i style="background:#000000" title="#000000"></i><i style="background:#e4ebf0" title="#e4ebf0"></i><i style="background:#f7d14ed9" title="#f7d14ed9"></i><i style="background:#141414" title="#141414"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>913.4 KB</td></tr><tr><th>viewBox</th><td>0 0 100 100</td></tr><tr><th>Shapes</th><td>170 (12 path, 4 rect, 4 circle, 145 polygon, 5 polyline)</td></tr><tr><th>Groups</th><td>4 (0 with an id)</td></tr><tr><th>Ids</th><td>1: gp-clip-4032f8c456a5073c-0</td></tr><tr><th>Fill colours</th><td>6</td></tr><tr><th>Text elements</th><td>3: France · Germany · Netherlands</td></tr><tr><th>Background rect</th><td>yes (#ffffff)</td></tr></table>
+  
+</article>
+<article>
+  <header><h2>stable-photo</h2><span class="t ">21.9 s</span></header>
+  <p class="prompt">“a wooden stable with a red roof” <b>photo: true</b></p>
+  <div class="pic"><img class="under" src="stable-photo.png" alt=""><img class="svg" src="stable-photo.svg" alt="stable-photo"></div><label class="slide">Drawing opacity <input type="range" min="0" max="100" value="100" oninput="this.closest('article').querySelector('.svg').style.opacity=this.value/100"></label>
+  <div class="sw"><i style="background:#000000" title="#000000"></i><i style="background:#c7302e" title="#c7302e"></i><i style="background:#6f471c" title="#6f471c"></i><i style="background:#744b1e" title="#744b1e"></i><i style="background:#70471c" title="#70471c"></i><i style="background:#c6312d" title="#c6312d"></i><i style="background:#c79454" title="#c79454"></i><i style="background:#b98045" title="#b98045"></i><i style="background:#695641" title="#695641"></i><i style="background:#845e35" title="#845e35"></i><i style="background:#ba8246" title="#ba8246"></i><i style="background:#865e35" title="#865e35"></i><i style="background:#675d51" title="#675d51"></i><i style="background:#63594f" title="#63594f"></i><i style="background:#745939" title="#745939"></i><i style="background:#72593e" title="#72593e"></i></div>
+  <table><tr><th>Valid SVG</th><td>yes</td></tr><tr><th>Size</th><td>38.9 KB</td></tr><tr><th>viewBox</th><td>0 0 1024 688</td></tr><tr><th>Shapes</th><td>150 (150 path)</td></tr><tr><th>Groups</th><td>300 (150 with an id)</td></tr><tr><th>Ids</th><td>150: component-1, component-2, component-3, component-4, component-5, component-6, component-7, component-8, component-9, component-10, component-11, component-12, component-13, component-14</td></tr><tr><th>Fill colours</th><td>151</td></tr><tr><th>Text elements</th><td>0</td></tr><tr><th>Background rect</th><td>no</td></tr><tr><th>Photo PNG</th><td>1723 KB, 1289×866</td></tr></table>
+  
+</article>
+</main></body></html>

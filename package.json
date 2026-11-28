@@ -1,0 +1,13 @@
+{
+  "name": "feuria",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "play": "node scripts/play.ts",
+    "sim": "node scripts/simulate.ts",
+    "web": "node --disable-warning=ExperimentalWarning scripts/web.ts",
+    "art": "node scripts/art.ts",
+    "test": "node --test \"src/**/*.test.ts\""
+  }
+}
