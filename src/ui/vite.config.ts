@@ -59,6 +59,23 @@ function generator(): Plugin {
         if (built && quick(req, res)) return;
         const paid = req.method === 'POST' ? PAID[req.url ?? ''] : undefined;
         if (paid && !allowed(paid)) { res.statusCode = 429; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ error: 'the hourly limit of this copy is reached', source: 'sample', errors: ['limit'] })); }
+        if (req.method === 'GET' && req.url === '/api/artpack') {
+          // Every picture in one compressed answer: one request where there were several hundred. Built once, then kept.
+          if (!packed.has('artpack')) {
+            const { readdirSync } = await import('node:fs');
+            const dir = join(import.meta.dirname, 'public/art');
+            const all: Record<string, string> = {};
+            for (const f of readdirSync(dir)) if (f.endsWith('.svg')) all[f.slice(0, -4)] = readFileSync(join(dir, f), 'utf8');
+            const json = Buffer.from(JSON.stringify(all));
+            packed.set('artpack', gzipSync(json));
+            packed.set('artpack-size', Buffer.from(String(json.length)));
+          }
+          res.setHeader('Content-Type', 'application/json');
+          res.setHeader('Content-Encoding', 'gzip');
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+          res.setHeader('X-Full-Size', packed.get('artpack-size')!.toString()); // so the page can show how far along it is
+          return res.end(packed.get('artpack'));
+        }
         if (req.method === 'GET' && req.url === '/api/art') {
           const { checkAll } = await import('../art/check.ts');
           res.setHeader('Content-Type', 'application/json');

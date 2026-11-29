@@ -1206,12 +1206,17 @@ function logo(): string {
 }
 
 let drawn = false; // false while the loading screen is up
+// All pictures arrive in one download while the loading screen is up, and are kept in memory. What is drawn points at those copies,
+// so no picture is fetched one by one afterwards. If the pack could not be had, the addresses are left as they are and the browser fetches each.
+const inMemory = new Map<string, string>();
+const withArt = (html: string) => (inMemory.size ? html.replace(/\/art\/([A-Za-z0-9-]+)\.svg/g, (whole, name) => inMemory.get(name) ?? whole) : html);
 function render(): void {
   if (!drawn) return; // still loading: nothing of the game is drawn yet
   music.set(moodNow());
   narrate();
   fit();
-  const app = document.getElementById('app')!;
+  const page = document.getElementById('app')!;
+  const app = { set innerHTML(html: string) { page.innerHTML = withArt(html); } }; // pictures come from the pack that was loaded at the start
   if (screen === 'ended' || screen === 'yearDone') {
     const e = state.ended;
     const lost = e?.kind === 'lost';
@@ -1344,8 +1349,12 @@ tellBriefing(); // some browsers allow it straight away; then the title is skipp
 // On a slow connection the page used to draw itself before its art arrived. Now a loading screen stays up while the list of
 // pictures is fetched and the ones the first screens need are loaded: first the logo, which then plays on the loading screen itself.
 const first = () => { if (!drawn) { drawn = true; render(); } };
+let bootShown = '';
 const boot = (done: number, total: number, logoReady: boolean) => {
   if (drawn) return;
+  const step = `${total ? Math.round((100 * done) / total) : -1}${logoReady}`; // redrawn only when the bar moves or the logo arrives
+  if (step === bootShown) return;
+  bootShown = step;
   const app = document.getElementById('app')!;
   const frames = logoReady ? LOGO_FRAMES.filter(hasArt) : [];
   const mark = frames.length ? `<div class="logo" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>` : `<div class="bootname">${esc(names.world)}</div>`;
@@ -1368,11 +1377,35 @@ function preload(list: string[]): Promise<void> {
       new Promise<void>((r) => setTimeout(r, 25000)), // a very slow line: start anyway, the rest keeps arriving
     ]));
 }
+/** Fetches every picture in one download, showing how far along it is, and keeps each as a copy in memory. False if that did not work. */
+async function loadPack(list: string[]): Promise<boolean> {
+  if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL || typeof Image === 'undefined') return false;
+  try {
+    const res = await fetch('/api/artpack');
+    if (!res.ok || !res.body) return false;
+    const full = Number(res.headers.get('X-Full-Size')) || 12_000_000;
+    // the logo's own frames are small: fetched beside the pack, so the logo can already play while the rest comes in
+    let logoReady = false;
+    void Promise.all(LOGO_FRAMES.filter((n) => list.includes(n)).map((n) => new Promise<void>((ok) => { const im = new Image(); im.onload = im.onerror = () => ok(); im.src = `/art/${n}.svg`; }))).then(() => { logoReady = true; });
+    const reader = res.body.getReader();
+    const parts: Uint8Array[] = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      boot(Math.min(got, full * 0.98), full, logoReady);
+    }
+    const all = JSON.parse(await new Blob(parts as BlobPart[]).text()) as Record<string, string>;
+    for (const [name, svg] of Object.entries(all)) inMemory.set(name, URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })));
+    return inMemory.size > 0;
+  } catch { return false; }
+}
 boot(0, 0, false);
-setTimeout(first, 45000); // if the list of pictures never comes, the game still starts, with its plain stand-ins
-fetch('/api/art').then((r) => r.json()).then((r) => {
+setTimeout(first, 60000); // if nothing ever comes, the game still starts, with its plain stand-ins
+fetch('/api/art').then((r) => r.json()).then(async (r) => {
   if (r.on) hasGenerator = !!r.on.generator;
   const list = (r.checked ?? []).map((c: { name: string }) => c.name) as string[];
   artNames = new Set(list);
-  return preload(list);
+  if (!(await loadPack(list))) await preload(list); // one download; if that fails, the pictures one by one
 }).then(first).catch(first);
