@@ -142,6 +142,6 @@ The code and the generated art are under the [MIT licence](LICENSE). Three thing
 
 ## Team
 
-Robbin and Teo. Robbin made the game, its rules and the generation; Teo made the art, the art pipeline and the interface pass.
+Robbin and Teo built everything together.
 
 <p align="center"><img src="src/ui/public/about/robbin-and-teo.jpg" alt="Robbin and Teo on their way to the Big Berlin Hack" width="320"></p>
