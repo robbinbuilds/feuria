@@ -7,6 +7,7 @@ import { briefing, yearContent } from '../content/index.ts';
 import { about } from '../content/about.ts';
 import { lore } from '../content/lore.ts';
 import { wiseFarewell, wiseNotes } from '../content/wise.ts';
+import { database } from '../content/database.ts';
 import * as E from '../engine/index.ts';
 import type { Action, AmbitionState, FinalType, GameEvent, GameState, Param, ResultLabel, TaskState, WorldParam } from '../engine/index.ts';
 import { LABELS, REGIONS, mapPos, sizeOf } from '../art/manifest.ts';
@@ -53,7 +54,12 @@ let last: { title: string; lines: string[]; story?: string | null; twist?: 'luck
 let storyCount = 0; // what the last action did
 let before: GameState['params'] | null = null; // parameters before the last action, to show the change
 let selected: { kind: 'task' | 'amb'; id: string } | null = null; // who the player is talking to
-let overlay: 'decision' | 'stakes' | 'report' | 'paper' | 'lore' | 'about' | null = null;
+let overlay: 'decision' | 'stakes' | 'report' | 'paper' | 'lore' | 'about' | 'wise' | null = null;
+// The Wise: after a season in which something happened, he rises from the bottom once the paper is put down.
+let seasonNotable: { text: string; problemId?: string; param?: string }[] = [];
+let wiseCard: { year: number; quarter: number; text: string; fact: string; source: string; level: number; ready: boolean; final: boolean; settle?: (g?: { text: string; fact: string; source: string }) => void } | null = null;
+let wisePending = false;
+let wiseOpenedAt = 0;
 let loreKey = ''; // the land the player asked about // the scroll laid over the map
 let reportImages: string[] = []; // pictures that belong to what just happened
 // The paper that appears when a season ends: facts from the game, wording from a template until the generator answers.
@@ -317,6 +323,12 @@ function dispatch(action: Action): void {
     if (e.type === 'turnedAway' && e.cost) { const who = state.ambitions.find((x) => x.id === e.ambitionId)!.content.person; seasonFacts.push({ rank: 2, headline: `${who.split(',')[0]} leaves ${names.world}`, text: `${who} was turned away and left ${names.world}.` }); }
     if (e.type === 'turningPoint') seasonFacts.push({ rank: 6, headline: title.replace(/^You chose: /, '').replace(/[“”]/g, ''), text: `The decision of the year: ${title.replace(/^You chose: /, '')}. ${RESULT[e.label].join('. ')}` });
     if (e.type === 'mainResolved') { const m = context.content!.mainTasks[e.index]; chapter(state.year).troubles.push(`${m.title}: ${e.success ? 'it turned out well' : 'it went wrong'}. ${(e.success ? m.succeeded : m.failed) ?? ''}`); }
+    if (e.type === 'mainResolved') { const m = context.content!.mainTasks[e.index]; seasonNotable.push({ text: `${m.title}: ${e.success ? 'it turned out well' : 'it went wrong'}. ${(e.success ? m.succeeded : m.failed) ?? ''}`, problemId: m.problemId }); }
+    if (e.type === 'crisisStarted') { const cr = context.content!.crises[`${e.param}:${e.side}`]; seasonNotable.push({ text: `A crisis began: ${cr.title}. ${cr.text}`, param: e.param }); }
+    if (e.type === 'crisisCompleted') seasonNotable.push({ text: `A crisis was answered in time: ${P[e.param]} is back in balance.`, param: e.param });
+    if (e.type === 'backed') { const who = state.ambitions.find((x) => x.id === e.ambitionId)!.content; seasonNotable.push({ text: `The outsider backed ${who.person}, who wanted to: ${who.idea} ${e.outcome === 'success' ? 'It worked.' : e.outcome === 'failed' ? 'It did not work out.' : 'The idea was reckless and did damage.'}`, param: 'aether' }); }
+    if (e.type === 'turnedAway' && e.cost) { const who = state.ambitions.find((x) => x.id === e.ambitionId)!.content; seasonNotable.push({ text: `${who.person} was turned away and took the idea to ${names.rivals.ameron}: ${who.idea}`, param: 'independence' }); }
+    if (e.type === 'turningPoint') seasonNotable.push({ text: `The decision of the year: ${title.replace(/^You chose: /, '')}. ${RESULT[e.label].join('. ')}` });
     if (e.type === 'mainResolved') reportImages.push(`trouble-${context.content!.mainTasks[e.index].problemId ?? ''}-${e.success ? 'good' : 'bad'}`);
     if (e.type === 'crisisStarted') reportImages.push(`crisis-${e.param}-${e.side}`);
     if (e.type === 'turningPoint') reportImages.push(`tp${state.year}-${action.type === 'turningPoint' ? action.choice : ''}`);
@@ -341,6 +353,7 @@ function dispatch(action: Action): void {
         : `<b class="down">The tide pulls harder.</b> ${P.orbs} now ${num(-tn.orbs)} a season, where it was ${num(-tw.orbs)}.`;
       lines.push(text);
       reportImages.push(eased ? 'tide-turned' : 'tide-pulling');
+      if (eased) seasonNotable.push({ text: plain(text), param: 'orbs' });
       if (eased && !turned) lines.push(`<span class="muted">Every ${config.ambio.holdsBack} ${P.ambio} ${names.world} holds takes one off what the tide takes each season.</span>`);
       seasonFacts.push({ rank: turned && eased ? 6 : 3, headline: turned && eased ? 'The tide turns' : eased ? 'The tide eases' : 'The tide pulls harder', text: plain(text) });
     }
@@ -440,7 +453,8 @@ function dispatch(action: Action): void {
   // Only the end of a year still opens the paper by itself.
   if (action.type === 'endQuarter' && res.state.phase !== 'ended') { makeEdition(state, res.state); overlay = 'paper'; unread = false; freshEdition = true; }
   { const when = `Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}`; for (const f of seasonFacts.slice(factsBefore)) storyLog.push({ when, fact: f }); }
-  if (action.type === 'beginYear' || action.type === 'endQuarter') { seasonStart = { ...res.state.params }; seasonFacts = []; }
+  if (action.type === 'endQuarter' && res.state.phase !== 'ended' && seasonNotable.length) askWise(state.year, state.quarter, seasonNotable);
+  if (action.type === 'beginYear' || action.type === 'endQuarter') { seasonStart = { ...res.state.params }; seasonFacts = []; seasonNotable = []; }
   state = res.state;
   if (action.type === 'turningPoint' && state.year < YEARS_PLAYABLE) {
     // The path is known now: start writing next year while the player finishes this one.
@@ -526,6 +540,43 @@ function councilNotes(now: GameState): string[] {
   if (!now.turningPointChosen) out.push(now.quarter === 4 ? `The decision of the year is before the Council: ${c.turningPoint.title.toLowerCase()}.` : `In autumn the Council must decide for all of ${names.world}.`);
   return out;
 }
+/** Asks Gemini what the Wise says about the season. Until it answers (or if it cannot), a written fallback is ready. */
+function askWise(year: number, quarter: number, notable: { text: string; problemId?: string; param?: string }[]): void {
+  const level = Math.max(1, Math.min(4, year));
+  const fromData = notable.map((n) => n.problemId).filter(Boolean).map((id) => database.find((p) => p.id === id)).find(Boolean) ?? database.find((p) => p.year === year);
+  const fact = fromData?.dataPoints[0]?.fact ?? '';
+  // years 1 and 2 stay veiled: the hand-written note; years 3 and 4 may say the real fact plainly
+  const fallback = level <= 2 ? (wiseNotes[year] ?? []).join(' ') : `In your world, it is no different. ${fact}`;
+  const card: NonNullable<typeof wiseCard> = { year, quarter, text: fallback, fact, source: fromData?.sources[0] ?? '', level, ready: useSamples, final: useSamples };
+  wiseCard = card;
+  wisePending = true;
+  if (useSamples) return;
+  // Gemini has all the time the player spends with the paper; the wait only starts once the Wise is on screen (see wiseOpened).
+  const settle = (g?: { text: string; fact: string; source: string }) => {
+    if (card.final) return;
+    if (g) { card.text = g.text; card.fact = g.fact; card.source = g.source; }
+    card.ready = card.final = true;
+    if (overlay === 'wise' && wiseCard === card) render();
+  };
+  card.settle = settle;
+  fetch('/api/wise', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ year, season: SEASON[quarter], happened: notable.map((n) => n.text), problemIds: notable.map((n) => n.problemId).filter(Boolean), params: [...new Set(notable.map((n) => n.param).filter(Boolean))] }) })
+    .then((r) => r.json()).then((g) => settle(g.wise ?? undefined))
+    .catch(() => settle());
+}
+/** The Wise, risen from the bottom of the screen: his picture on the left, his words on the papyrus beside him. */
+function wisePanel(): string {
+  const c = wiseCard!;
+  const figure = hasArt('wise-man') ? (hasArt('wise-man-frame2') ? `<img class="px f1" src="/art/wise-man.svg" alt=""><img class="px f2" src="/art/wise-man-frame2.svg" alt="">` : img('wise-man')) : `<span class="wisestand">${img('thing-wise-note')}</span>`;
+  const host = (() => { try { return new URL(c.source).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+  const proof = c.level >= 3 && c.fact ? `<p class="proof"><b>In your world:</b> ${esc(c.fact)}${host ? ` <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(host)}</a>` : ''}</p>` : `<p class="proof">${c.level === 1 ? 'Something like this is happening where you come from.' : 'This is happening where you come from, right now.'}</p>`;
+  const age = Date.now() - wiseOpenedAt;
+  return `<div class="wiseveil"></div><div class="wisepanel" style="${at(0, 112, 480, 158)};animation-delay:-${Math.min(age, 600)}ms">
+    <div class="wiseart">${figure}</div>
+    <div class="papyrus"><div class="kicker">${names.wise} · ${SEASON[c.quarter]} of year ${c.year}</div>
+      ${c.ready ? `<p class="saying">${esc(c.text)}</p>${proof}` : '<p class="saying muted">…</p>'}
+      <div class="actions"><button class="primary" data-overlay="">${yearTurns ? 'On to the next year →' : 'Continue →'}</button></div></div></div>`;
+}
+
 let editionCount = 0;
 /** Everything that happened, in order and in words. Every request to the generator carries it, so the story holds together. */
 let storyLog: { when: string; fact: { text: string; long?: string } }[] = [];
@@ -644,7 +695,7 @@ function start(): void {
   gameId = `play-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; rowSeq = 0; endingShare = ''; endingCompare = ''; ownDraft = ''; ownBusy = false; ownRefusal = ''; plantQueue = [];
   editionCount = 0;
   monuments = [];
-  storyLog = []; rewritten.clear(); lastStage = null; pendingGlow.clear(); activeGlow.clear();
+  storyLog = []; rewritten.clear(); seasonNotable = []; wiseCard = null; wisePending = false; lastStage = null; pendingGlow.clear(); activeGlow.clear();
   log = []; last = null; before = null; paper = null; chronicle = []; selected = null; overlay = null; edition = null; unread = false; freshEdition = false; seasonFacts = []; seasonStart = null; yearTurns = false;
   void beginYear();
 }
@@ -1254,8 +1305,7 @@ function render(): void {
     const intro = state.content!.intro ?? { title: `Year ${state.year}`, paragraphs: ['A new year begins.'] };
     const prev = state.path[state.path.length - 1];
     const recap = prev && last ? `<div class="recap"><b>How year ${prev.year} ended.</b> ${last.lines.map((l) => `<div>${l}</div>`).join('')}</div>` : '';
-    const wise = wiseNotes[state.year] ? `<div class="wise">${img('thing-wise-note', 'wiseseal')}<b>A note from ${names.wise}, slipped under your door</b>${wiseNotes[state.year].map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : '';
-    scroll = `${recap}${img(`year-${state.year}`, 'card')}<h1>${esc(intro.title)}</h1>${intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}${wise}<div class="actions"><button class="primary" data-go>Begin the year →</button></div>`;
+    scroll = `${recap}${img(`year-${state.year}`, 'card')}<h1>${esc(intro.title)}</h1>${intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}<div class="actions"><button class="primary" data-go>Begin the year →</button></div>`;
   } else if (overlay === 'decision' && state.quarter === 4 && !state.turningPointChosen) scroll = decisionScroll();
   else if (overlay === 'stakes') scroll = stakesScroll();
   else if (overlay === 'lore' && lore[loreKey]) scroll = `<div class="loreart">${(LORE_ART[loreKey] ?? []).filter(hasArt).map((n) => { const [w, h] = sizeOf(n); const k = h > 30 ? 0.7 : 1.4; return `<img class="px" src="/art/${n}.svg" alt="" style="width:calc(var(--s)*${(w * k).toFixed(1)}px);height:calc(var(--s)*${(h * k).toFixed(1)}px)">`; }).join('')}</div><h1>${esc(lore[loreKey].title)}</h1><p class="small muted">What is told about it. Little of it is certain.</p>${lore[loreKey].paragraphs.map((t) => `<p>${esc(t)}</p>`).join('')}<div class="actions"><button class="primary" data-overlay="">Back to the map</button></div>`;
@@ -1274,6 +1324,7 @@ function render(): void {
     <div class="hall" style="${at(332, 22, 146, 176)}">${playing ? waitingHall() : ''}</div>
     <div class="letterpanel ${speaking ? '' : 'idle'}" style="${at(77, 209, 274, 56)}">${playing ? letterPanel() : ''}</div>
     <div class="command" style="${at(360, 204, 116, 66)}">${playing ? commandPanel() : ''}</div>
+    ${overlay === 'wise' && wiseCard ? wisePanel() : ''}
     ${scroll ? (scroll.includes('class="paper edition"')
       ? `<div class="scroll newsstand" style="${at(40, 4, 400, 262)}">${scroll}</div>`
       : `<div class="scroll ${hasArt('ui-scroll') ? 'drawn' : ''}" style="${at(40, 15, 400, 240)}">${img('ui-scroll', 'scrollbg')}<div class="scrolltext">${scroll}</div></div>`) : ''}</div>`;
@@ -1310,6 +1361,12 @@ document.addEventListener('click', (ev) => {
     (overlay === 'paper' || wasPaper ? sfx.paper : sfx.click)();
     if (overlay === 'paper') { unread = false; }
     if (!overlay) freshEdition = false;
+    if (!overlay && wasPaper && wisePending && wiseCard) {
+      wisePending = false; overlay = 'wise'; wiseOpenedAt = Date.now();
+      const card = wiseCard;
+      if (!card.final) setTimeout(() => card.settle?.(), 6000); // at most six seconds on screen before the written words take its place
+      return render();
+    }
     if (!overlay && yearTurns) { yearTurns = false; return void beginYear(); }
     render();
   }

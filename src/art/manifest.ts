@@ -241,6 +241,8 @@ export const assets: Asset[] = [
 for (const p of WORLD_PARAMS) for (const side of ['low', 'high']) assets.push({ name: `state-${p}-${side}-near`, list: 'B', group: 'Map: in-between states', w: 48, h: 40 });
 for (const n of ['ambition-worked', 'ambition-failed', 'ambition-reckless', 'ambition-left', 'tide-pulling', 'tide-turned']) assets.push({ name: n, list: 'C', group: 'Moments', w: 320, h: 180 });
 assets.push({ name: 'paper-reveal', list: 'H', group: 'Newspaper', w: 192, h: 128 }, { name: 'thing-wise-note', list: 'D', group: 'Things', w: 48, h: 48 });
+// The Wise, who rises from the bottom of the screen after a season in which something happened (docs/art-requests-3.md).
+assets.push({ name: 'wise-man', list: 'E', group: 'The Wise', w: 128, h: 128 }, { name: 'wise-man-frame2', list: 'E', group: 'The Wise', w: 128, h: 128 });
 for (const who of ['ysolde', 'maud', 'sela-brightwater', 'ansel-brook', 'tamsin-reed', 'keth-arden', 'petra-lind', 'joss-marrow', 'idony-vale', 'berrin-holt', 'lysa-thorne', 'corin-ash']) assets.push({ name: `idea-${who}`, list: 'C', group: 'Scenes: ideas', w: 320, h: 180 });
 for (const id of ['tolls', 'cheap-hollows', 'dry-summer', 'drake-sickness', 'ember-road', 'dark-leyline', 'closed-road', 'march', 'fleet-price', 'flood', 'old-debt', 'masters-leave', 'pamphlets', 'crystal-buyers', 'makers-return', 'common-chest', 'new-leyline', 'learn-from-us', 'backed-returns', 'sent-returns']) assets.push({ name: `event-${id}`, list: 'C', group: 'Scenes: urgent letters', w: 320, h: 180 });
 // Teo's second delivery: a second frame for pieces that move, a walking figure for every character, and the map in each season.

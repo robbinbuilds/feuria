@@ -131,7 +131,7 @@ function generator(): Plugin {
             return res.end(JSON.stringify({ svg: null, errors: [(err as Error).message] }));
           }
         }
-        if (req.method !== 'POST' || !['/api/year', '/api/ending', '/api/edition', '/api/outcome', '/api/letters', '/api/reading', '/api/consequence'].includes(req.url ?? '')) return next();
+        if (req.method !== 'POST' || !['/api/year', '/api/ending', '/api/edition', '/api/outcome', '/api/letters', '/api/reading', '/api/consequence', '/api/wise'].includes(req.url ?? '')) return next();
         let body = '';
         for await (const chunk of req) body += chunk;
         const key = req.url + body;
@@ -139,7 +139,7 @@ function generator(): Plugin {
           if (!cache.has(key)) {
             const gen = await import('../gen/scenario.ts');
             const input = JSON.parse(body);
-            const out = req.url === '/api/reading' ? await gen.generateReading(input) : req.url === '/api/consequence' ? await gen.generateConsequence(input) : req.url === '/api/letters' ? await gen.generateLetters(input) : req.url === '/api/year' ? await gen.generateYear(input) : req.url === '/api/ending' ? await gen.generateEnding(input) : req.url === '/api/outcome' ? await gen.generateOutcome(input) : await gen.generateEdition(input);
+            const out = req.url === '/api/wise' ? await gen.generateWise(input) : req.url === '/api/reading' ? await gen.generateReading(input) : req.url === '/api/consequence' ? await gen.generateConsequence(input) : req.url === '/api/letters' ? await gen.generateLetters(input) : req.url === '/api/year' ? await gen.generateYear(input) : req.url === '/api/ending' ? await gen.generateEnding(input) : req.url === '/api/outcome' ? await gen.generateOutcome(input) : await gen.generateEdition(input);
             if ((out as { source: string }).source === 'generated') cache.set(key, out);
             else { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(out)); }
           }
