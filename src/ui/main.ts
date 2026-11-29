@@ -1240,7 +1240,7 @@ function render(): void {
   }
   let scroll = '';
   const mast = `${logo() || img('ui-title', 'title')}${hasArt('ui-title-orbs') || hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}`;
-  const aboutScroll = () => `<h1>${esc(about.title)}</h1><p class="spoiler">${esc(about.spoiler)}</p>${about.sections.map((sec) => `<h3 class="sub">${esc(sec.head)}</h3>${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
+  const aboutScroll = () => `<h1>${esc(about.title)}</h1><p class="spoiler">${esc(about.spoiler)}</p>${about.sections.map((sec, k) => `<h3 class="sub">${esc(sec.head)}</h3>${k === 0 ? `<figure class="makers"><span class="pxframe"><img src="${about.photo.src}" alt="${esc(about.photo.caption)}"></span><figcaption>${esc(about.photo.caption)}</figcaption></figure>` : ''}${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
       <div class="actions"><button class="primary" data-overlay="">${screen === 'briefing' ? 'Back' : 'Back to the map'}</button></div>`;
   if (overlay === 'about' && (screen === 'briefing' || screen === 'play')) scroll = aboutScroll();
   else if (screen === 'briefing' && !entered) scroll = `${mast}<p class="enterline">A story of four years, told with sound.</p>

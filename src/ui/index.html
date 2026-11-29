@@ -457,6 +457,16 @@ button.mapname:hover { background:rgba(46,36,25,.55); text-decoration:none; }
 .scrolltext .spoiler { font-family:var(--label); font-size:.62em; line-height:1.4; padding:var(--gap) calc(var(--gap)*1.5); border:1px dashed var(--wood2); border-radius:3px; margin:0 0 var(--gap); }
 .map:has(.scenecard) .aboutbtn { visibility:hidden; }
 .scrolltext .spoiler ~ h3.sub { margin:calc(var(--gap)*2.5) 0 calc(var(--gap)*.5); } .scrolltext .spoiler + h3.sub { margin-top:var(--gap); }
+/* the makers' photo in the About scroll, in a pixel frame: dark outline, wood, a gold lip, and four gold studs in the corners.
+   Every step is a whole number of stage pixels, so the frame has the same hard edges as the rest of the interface. */
+.makers { float:right; width:34%; margin:0 0 var(--gap) var(--padx); padding:0; text-align:center; }
+.makers figcaption { font:400 .5em/1.3 var(--label); color:var(--wood); margin-top:calc(var(--s)*3px); }
+.pxframe { --u:calc(var(--s)*1px); position:relative; display:block; padding:calc(var(--u)*4); background:#7c4d2b;
+  box-shadow:inset 0 0 0 var(--u) #222020, inset 0 0 0 calc(var(--u)*2) #a5835a, inset 0 0 0 calc(var(--u)*3) #5f432f, 0 var(--u) 0 var(--u) rgba(0,0,0,.35); }
+.pxframe img { display:block; width:100%; height:auto; box-shadow:0 0 0 var(--u) #e8c860, 0 0 0 calc(var(--u)*2) #222020; }
+.pxframe::before, .pxframe::after { content:''; position:absolute; left:var(--u); right:var(--u); height:calc(var(--u)*2); pointer-events:none;
+  background:linear-gradient(#e8c860, #e8c860) left/calc(var(--u)*2) 100% no-repeat, linear-gradient(#e8c860, #e8c860) right/calc(var(--u)*2) 100% no-repeat; }
+.pxframe::before { top:var(--u); } .pxframe::after { bottom:var(--u); }
 </style>
 </head>
 <body>
