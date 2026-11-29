@@ -72,15 +72,24 @@ frames.push({ id: 'loop', title: '1 · One step of the game', sub: 'who decides 
   ])}
   <h3>Sizes are the only link between text and numbers</h3>
   ${table(['Label in content', 'Number in the engine'], [['small', S.small], ['medium', S.medium], ['large', S.large]], [1])}
-  <p class="note">All parameters run from ${c.paramMin} to ${c.paramMax}. The same seed and the same choices always give the same game.</p>` });
+  <p class="note">All parameters run from ${c.paramMin} to ${c.paramMax}. The same seed and the same choices always give the same game.</p>
+  <h3>What the player is shown, and when</h3>
+  ${table(['Moment', 'Shown', 'Not shown'], [
+    ['Before answering a letter', 'which parameters each answer moves, as arrows: ▲ ▲▲ ▲▲▲ for small, medium, large; whether it helps the larger trouble', 'the numbers, and whether the answer will take a turn'],
+    ['Before backing an idea', 'its odds, and after asking around whether it is sound or reckless', 'the roll'],
+    ['After any step', 'the exact changes, the roll, the twist, a story of what followed, and what earlier games chose', ''],
+    ['At all times', 'the seven numbers, the tide per season as ▼ on the bar, amber and red on the map', ''],
+  ])}
+  <h3>Memory</h3>
+  ${flow(box('Story log', 'every answer, outcome, idea, crisis, decision and edition, as one dated sentence each; the last 60 are kept'), arrow('sent with'), box('Every Gemini request', 'year, letters, outcome, newspaper, ending', 'grey'), arrow(), box('Text that remembers', 'a writer can name what the outsider did to their trade or their terrazone'))}` });
 
 const tide0 = { orbs: c.slip.orbs, independence: c.slip.independence, aether: c.slip.aether } as Record<string, number>;
 const MOVES: Record<string, string> = {
   roots: 'answers; a reckless idea; Aether too high',
-  orbs: 'the tide; answers; backing an idea; the decision of the year; Independence too high',
+  orbs: 'the tide; answers; backing an idea; a trouble solved at its root; the decision of the year; Independence too high',
   aether: 'the tide; answers; ideas that work',
   unity: 'answers; the decision of the year; events left unanswered',
-  people: `answers; every answered letter +${c.listening.peoplePerAnswer}; every letter left open −${sz(c.openTask.peoplePerQuarter)}; Orbs or Roots too low`,
+  people: `answers; every answered letter +${c.listening.peoplePerAnswer}; every letter left open −${sz(c.openTask.peoplePerQuarter)}; a trouble solved or failed; Orbs or Roots too low`,
   independence: 'the tide; answers; every ambitious Feurian turned away',
 };
 const STANDING_TEXT: Record<string, [string, string]> = {
@@ -112,6 +121,7 @@ frames.push({ id: 'metrics', title: '2 · The six parameters and Ambio', sub: 's
     ['raises risk', `share of reckless ideas +${pct(c.odds.recklessPerAmbio, 1)} points per Ambio, at most +${pct(c.odds.recklessAmbioMax, 1)}`],
     ['unlocks the bold decision', `needs ${c.ambio.boldCost} Ambio and Unity not too low; it spends them`]])}` });
 
+const plainFx = (list: { param: string; dir: string; size: 'small' | 'medium' | 'large' }[]) => list.map((e) => `${P[e.param as WorldParam]} ${sign((e.dir === 'up' ? 1 : -1) * sz(e.size))}`).join(', ') || 'nothing';
 const budget = (n: number) => c.clock.base + Math.ceil(c.clock.perConversation * n);
 frames.push({ id: 'math', title: '3 · How each number is calculated', sub: 'every formula in the engine', html: `
   <h3>An answer to a letter</h3>
@@ -144,7 +154,7 @@ line       = floor(letters / 2) + 1
              + ${c.progress.redRaisesLine} while any parameter is red
 solved     = progress ≥ line at its deadline
              (end of season ${c.deadlines[0]} and ${c.deadlines[1]})
-solved     → Ambio +${c.ambio.mainSolved}</pre>
+solved     → Ambio +${c.ambio.mainSolved}, ${plainFx(c.mainResult.succeeded)}\nfailed     → ${plainFx(c.mainResult.failed)}</pre>
   <h3>Time</h3>
   <pre>conversations = ${c.clock.base} + ceil(${c.clock.perConversation} × waiting)
  5 waiting → ${budget(5)}    8 waiting → ${budget(8)}    12 waiting → ${budget(12)}
@@ -153,8 +163,8 @@ letter left open = People −${sz(c.openTask.peoplePerQuarter)} at season's end<
   <div class="cols"><div>
   <h3>Crisis and collapse</h3>
   <pre>red at season's end   → crisis: ${c.crisis.letters} letter
-not answered by the end
- of the next season   → Feuria is lost
+not answered within
+ ${c.crisis.quarters} season${c.crisis.quarters === 1 ? '' : 's'} after that    → Feuria is lost
 answered              → parameter set to red edge ± ${c.crisis.returnMargin}
 ${c.crisis.collapseAt} or more red at once   → Feuria comes apart (lost)</pre>
   </div><div>
@@ -236,6 +246,7 @@ frames.push({ id: 'year', title: '5 · The shape of a year', sub: 'four seasons,
     ['Real-world problems in the data base that generated letters retell', database.length],
     ...(dataPoints ? [['Data points with sources behind those problems', dataPoints] as (string | number)[]] : []),
   ], [1])}
+  <p class="note">Each year opens with a hand-written note from ${names.wise}, each a little plainer than the last about which world this is; the last one is printed in the final newspaper. No real-world name is used anywhere.</p>
   <p class="note">The player cannot hear everyone: a season fits about ${budget(7)} conversations when 7 are waiting. Which letters go unanswered is itself a choice.</p>` });
 
 const resultRow = (choice: 'Bold' | 'Safe', labels: ResultLabel[]) => [`<b>${choice}</b>`, ...labels.map((l) => `<b>${LABEL_GAME[l]}</b><br>${effects(c.resultEffects[l])}`), choice === 'Bold' ? `tide −${c.slip.afterBold} for good, Ambio −${c.ambio.boldCost}` : `tide +${c.slip.afterSafe} for good; what it gives shrinks: ${c.safeWorth.map((w) => `${pct(w, 1)}%`).join(' → ')}`];
@@ -254,7 +265,7 @@ frames.push({ id: 'scenarios', title: '6 · Map of all possible scenarios', sub:
   </div><div>
   <h3>How the ending is chosen: first match wins</h3>
   ${table(['#', 'Check', 'Ending'], [
-    ['at any season', 'a crisis letter not answered in time', '<span class="down">Feuria is lost</span>'],
+    ['at any season', `a crisis letter not answered within ${c.crisis.quarters} season${c.crisis.quarters === 1 ? '' : 's'}`, '<span class="down">Feuria is lost</span>'],
     ['at any season', `${c.crisis.collapseAt} or more parameters red at once`, '<span class="down">Feuria comes apart</span>'],
     [1, 'after year 4: any parameter red', ENDING_NAME.outOfBalance], [2, 'no bold decision was ever taken', ENDING_NAME.stoodStill],
     [3, 'two or more bold decisions with no trouble solved', ENDING_NAME.overreached], [4, 'Ambio is 0', ENDING_NAME.spent],
@@ -270,6 +281,9 @@ frames.push({ id: 'gemini', title: '7 · Gemini: what it writes, and how it is k
   <h3>Writing a year</h3>
   ${flow(box('Engine state', 'year, path code, world facts, red zones'), arrow(), box('Data base', `${database.length} real problems with data points, retold in Feurian words`, 'dash'), arrow(), box('Gemini', 'JSON only, to a fixed schema', 'grey'), arrow(), box('Assemble', 'ids, writers, the hand-written decision, crises and events are added by code'), arrow(), box('Checks', 'validator + four word and data checks'), arrow('pass'), box('Engine', 'the year begins', 'key'))}
   ${flow(box('Checks fail', 'which sentence, which word', 'dash'), arrow(), box('Repair', 'only the failing sentences are rewritten'), arrow(), box('Up to 3 attempts', 'each with the errors of the last'), arrow('still failing'), box('Fallback', 'the hand-written sample year: the game never waits on a failure', 'grey'))}
+  <h3>Rewriting each season's letters from the story</h3>
+  ${flow(box('Engine', 'has already fixed who writes, about what, and what each answer does', 'key'), arrow('first drafts + what each answer does'), box('Story log', 'what the outsider did so far', 'dash'), arrow(), box('Gemini', 'rewrites the words only: same writer, same trouble, same two answers', 'grey'), arrow('checked one by one'), box('Letters that remember', 'a letter that fails its checks keeps its first draft'))}
+  <p class="note">This is the second place where the split pays off: because effects are fixed before any text exists, the words of a letter can be rewritten mid-game without the rules noticing.</p>
   <h3>The schema is the safeguard</h3>
   <p>An answer in the schema has two lists, <code>costs</code> and <code>helps</code>. Gemini can only name a parameter and a size in each. Direction comes from which list it is in, the number comes from the engine. The model has no field in which it could write a number.</p>
   <pre>"answers": [ { "label": "Build one leyline through all terrazones",
@@ -283,11 +297,13 @@ frames.push({ id: 'gemini', title: '7 · Gemini: what it writes, and how it is k
     ['Modern words', 'company, budget, subsidy, industry, programme …', 'the voice stays inside the world'],
     ['Loaded words (answers only)', 'ignore, abandon, look away …', 'neither answer may be framed as the wrong one'],
     ['Data rules', 'a letter that retells no data point, a trouble without its problem', 'every letter stands on a real fact'],
-    ['Writers (by construction, not a check)', 'whoever writes crisis or urgent letters is left out of the list Gemini may pick writers from', 'fewer people appear twice on the map'],
+    ['Spread of costs', 'a year where more than 40% of the answers cost Orbs, or fewer than two bring Orbs in', 'otherwise Orbs only ever falls and every season ends in the same crisis'],
+    ['Writers (by construction, not a check)', 'whoever writes crisis or urgent letters, and every ambitious Feurian, is left out of the list Gemini may pick letter writers from', 'nobody is a complainer in one year and a visionary in the next'],
   ])}
   <h3>Every call to Gemini in one game</h3>
   ${table(['Call', 'When', 'Input', 'Output', 'Measured', 'If it fails'], [
-    ['Year', 'while the player reads the scene before it', 'path code, world facts, red zones, problems of that year', 'scene, 2 troubles with letters, side story, ideas', 'about 8 to 10 s', 'sample year'],
+    ['Year', 'years 2 to 4, while the player reads the scene before it. Year 1 starts at once from the hand-written year', 'path code, world facts, red zones, problems of that year, the story log', 'scene, 2 troubles with letters, side story, ideas', 'about 8 to 10 s; 30 s limit', 'sample year'],
+    ['Letters', 'at the start of each season', 'the first drafts, what each answer does, the story log', 'the same letters, reworded to continue the story', '25 s limit', 'the first drafts'],
     ['Outcome', 'after every answer', 'the letter, the answer, what the engine changed, the twist', '2 or 3 sentences that make the changes make sense', '1.1 to 2.6 s (3 calls)', 'a plain sentence'],
     ['Newspaper', 'end of every season', 'what happened, state in words', 'front page: headline, article, briefs, a voice, a notice, what to draw', 'shown when done, 12 s limit', 'template edition'],
     ['Monument', 'after the decision of the year', 'the decision, the choice, the result', 'one object to draw and its name', 'under 12 s limit', 'no monument'],
@@ -399,7 +415,7 @@ frames.push({ id: 'proof', title: '11 · How we know it holds', sub: 'tests, aut
   <p>24 tests on the rules alone, from a neutral world, so they hold whatever the numbers in the config are: the tide, Ambio, twists, events, crises, collapse, the decision, the path code.</p>
   </div><div>
   <h3>Automatic players</h3>
-  <p>Five ways of playing run thousands of games against the engine. They only use what a player could know: whether an idea is reckless is read only after asking around. The table to the right of the map above is made by them, in this page, now.</p>
+  <p>Five ways of playing run thousands of games against the engine. They only use what a player could know: whether an idea is reckless is read only after asking around. The table under the map in frame 6 is made by them, in this page, now; frame 10 shows the same question asked of 10,000 games in ClickHouse.</p>
   </div><div>
   <h3>The real page, played by a script</h3>
   <p>A driver clicks through the actual page in three styles and saves screens along the way, with sample content and with live Gemini and Espresso. That is how the first crisis was timed at 4 to 6 choices.</p>
