@@ -1,7 +1,7 @@
 // Draws the map of Feuria from the pieces in src/art/scene.ts. Used by the game and by the art check page.
 // Everything is placed in the pixels of the base map and shown through a 16 by 9 window on its middle.
 import { KITS, MAP, sizeOf } from '../art/manifest.ts';
-import { BEACONS, PRESENCE, SCENERY, SEASON_LAYER, STATE_SPOT } from '../art/scene.ts';
+import { BEACONS, PRESENCE, SCENERY, SEASON_LAYER, STAGE_SCALE, STATE_SPOT } from '../art/scene.ts';
 import type { Side, WorldParam } from '../engine/types.ts';
 
 const SHOWN = (MAP.h * 16) / 9; // the width of the map that fits the window
@@ -25,14 +25,27 @@ export interface MapState {
 
 /** The map as a stack of pictures. `has` says which pictures exist; a missing one is simply left out. */
 export interface Extra { src: string; x: number; y: number; w: number; h: number; title: string }
+/** How large each kind of piece is drawn. The stages (what changes) are the largest; scenery, units and banners smaller. */
+function scaleOf(art: string, cls: string, ground: boolean): number {
+  if (cls.includes('state')) return STAGE_SCALE;
+  if (art.startsWith('presence')) return 0.7; // the foreign fleets are a warning at the edge, not the subject
+  if (ground || art.startsWith('terrain')) return 1;
+  if (art.startsWith('ambio')) return 0.85;
+  if (art.startsWith('unit') || art.startsWith('banner')) return 0.7;
+  return 0.8;
+}
+type Rect = { x: number; y: number; w: number; h: number };
+function rectOf(art: string, x: number, y: number, at: 'feet' | 'center', k: number): Rect {
+  const [fw, fh] = sizeOf(art);
+  const w = Math.round(fw * k), h = Math.round(fh * k);
+  return { x: Math.round(x - w / 2), y: at === 'center' ? Math.round(y - h / 2) : y - h, w, h };
+}
+const overlap = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 export function drawMap(m: MapState, has: (name: string) => boolean, extra: Extra[] = []): string {
   const out: string[] = [];
-  const piece = (art: string, x: number, y: number, at: 'feet' | 'center' = 'feet', z = 0, cls = '') => {
+  const piece = (art: string, x: number, y: number, at: 'feet' | 'center' = 'feet', z = 0, cls = '', ground = false) => {
     if (!has(art)) return;
-    const [fw, fh] = sizeOf(art);
-    // Scenery is drawn a little smaller than the states, so what changes stands out from what is always there.
-    const k = art.startsWith('presence') ? 0.7 : cls.includes('state') || z <= 1 || art.startsWith('ambio') ? 1 : 0.8; // the foreign fleets are a warning at the edge, not the subject
-    const w = Math.round(fw * k), h = Math.round(fh * k);
+    const { w, h } = rectOf(art, x, y, at, scaleOf(art, cls, ground));
     const two = has(`${art}-frame2`); // a piece with a second frame moves: the two are shown in turn
     // pieces do not all move at the same moment: each starts its turn a little later, by where it stands
     const delay = two ? `;animation-delay:-${((x * 7 + y * 13) % 12) / 10}s` : '';
@@ -49,8 +62,14 @@ export function drawMap(m: MapState, has: (name: string) => boolean, extra: Extr
     const own = `state-${p}-${side}-near`;
     return has(own) ? { p, art: own, cls: 'state' } : has(`state-${p}-${side}`) ? { p, art: `state-${p}-${side}`, cls: 'state nearred' } : null;
   }).filter((x): x is { p: WorldParam; art: string; cls: string } => x !== null);
-  const hidden = new Set([...shown, ...near.filter((n) => n.cls === 'state').map((n) => n.p)].flatMap((p) => STATE_SPOT[p].hides));
-  for (const p of SCENERY) if (!p.id || !hidden.has(p.id)) piece(p.art, p.x, p.y, p.at ?? 'feet', p.ground ? 1 : 10 + p.y);
+  // A stage that shows its state clears everything under it, so the change is never mixed with the scenery around it.
+  const stages = [...shown, ...near.map((n) => n.p)].map((p) => rectOf('state-roots-low', STATE_SPOT[p].x, STATE_SPOT[p].y, 'feet', STAGE_SCALE));
+  const cleared = (r: Rect) => stages.some((st) => overlap(r, st) > 0.25 * r.w * r.h);
+  for (const p of SCENERY) {
+    const at = p.at ?? 'feet';
+    if (cleared(rectOf(p.art, p.x, p.y, at, scaleOf(p.art, '', !!p.ground)))) continue;
+    piece(p.art, p.x, p.y, at, p.ground ? 1 : 10 + p.y, '', !!p.ground);
+  }
   piece(`ambio-${m.ambio}`, BEACONS.x, BEACONS.y, 'feet', 10 + BEACONS.y);
   const kit = `season-${m.season}`;
   if (has(kit))
@@ -58,6 +77,7 @@ export function drawMap(m: MapState, has: (name: string) => boolean, extra: Extr
       const b = KITS[m.season]?.[s.sprite];
       if (!b) continue;
       const [sx, sy, w, h] = b;
+      if (cleared({ x: Math.round(s.x - w / 2), y: s.y - h, w, h })) continue;
       // one sprite cut out of the season's sheet
       out.push(`<span class="px mp kit" style="${boxStyle(s.x, s.y, w, h, 'feet', 12 + s.y)};background-image:url(/art/${kit}.svg);background-size:${pct(64, w)} ${pct(32, h)};background-position:${64 === w ? 0 : pct(sx, 64 - w)} ${32 === h ? 0 : pct(sy, 32 - h)}"></span>`);
     }

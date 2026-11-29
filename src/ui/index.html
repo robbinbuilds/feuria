@@ -11,7 +11,7 @@
 :root { --label:"PT Sans Caption", "PT Sans", system-ui, sans-serif; --serif:"Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif; --s:2.5; --bg:#16130f; --wood:#5c4330; --wood2:#2e2419; --stone:#8d8676; --parch:#eee2c4; --parch2:#e0cfa8; --ink:#24211b; --mute:#6d6658; --line:#b9a67e; --good:#2f7a53; --bad:#b23a25; --acc:#7a5a1e; --amb:#c2582b; --redbg:#f0c4b8; }
 * { box-sizing:border-box; }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:calc(var(--s)*5px)/1.35 var(--serif); }
-#app { min-height:100%; display:flex; align-items:center; justify-content:center; }
+#app { min-height:100%; display:flex; align-items:safe center; justify-content:safe center; }
 #stage { position:relative; width:calc(var(--s)*480px); height:calc(var(--s)*270px); background:var(--wood2); overflow:hidden; }
 #stage > div, #stage > .frame { position:absolute; }
 .px { image-rendering:pixelated; display:block; }
@@ -367,6 +367,27 @@ body.shake #stage { animation:shake .9s linear; } @keyframes shake { 10%,50%,90%
 .choicefx i.up { color:#2f7a3a; } .choicefx i.down { color:#a3322a; }
 .mp.monument { filter:drop-shadow(0 0 calc(var(--s)*.6px) rgba(255,215,106,.9)); pointer-events:auto; }
 .letterpanel .others { margin-top:var(--gap); }
+
+/* ---- UI pass, 29 November: the screen readable at a glance. This block comes last on purpose: it wins. ---- */
+/* the resource bar: the socket's icon names the parameter; the plate shows the number large, the change beside it, the gauge below */
+.res:not(.date) { display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr auto; align-items:center; column-gap:calc(var(--s)*1px); overflow:visible; padding:calc(var(--s)*1px) calc(var(--s)*2px) calc(var(--s)*1.8px); }
+.res:not(.date) .rrow { display:contents; }
+.res:not(.date) .rname { display:none; }
+.res:not(.date) .rrow b { grid-row:1; grid-column:1; font:700 calc(var(--s)*8px)/1 var(--label); align-self:center; text-align:left; }
+.res:not(.date) .rrow .chg { grid-row:1; grid-column:2; font:700 calc(var(--s)*4.4px)/1 var(--label); justify-self:end; }
+.res:not(.date) .gauge, .res:not(.date) .pips { grid-row:2; grid-column:1 / span 2; height:calc(var(--s)*2.2px); }
+/* the letter: larger text, nothing squeezed under it */
+.letterpanel:not(.idle) { font-size:calc(var(--s)*5.6px); line-height:1.25; }
+.letterpanel:not(.idle) h3 { font-size:1.15em; } .letterpanel:not(.idle) .small { font-size:calc(var(--s)*4.4px); }
+/* the two answers fill the command panel: the action on top, what it moves below */
+.cmd.tall { flex-direction:column; justify-content:center; align-items:center; gap:calc(var(--s)*.8px); padding:0 calc(var(--s)*1px); background:none;
+  border-style:solid; border-width:calc(var(--s)*3px); border-image:var(--ui-button) 3 fill stretch; image-rendering:pixelated; text-align:center; }
+.cmd.tall:hover:not(:disabled) { background:none; border-image-source:var(--ui-button-hover, var(--ui-button)); }
+.cmd.tall:active:not(:disabled) { background:none; border-image-source:var(--ui-button-pressed, var(--ui-button)); }
+.cmd.tall.locked { background:none; border-image-source:var(--ui-button-locked, var(--ui-button)); padding-left:calc(var(--s)*9px); }
+.cmd.tall > span:first-child { font:700 calc(var(--s)*5px)/1.1 var(--label); -webkit-line-clamp:3; }
+.cmd.tall .fx { display:flex; flex-wrap:wrap; justify-content:center; gap:0 calc(var(--s)*2px); font:700 calc(var(--s)*4.2px)/1.15 var(--label); }
+.cmd.tall .fx i { margin:0; white-space:nowrap; } .cmd.tall .fx i.up { color:#1f6a3a; } .cmd.tall .fx i.down { color:#9a2a20; }
 </style>
 </head>
 <body>

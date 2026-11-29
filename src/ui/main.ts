@@ -50,7 +50,7 @@ let reportImages: string[] = []; // pictures that belong to what just happened
 interface Edition { id: string; no: number; year: number; quarter: number; headline: string; kicker: string; article: string[]; briefs: { headline: string; text: string }[]; voice: { who: string; quote: string }; beyond: string; notice: string; exchange: [Param, number, number][]; council: string[]; images: string[]; written: string; printing: boolean; picture?: string; drawn?: string; drawing?: boolean }
 // What each decision of the year left standing on the map: drawn while the game is played.
 let monuments: { year: number; svg: string; name: string }[] = [];
-const MONUMENT_SPOT: [number, number][] = [[262, 106], [222, 120], [128, 112], [306, 72]];
+const MONUMENT_SPOT: [number, number][] = [[214, 42], [116, 70], [220, 146], [134, 60]]; // free ground, outside the six stages
 const asImage = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 let edition: Edition | null = null;
 let seasonStart: GameState['params'] | null = null; // the parameters when the season began
@@ -788,7 +788,7 @@ function worldView(): string {
     ...E.openTasks(state).filter((t) => t.source.kind === 'crisis' || t.source.kind === 'event' || selected?.id === t.id).map((t) => pin(`${t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : ''} ${selected?.id === t.id ? 'selected' : ''}`, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? names.inhabitant).split(',')[0].replace(/^Captain /, ''),
       (t.source.kind === 'main' ? c.mainTasks[t.source.index].terrazones.join(' ') : '') + (t.content.from ?? '') + t.content.title, t.id, t.content.from ?? '')),
   ].join('');
-  const decision = state.quarter === 4 && !state.turningPointChosen ? `<button class="pin decision" style="${pos(212, 100)}" data-overlay="decision"><span class="pinface">!</span><span class="pinname">The decision</span></button>` : '';
+  const decision = state.quarter === 4 && !state.turningPointChosen ? `<button class="pin decision" style="${pos(226, 58)}" data-overlay="decision"><span class="pinface">!</span><span class="pinname">The decision</span></button>` : '';
   const active = state.crises.filter((x) => x.status === 'active');
   const glow = active.length ? '<div class="crisisglow"></div>' : '';
   const banner = active.length ? `<div class="banner" title="Answer the crisis letters in time, or ${names.world} is lost">${img('ui-crisis-banner')}${img('icon-crisis', 'bell')}<span>Crisis: ${active.map((x) => esc(c.crises[`${x.param}:${x.side}`].title)).join(' · ')}. Answer before the end of ${when(Math.min(...active.map((x) => x.deadline)))}.</span></div>` : '';
@@ -891,15 +891,9 @@ function letterPanel(): string {
   const t = currentTask(), a = currentAmbition();
   if (t) {
     const tag = belongs(t);
-    const arrows = (d: 'up' | 'down', size: string) => (d === 'up' ? '▲' : '▼').repeat(size === 'large' ? 3 : size === 'medium' ? 2 : 1);
-    const fx = t.content.answers.map((ans, i) => {
-      const parts = E.effectiveEffects(t, ans).map((e) => `<i class="${e.dir === 'up' ? 'up' : 'down'}">${arrows(e.dir, e.size)} ${P[e.param]}</i>`);
-      const prog = progressNote(t, ans.progress).replace(/<[^>]+>/g, '');
-      return `<div><b>${i === 0 ? 'First' : 'Second'} answer:</b> ${parts.join(' ') || '<i class="muted">no change</i>'}${prog ? ` <span class="muted">· ${esc(prog)}</span>` : ''}</div>`;
-    }).join('');
-    const hints = `<div class="choicefx">${fx}</div>`;
-    return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3><blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
-      ${t.source.kind === 'crisis' ? `<p class="small down">This letter belongs to a crisis. It has to be answered in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance, and it comes because ${names.world} dares. It will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">This cannot wait. Unanswered at the end of ${SEASON[state.quarter].toLowerCase()}, it will cost more than either answer.</p>` : ''}${t.growth ? '<p class="small down">This letter was left unanswered before, and its price has gone up.</p>' : ''}${hints}`;
+    const noTime = state.clock.used >= state.clock.budget || timeUp ? `<p class="small warnc"><b>No time left this ${SEASON[state.quarter].toLowerCase()}.</b> End it to hear more.</p>` : '';
+    return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3>${noTime}<blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
+      ${t.source.kind === 'crisis' ? `<p class="small down">A crisis letter: answer it in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance: it will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">Urgent: unanswered, it costs more than either answer.</p>` : ''}${t.growth ? '<p class="small down">Left unanswered before: its price has gone up.</p>' : ''}`;
   }
   if (a) {
     const canTalk = state.clock.used < state.clock.budget && !timeUp;
@@ -908,7 +902,7 @@ function letterPanel(): string {
     const heard = a.known ? `<p class="heard ${a.reckless ? 'down' : 'up'}"><b>What you heard:</b> ${esc((a.reckless ? a.content.ifReckless : a.content.ifSound) ?? (a.reckless ? 'The idea is reckless.' : 'The idea is sound.'))}</p>`
       : `<p class="small muted">You do not know yet whether the idea is sound or reckless. Asking around tells you. ${left > needed ? 'It uses a conversation; you have one to spare.' : 'It uses a conversation: one more letter goes unanswered.'}</p>`;
     return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(a.content.person)} has a bold${a.highRisk ? ', high-risk' : ''} idea</h3><blockquote>${esc(a.content.idea.replace(/^[^:“"]{0,45} says:\s*/i, '').replace(/^[“"]|[”"]$/g, ''))}</blockquote>${heard}
-      <p class="small muted">Backing costs ${P.orbs.toLowerCase()}. A sound idea works about ${Math.round(E.rollOdds(state, a) * 100)} times in 100 and raises ${P.ambio}, and ${P.ambio} holds back the tide. A reckless one does damage and costs ${P.ambio}.${state.params.ambio >= 3 ? ` ${names.world} dares more now, and the ideas are getting wilder.` : ''}</p>`;
+      <p class="small muted">If it works, ${P.ambio} rises, and ${P.ambio} holds back the tide.</p>`;
   }
   // Nobody is speaking: what just happened on the left, what is at stake this year on the right.
   const happened = last ? `<div class="happened"><h3>${esc(last.title)}</h3>${happenedBody()}</div>`
@@ -920,18 +914,29 @@ function commandPanel(): string {
   const canTalk = state.clock.used < state.clock.budget && !timeUp;
   const t = currentTask(), a = currentAmbition();
   const tp = state.quarter === 4 && !state.turningPointChosen;
-  const well = (y: number, action: Action | null, label: string, off = false, note = '', h = 18, cls = '') =>
-    `<button class="cmd ${cls} ${off && action ? 'locked' : ''}" style="${inside(2, y, 112, h)}" ${action ? act(action) : ''} ${off || !action ? 'disabled' : ''} title="${esc(note || label)}"><span>${esc(label)}</span></button>`;
+  const well = (y: number, action: Action | null, label: string, off = false, note = '', h = 18, cls = '', sub = '') =>
+    `<button class="cmd ${cls} ${off && action ? 'locked' : ''}" style="${inside(2, y, 112, h)}" ${action ? act(action) : ''} ${off || !action ? 'disabled' : ''} title="${esc(note || label)}"><span>${esc(label)}</span>${sub}</button>`;
   let wells = '';
-  if (t) wells = t.content.answers.map((ans, i) => { const refused = E.answerRefused(state, t, ans); return well(2 + i * 20, { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : ''); }).join('');
-  else if (a) {
+  const arrows = (d: 'up' | 'down', size: string) => (d === 'up' ? '▲' : '▼').repeat(size === 'large' ? 3 : size === 'medium' ? 2 : 1);
+  if (t && canTalk) wells = t.content.answers.map((ans, i) => {
+    const refused = E.answerRefused(state, t, ans);
+    const fx = E.effectiveEffects(t, ans).map((e) => `<i class="${e.dir}">${arrows(e.dir, e.size)}${P[e.param]}</i>`).join('');
+    const prog = t.source.kind === 'main' && ans.progress === 'adds' ? '<i class="up">helps the trouble</i>' : t.source.kind === 'main' && ans.progress === 'takes' ? '<i class="down">trouble worse</i>' : '';
+    return well(2 + i * 31, { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : '', 30, 'tall', `<span class="fx">${fx || '<i>no change</i>'}${prog}</span>`);
+  }).join('');
+  else if (a && canTalk) {
     const backNote = `Costs ${P.orbs.toLowerCase()}. If it works, ${names.world} gains ${P.ambio}, and ${P.ambio} holds back the tide.`;
     const awayNote = a.known && a.reckless ? 'You know the idea is reckless' : 'They may take the idea elsewhere';
     // Until the player has asked around, asking is a choice of its own, beside backing and turning away.
     const pct = Math.round(E.rollOdds(state, a) * 100);
-    wells = a.known ? well(2, { type: 'back', ambitionId: a.id }, a.reckless ? 'Back it anyway' : `Back the idea · ${pct}%`, !canTalk, backNote) + well(22, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote)
-      : well(1, { type: 'askAround', ambitionId: a.id }, 'Ask around first', !canTalk, 'You hear whether the idea is sound or reckless. Uses a conversation.', 13, 'slim ask')
-        + well(15, { type: 'back', ambitionId: a.id }, `Back it blind · ~${Math.round(pct * (1 - config.odds.recklessShare))}%`, !canTalk, backNote, 13, 'slim') + well(29, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 13, 'slim');
+    const sub = (t: string, cls = '') => `<span class="fx"><i class="${cls}">${t}</i></span>`;
+    wells = a.known
+      ? well(2, { type: 'back', ambitionId: a.id }, a.reckless ? 'Back it anyway' : 'Back the idea', !canTalk, backNote, 30, 'tall', sub(a.reckless ? 'it will do damage' : `works ${pct} in 100 · ▼${P.orbs}`, a.reckless ? 'down' : 'up'))
+        + well(33, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 30, 'tall', sub(a.reckless ? 'costs nothing' : `they leave · ▼${P.independence}`, a.reckless ? 'up' : 'down'))
+      : well(2, { type: 'askAround', ambitionId: a.id }, 'Ask around first', !canTalk, 'You hear whether the idea is sound or reckless. Uses a conversation.', 20, 'tall', sub('uses a conversation'))
+        + well(23, { type: 'back', ambitionId: a.id }, 'Back it blind', !canTalk, backNote, 20, 'tall', sub(`about ${Math.round(pct * (1 - config.odds.recklessShare))} in 100 · ▼${P.orbs}`))
+        + well(44, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 20, 'tall', sub(`they leave · ▼${P.independence}`, 'down'));
+    return wells;
   }
   else wells = '';
   const sockets = [1, 2, 3, 4].map((q, i) => `<span class="socket ${q === state.quarter ? 'now' : q < state.quarter ? 'past' : ''}" style="${inside(2 + 16 * i, 45, 16, 16)}" title="${SEASON[q]}${q === state.quarter ? ' (now)' : ''}">${img(q === state.quarter ? 'ui-season-now' : 'ui-season-socket') || SEASON[q][0]}</span>`).join('');
@@ -939,6 +944,7 @@ function commandPanel(): string {
   const left = state.clock.budget - state.clock.used;
   const note = tp ? 'Answer the decision of the year first' : open ? `${open} will go unanswered: ${P.people} ${num(-config.effectSizes[config.openTask.peoplePerQuarter])} each, and their price goes up` : 'Everyone has been heard';
   const ready = !tp && (left <= 0 || open + E.offeredAmbitions(state).length === 0);
+  if (t && canTalk) return wells; // reading a letter: the answers take the whole panel; "Later" in the letter goes back
   return `${wells}${sockets}<button class="cmd end ${ready ? 'ready' : ''}" style="${inside(68, 44, 46, 18)}" ${act({ type: 'endQuarter' })} ${tp ? 'disabled' : ''} title="${esc(note)}"><span>End ${SEASON[state.quarter].toLowerCase()} →</span></button>`;
 }
 /** A position inside a panel, in the pixels of the frame. */
@@ -1024,9 +1030,16 @@ const LORE_ART: Record<string, string[]> = {
   ameron: ['thing-banner-ameron', 'place-port-ameron', 'unit-ship-ameron'],
   qinara: ['thing-banner-qinara', 'place-port-qinara', 'unit-ship-qinara'],
 };
+/**
+ * The whole screen is 480 x 270 frame pixels, scaled by --s. It always fits the window: in quarter steps while there is
+ * room (pixels stay even), and below 1.5 exactly as much as fits, so the frame is never cut off at any window shape.
+ */
 function fit(): void {
-  const s = Math.max(1.5, Math.floor(Math.min(window.innerWidth / 480, window.innerHeight / 270) * 4) / 4);
-  document.documentElement.style.setProperty('--s', String(s));
+  const w = document.documentElement.clientWidth || window.innerWidth, h = document.documentElement.clientHeight || window.innerHeight;
+  if (!w || !h) return; // a hidden page: keep the last scale
+  const exact = Math.min(w / 480, h / 270);
+  const s = exact >= 1.5 ? Math.floor(exact * 4) / 4 : Math.max(0.6, Math.floor(exact * 100) / 100);
+  if (getComputedStyle(document.documentElement).getPropertyValue('--s').trim() !== String(s)) document.documentElement.style.setProperty('--s', String(s));
 }
 
 /** Which music fits what is on screen: tense while something is in the red or a crisis runs, and when Feuria is lost. */
@@ -1037,6 +1050,7 @@ function moodNow(): 'calm' | 'tense' {
 }
 function render(): void {
   music.set(moodNow());
+  fit();
   const app = document.getElementById('app')!;
   if (screen === 'ended' || screen === 'yearDone') {
     const e = state.ended;
@@ -1106,7 +1120,7 @@ document.addEventListener('click', (ev) => {
   if (el.hasAttribute('data-start')) { sfx.click(); start(); }
   else if (el.hasAttribute('data-go')) { sfx.click(); screen = 'play'; render(); }
   else if (el.dataset.act) dispatch(JSON.parse(el.dataset.act));
-  else if (el.dataset.select !== undefined) { const [kind, ...id] = el.dataset.select.split(':'); selected = kind ? { kind: kind as 'task' | 'amb', id: id.join(':') } : null; overlay = null; (selected ? sfx.select : sfx.back)(); render(); }
+  else if (el.dataset.select !== undefined) { const [kind, ...id] = el.dataset.select.split(':'); selected = kind && selected?.id !== id.join(':') ? { kind: kind as 'task' | 'amb', id: id.join(':') } : null; overlay = null; (selected ? sfx.select : sfx.back)(); render(); }
   else if (el.dataset.overlay !== undefined) {
     const wasPaper = overlay === 'paper';
     overlay = (el.dataset.overlay || null) as typeof overlay;
@@ -1118,6 +1132,11 @@ document.addEventListener('click', (ev) => {
   }
 });
 window.addEventListener?.('resize', fit);
+// Escape closes a letter, or the scroll laid over the map.
+window.addEventListener?.('keydown', (ev) => { if (ev.key !== 'Escape') return; if (overlay && overlay !== 'paper') { overlay = null; render(); } else if (selected) { selected = null; render(); } });
+// The window event does not fire for every change of size (a side pane opening, a zoom): watch the page itself too.
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(document.documentElement);
+window.visualViewport?.addEventListener('resize', fit);
 
 // Optional real-time clock (?clock). When it runs out, the season ends by itself.
 setInterval(() => {

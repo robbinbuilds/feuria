@@ -23,12 +23,12 @@ export function mapPos(x: number, y: number): string {
 }
 /** REGIONS: where the Feurians of a terrazone stand when they want to talk. Chosen on open ground, clear of the towns. */
 export const REGIONS: Record<string, [number, number][]> = {
-  franiona: [[124, 122], [170, 110], [146, 96], [142, 140], [120, 134]],
-  hartmark: [[174, 76], [210, 70], [216, 94], [188, 106], [202, 60]],
-  lowmere: [[250, 38], [286, 60], [272, 84], [250, 118], [133, 70], [304, 100]],
+  franiona: [[112, 124], [144, 92], [168, 104], [116, 140]],
+  hartmark: [[218, 70], [176, 106], [210, 108]],
+  lowmere: [[222, 26], [282, 30], [300, 100], [216, 128]],
 };
 /** Where the names of the lands are written. */
-export const LABELS: Record<string, [number, number]> = { franiona: [130, 153], hartmark: [190, 56], lowmere: [284, 118], ameron: [60, 98], qinara: [346, 120] };
+export const LABELS: Record<string, [number, number]> = { franiona: [128, 154], hartmark: [190, 56], lowmere: [292, 122], ameron: [60, 98], qinara: [346, 120] };
 export const SEASONS = ['winter', 'spring', 'summer', 'autumn'] as const;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 

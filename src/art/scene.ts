@@ -15,45 +15,46 @@ export interface Piece {
 const ground = (art: string, x: number, y: number): Piece => ({ art, x, y, at: 'center', ground: true });
 const stand = (art: string, x: number, y: number, id?: string): Piece => ({ art, x, y, id });
 
+// The layout of 29 November: six stages that never overlap, one per parameter, each on its own land (checked against
+// the land of world-base.svg). Inside a stage stands only what that stage shows in balance; when the parameter nears
+// or enters the red, the stage's picture takes its place and everything under it is cleared. Outside the stages: one
+// landmark per terrazone, the foreign coasts, the beacons, and free ground for people and monuments.
 export const SCENERY: Piece[] = [
-  // the land itself
-  ground('terrain-ameron', 56, 80),
-  ground('terrain-qinara', 366, 90),
-  ground('terrain-fields-franiona', 140, 128),
-  ground('terrain-woods-hartmark', 192, 80),
-  ground('terrain-greywood', 232, 76),
-  ground('terrain-pines', 254, 30),
-  ground('terrain-dry-south', 236, 130),
-  ground('terrain-river', 226, 101),
-  ground('place-road', 176, 94),
-  stand('terrain-mountain-range', 204, 111), stand('terrain-mountain-large', 290, 47),
-  stand('terrain-mountain-small', 300, 90), stand('terrain-mountain-small', 126, 64),
-  // towns and places
-  stand('place-town-hartmark', 196, 86, 'town-hartmark'), stand('place-town-franiona', 156, 104, 'town-franiona'), stand('place-town-lowmere', 254, 80),
-  stand('place-academy-of-lutes', 267, 72), stand('place-stables', 182, 94), stand('place-windmills', 138, 126),
-  stand('place-harbour', 248, 136, 'harbour'),
-  { art: 'place-bridge', x: 226, y: 100, at: 'center', id: 'bridge' },
-  stand('place-watchtower', 296, 72), stand('place-port-ameron', 62, 74), stand('place-port-qinara', 342, 98),
-  stand('place-aether-works', 276, 92, 'aether-works'), stand('place-mine', 244, 88, 'mine'), stand('place-square', 164, 116, 'square'),
-  // ships, wagons, drakes and banners
-  stand('unit-ship-feuria', 234, 142),
+  // foreign coasts
+  ground('terrain-ameron', 56, 80), ground('terrain-qinara', 366, 90),
+  stand('place-port-ameron', 62, 74), stand('place-port-qinara', 342, 98),
   stand('unit-ship-ameron', 90, 78), stand('unit-ship-qinara', 320, 108),
-  stand('unit-drake', 186, 99), stand('unit-wagon', 170, 100), stand('unit-hollow', 290, 92),
-  stand('banner-hartmark', 208, 80), stand('banner-franiona', 168, 98), stand('banner-lowmere', 243, 74),
-  stand('banner-feuria', 226, 62),
+  // stage: roots, the northern woods
+  ground('terrain-greywood', 250, 30),
+  // stage: orbs, Hartmark's town
+  ground('terrain-woods-hartmark', 192, 76), stand('place-town-hartmark', 192, 90),
+  // stage: aether, the eastern works
+  stand('place-aether-works', 274, 86), stand('place-academy-of-lutes', 290, 84), stand('unit-hollow', 260, 88),
+  // stage: unity, the bridge and the three banners side by side
+  ground('terrain-river', 234, 100), { art: 'place-bridge', x: 234, y: 104, at: 'center' },
+  stand('banner-hartmark', 224, 114), stand('banner-franiona', 234, 114), stand('banner-lowmere', 244, 114),
+  // stage: people, Franiona's square among its fields
+  ground('terrain-fields-franiona', 142, 114), stand('place-square', 142, 124),
+  // stage: independence, the southern harbour
+  ground('terrain-dry-south', 248, 128), stand('place-harbour', 250, 146), stand('unit-ship-feuria', 264, 150),
+  // one landmark per terrazone, on free ground
+  stand('place-town-franiona', 162, 92), stand('place-windmills', 130, 142),
+  stand('place-stables', 192, 110), stand('unit-drake', 202, 114),
+  stand('place-mine', 284, 48), stand('place-town-lowmere', 264, 106), stand('place-watchtower', 304, 80),
 ];
 
-/** Where the beacons of Ambio stand. */
-export const BEACONS = { x: 212, y: 64 };
+/** Where the beacons of Ambio stand: alone, between Hartmark and the north. */
+export const BEACONS = { x: 238, y: 74 };
 
-/** Where each parameter shows when it is in the red: Teo's 48 x 40 picture stands here and hides the pieces it replaces. */
-export const STATE_SPOT: Record<WorldParam, { x: number; y: number; place: string; hides: string[] }> = {
-  roots: { x: 252, y: 46, place: 'The northern woods', hides: [] },
-  orbs: { x: 196, y: 98, place: 'The towns', hides: ['town-hartmark'] },
-  aether: { x: 278, y: 96, place: 'The aether works', hides: ['aether-works'] },
-  unity: { x: 226, y: 112, place: 'The bridge', hides: ['bridge'] },
-  people: { x: 160, y: 122, place: 'The square', hides: ['square', 'town-franiona'] },
-  independence: { x: 246, y: 144, place: 'The harbour', hides: ['harbour'] },
+/** The six stages: where each parameter shows. Teo's 48 x 40 picture stands here, drawn at STAGE_SCALE. */
+export const STAGE_SCALE = 0.85;
+export const STATE_SPOT: Record<WorldParam, { x: number; y: number; place: string }> = {
+  roots: { x: 250, y: 44, place: 'The northern woods' },
+  orbs: { x: 192, y: 94, place: 'The towns' },
+  aether: { x: 276, y: 90, place: 'The aether works' },
+  unity: { x: 234, y: 116, place: 'The bridge' },
+  people: { x: 142, y: 128, place: 'The square' },
+  independence: { x: 250, y: 150, place: 'The harbour' },
 };
 
 /** Where the ships of the two powers close in when Independence falls (centre of the 70 x 25 picture). */
