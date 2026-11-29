@@ -4,6 +4,7 @@
 // Pictures come from src/ui/public/art by name (see src/art/manifest.ts). Where one is missing, a plain box stands in.
 import { defaultConfig } from '../config.ts';
 import { briefing, yearContent } from '../content/index.ts';
+import { about } from '../content/about.ts';
 import { lore } from '../content/lore.ts';
 import { wiseFarewell, wiseNotes } from '../content/wise.ts';
 import * as E from '../engine/index.ts';
@@ -52,7 +53,7 @@ let last: { title: string; lines: string[]; story?: string | null; twist?: 'luck
 let storyCount = 0; // what the last action did
 let before: GameState['params'] | null = null; // parameters before the last action, to show the change
 let selected: { kind: 'task' | 'amb'; id: string } | null = null; // who the player is talking to
-let overlay: 'decision' | 'stakes' | 'report' | 'paper' | 'lore' | null = null;
+let overlay: 'decision' | 'stakes' | 'report' | 'paper' | 'lore' | 'about' | null = null;
 let loreKey = ''; // the land the player asked about // the scroll laid over the map
 let reportImages: string[] = []; // pictures that belong to what just happened
 // The paper that appears when a season ends: facts from the game, wording from a template until the generator answers.
@@ -919,8 +920,9 @@ function worldView(): string {
   const glow = active.length ? '<div class="crisisglow"></div>' : '';
   const banner = active.length ? `<div class="banner" title="Answer the crisis letters in time, or ${names.world} is lost">${img('ui-crisis-banner')}${img('icon-crisis', 'bell')}<span>Crisis: ${active.map((x) => esc(c.crises[`${x.param}:${x.side}`].title)).join(' · ')}. Answer before the end of ${when(Math.min(...active.map((x) => x.deadline)))}.</span></div>` : '';
   const folded = edition ? `<button class="paperbtn ${unread ? 'unread' : ''} ${banner ? 'lower' : ''}" data-overlay="paper" title="${esc(`${names.paper}: ${edition.headline}`)}">${img('icon-paper') || '<span class="sheet"><i></i><i></i><i></i></span>'}<span class="paperlabel">${unread ? 'New edition' : esc(names.paper)}</span></button>` : '';
+  const info = `<button class="mutebtn aboutbtn ${banner ? 'lower' : ''}" data-overlay="about" title="Why we made this, and what ${esc(names.world)} really is">About</button>`;
   const mute = `<button class="mutebtn ${banner ? 'lower' : ''}" data-mute title="${isMuted() ? 'Sound is off: turn it on' : 'Sound is on: turn it off'}">${isMuted() ? 'Sound off' : 'Sound on'}</button>`;
-  return `${layers.join('')}${stageGlows(!overlay && screen === 'play')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${conversations()}`;
+  return `${layers.join('')}${stageGlows(!overlay && screen === 'play')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${info}${conversations()}`;
 }
 
 function clockText(): string {
@@ -1238,8 +1240,11 @@ function render(): void {
   }
   let scroll = '';
   const mast = `${logo() || img('ui-title', 'title')}${hasArt('ui-title-orbs') || hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}`;
-  if (screen === 'briefing' && !entered) scroll = `${mast}<p class="enterline">A story of four years, told with sound.</p>
-      <div class="actions"><button class="primary" data-enter>Enter ${esc(names.world)} →</button></div>`;
+  const aboutScroll = () => `<h1>${esc(about.title)}</h1><p class="spoiler">${esc(about.spoiler)}</p>${about.sections.map((sec) => `<h3 class="sub">${esc(sec.head)}</h3>${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
+      <div class="actions"><button class="primary" data-overlay="">${screen === 'briefing' ? 'Back' : 'Back to the map'}</button></div>`;
+  if (overlay === 'about' && (screen === 'briefing' || screen === 'play')) scroll = aboutScroll();
+  else if (screen === 'briefing' && !entered) scroll = `${mast}<p class="enterline">A story of four years, told with sound.</p>
+      <div class="actions"><button class="link" data-overlay="about" title="Why we made this, and what it really is">About</button> <button class="primary" data-enter>Enter ${esc(names.world)} →</button></div>`;
   else if (screen === 'briefing') scroll = `${mast}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
       <div class="actions">${briefingTold !== 'no' || isMuted() ? '' : `<button class="link" data-tell title="Hear the briefing told">▶ Hear it told</button> `}<button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
   else if (screen === 'loading') scroll = `<h1>The year turns…</h1><p class="muted">The story of this year is being written from everything that happened before it. Time stands still while you wait.</p>`;

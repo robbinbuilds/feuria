@@ -452,6 +452,11 @@ button.mapname:hover { background:rgba(46,36,25,.55); text-decoration:none; }
 .scrolltext, .scroll.drawn .scrolltext { padding-bottom:0; }
 .scrolltext > :last-child:not(.actions) { margin-bottom:var(--pad); }
 .scrolltext .actions { position:sticky; bottom:0; margin:var(--gap) calc(var(--padx) * -1) 0; padding:calc(var(--gap)*1.5) var(--padx) var(--pad); background:#efe4c6; box-shadow:0 calc(var(--gap) * -2) calc(var(--gap) * 2) calc(var(--gap) * -0.5) #efe4c6; z-index:3; }
+/* the About button sits left of the sound button; its scroll steps outside the story */
+.mutebtn.aboutbtn { right:calc(var(--gap) + var(--s)*27px); }
+.scrolltext .spoiler { font-family:var(--label); font-size:.62em; line-height:1.4; padding:var(--gap) calc(var(--gap)*1.5); border:1px dashed var(--wood2); border-radius:3px; margin:0 0 var(--gap); }
+.map:has(.scenecard) .aboutbtn { visibility:hidden; }
+.scrolltext .spoiler ~ h3.sub { margin:calc(var(--gap)*2.5) 0 calc(var(--gap)*.5); } .scrolltext .spoiler + h3.sub { margin-top:var(--gap); }
 </style>
 </head>
 <body>
