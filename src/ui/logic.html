@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feuria: how it works</title>
+<style>
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:#fff; color:#111; font:14px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+#view { position:fixed; inset:0; overflow:hidden; cursor:grab; background-color:#fafafa; background-image:radial-gradient(#cfcfcf 1px, transparent 1px); touch-action:none; }
+#view.drag { cursor:grabbing; user-select:none; }
+#world { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
+.frame { position:absolute; width:960px; background:#fff; border:1px solid #222; }
+.frame > h2 { margin:0; padding:8px 14px; font:700 15px/1.3 inherit; background:#111; color:#fff; display:flex; gap:10px; white-space:nowrap; overflow:hidden; }
+.frame > h2 i { font-style:normal; opacity:.6; font-weight:400; }
+.frame > .body { padding:14px; }
+.frame.wide { width:1960px; }
+h3 { font:700 13px/1.3 inherit; margin:16px 0 6px; text-transform:uppercase; letter-spacing:.04em; } h3:first-child { margin-top:0; }
+p { margin:0 0 8px; max-width:900px; } .note { color:#555; } .small { font-size:12px; }
+table { border-collapse:collapse; width:100%; margin:0 0 8px; font-size:13px; }
+th, td { border:1px solid #bbb; padding:4px 7px; text-align:left; vertical-align:top; }
+th { background:#eee; font-weight:700; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+code, .mono { font:12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; } code { background:#f1f1f1; padding:0 3px; }
+pre { margin:0 0 8px; padding:8px 10px; background:#f4f4f4; border:1px solid #ccc; font:12.5px/1.45 ui-monospace, Menlo, monospace; white-space:pre-wrap; }
+.flow { display:flex; align-items:stretch; gap:0; flex-wrap:nowrap; margin:0 0 10px; }
+.box { border:1px solid #222; padding:6px 8px; flex:1 1 0; min-width:0; background:#fff; font-size:13px; } .box b { display:block; } .box span { display:block; font-size:12px; color:#444; }
+.box.grey { background:#eee; } .box.dash { border-style:dashed; } .box.key { border-width:2px; }
+.arrow { display:flex; align-items:center; flex:none; max-width:74px; padding:0 5px; font-size:18px; color:#222; } .arrow small { font-size:11px; color:#555; display:block; text-align:center; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .cols3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.up { color:#17692d; } .down { color:#a3221a; } .warn { color:#8a5a00; }
+.bar { display:inline-block; height:10px; background:#333; vertical-align:middle; } .bar.good { background:#17692d; } .bar.bad { background:#a3221a; } .bar.mid { background:#888; }
+.scale { position:relative; height:14px; background:#e9e9e9; border:1px solid #999; min-width:200px; } .scale i { position:absolute; top:0; bottom:0; background:#e7b0ab; } .scale u { position:absolute; top:0; bottom:0; background:#f0d9a8; } .scale b { position:absolute; top:-3px; bottom:-3px; width:2px; background:#111; }
+.pix { image-rendering:pixelated; border:1px solid #bbb; background:#86a543; } .pix.paper { background:#efe4c6; } .pix.white { background:#fff; image-rendering:auto; }
+svg text { font:12px -apple-system, Helvetica, Arial, sans-serif; }
+#hud { position:fixed; left:10px; top:10px; z-index:10; background:#fff; border:1px solid #222; padding:8px; width:230px; font-size:13px; }
+#hud b { display:block; margin-bottom:4px; } #hud a { display:block; color:#111; text-decoration:none; padding:2px 4px; cursor:pointer; } #hud a:hover, #hud a.on { background:#111; color:#fff; }
+#hud .tools { display:flex; gap:4px; margin-top:6px; } #hud button { flex:1; font:inherit; border:1px solid #222; background:#fff; padding:3px 0; cursor:pointer; } #hud button:hover { background:#eee; }
+#hud .hint { color:#666; font-size:11.5px; margin-top:6px; line-height:1.35; }
+</style>
+</head>
+<body>
+<div id="view"><div id="world"></div></div>
+<div id="hud"></div>
+<script type="module" src="./logic.ts"></script>
+</body>
+</html>
