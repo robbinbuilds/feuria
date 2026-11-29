@@ -8,6 +8,8 @@ Nothing in the game says so, but Feuria is Europe, Ameron and Qinara are the Uni
 
 ## Play it
 
+**We recommend running it locally: that is where it performs best.** A hosted copy works, but its server is slower, so pictures, voice and generated text take longer to arrive.
+
 You need [Node.js](https://nodejs.org) 22.18 or newer. Nothing else is installed globally.
 
 ```bash
