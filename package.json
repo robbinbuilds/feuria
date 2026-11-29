@@ -1,25 +1,22 @@
 {
   "name": "feuria",
+  "description": "A decision game about a fantasy world that is quietly our own.",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
-    "test": "node --test \"src/engine/*.test.ts\"",
-    "sim": "node src/sim/run.ts",
-    "typecheck": "tsc -p tsconfig.proto.json",
-    "old:play": "node scripts/play.ts",
-    "old:sim": "node scripts/simulate.ts",
-    "old:web": "node --disable-warning=ExperimentalWarning scripts/web.ts",
-    "old:art": "node scripts/art.ts",
-    "old:test": "node --test \"src/**/*.test.ts\"",
     "dev": "vite src/ui --open",
     "build": "vite build src/ui",
-    "gen:check": "node src/gen/check.ts",
-    "art:check": "node src/art/check.ts",
+    "start": "vite preview src/ui",
+    "test": "node --test \"src/engine/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.proto.json",
+    "sim": "node src/sim/run.ts",
     "sim:load": "node src/sim/load.ts",
-    "start": "vite preview src/ui"
+    "gen:check": "node src/gen/check.ts",
+    "art:check": "node src/art/check.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -1,10 +1,27 @@
-# Feuria
+<p align="center">
+  <img src="docs/logo.svg" alt="Feuria" width="560">
+</p>
 
-A decision game about a fantasy world that is quietly our own.
+<p align="center">
+  <b>A decision game about a fantasy world that is quietly our own.</b><br>
+  Made in one weekend at the Big Berlin Hack, November 2026, by Robbin and Teo.
+</p>
+
+<p align="center">
+  <a href="#play-it">Play it</a> ·
+  <a href="#how-a-game-goes">How a game goes</a> ·
+  <a href="#what-is-technically-in-it">What is in it</a> ·
+  <a href="docs/TECHNICAL.md">Technical document</a> ·
+  <a href="docs/HOSTING.md">Hosting</a>
+</p>
+
+---
 
 You arrive in Feuria as an outsider, sent for by the Wise. For four years its people bring you their troubles, and once a year you take a decision for all of them. Feuria is slipping: every season it loses a little of its prosperity, its independence and its craft, while two great powers across the sea pull ahead. Standing still loses. The way back is **Ambio**, collective ambition: it is costly to build, it can go wrong, and it is the only thing that turns the tide.
 
-Nothing in the game says so, but Feuria is Europe, Ameron and Qinara are the United States and China, Aether is AI, and every letter you answer retells a real fact from 2026.
+Feuria is Europe, Ameron and Qinara are the United States and China, Aether is AI, and every letter you answer retells a real fact from 2026. The game does not say so at first: the Wise lets it out a little more each year.
+
+It was inspired by the book "Europe 2031" (in Dutch, "Als Europa verliest"), and built to find out how far today's AI models can be pushed inside a game whose rules they are not allowed to touch.
 
 ## Play it
 
@@ -19,7 +36,7 @@ npm install
 npm run dev
 ```
 
-The game opens at http://localhost:5173. Use a recent desktop browser, with sound on.
+The game opens at http://localhost:5173. Use a recent desktop browser, with sound on. A game takes about 20 minutes.
 
 **It runs without any keys.** You then play the four hand-written years, with the narrated briefing, the music, the map and the newspaper. With keys (below) the letters, outcomes, newspapers, consequences and drawings are generated as you play.
 
@@ -61,6 +78,7 @@ Keys never go in the repository. To let others play with them, host a copy that 
 - **In autumn, the decision of the year:** a bold option that needs Ambio, or one of two safe ones that wear out.
 - **Decisions come back.** An answer can leave a consequence that arrives seasons later.
 - **The Weekly Orb** reports each season, and the last edition tells how it ended.
+- **The Wise** speaks after a season in which something happened, and ties it to a real fact from our world.
 
 ## What is technically in it
 
@@ -71,7 +89,7 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 - **Free-text answers, refereed.** The player's own words are read into the fixed table by Gemini and then judged by an engine rule: an answer may not give more than it costs.
 - **Consequences written now, arriving later.** A generated event is planted in the engine and returns as an urgent letter that names the old decision.
 - **A world drawn while you play.** F13 Espresso draws one object as vectors; the game's own converter turns it into pixel art in the game's palette and places it on the map.
-- **An art set made the same way.** 370 layered SVG pictures, drawn by Espresso and by code and converted by Teo's pipeline (see [his notes](assets/feuria_art/STYLE.md)).
+- **An art set made the same way.** 372 layered SVG pictures, drawn by Espresso and by code and converted by Teo's pipeline (see [his notes](assets/feuria_art/STYLE.md)).
 - **Every game recorded in ClickHouse.** One row per step; two materialized views answer "what did earlier games choose?" in about 5 ms while you play; the logic page shows 10,000 simulated games live.
 - **A narrator and adaptive music.** Gradium speaks the briefing and each headline; two tracks fade into each other with the state of the world; the sound effects are made in the browser.
 
@@ -86,7 +104,7 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 | `npm run gen:check -- 5` | generate years with Gemini and report which pass the checks |
 | `npm run art:check` | check that every picture the game expects is there and well-formed |
 | `npm run typecheck` | check the types |
-| `npm run build` | build the three pages |
+| `npm run build` | build the three pages (the game, the logic canvas, the art check) |
 | `npm start` | serve the built pages with the game's endpoints, as a host does |
 
 ## Where things are
@@ -104,9 +122,9 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 | `src/ui/` | the page, the logic canvas, the art check page, and the local server's endpoints |
 | `assets/` | Teo's art deliveries and his tools |
 | `art-cache/`, `voice-cache/` | drawings and recordings made so far, kept so they are never made twice |
-| `docs/` | the game design, the research behind the letters, the technical document |
+| `docs/` | the technical document, hosting, the game design and its decision map, the research behind the letters |
 
-`scripts/`, `web/`, `src/game/`, `src/news/`, `espresso-test/` and the `old:*` commands are the first night's experiments. The game does not use them.
+The first night's experiments are no longer in the tree; they are kept in the history at the tag `v0-experiments`.
 
 ## Built with
 
@@ -124,4 +142,6 @@ The code and the generated art are under the [MIT licence](LICENSE). Three thing
 
 ## Team
 
-Robbin and Teo. Teo made the art, the art pipeline and the interface pass.
+Robbin and Teo. Robbin made the game, its rules and the generation; Teo made the art, the art pipeline and the interface pass.
+
+<p align="center"><img src="src/ui/public/about/robbin-and-teo.jpg" alt="Robbin and Teo on their way to the Big Berlin Hack" width="320"></p>
