@@ -202,7 +202,7 @@ export function year1(): YearContent {
             [`Invite ${N.rivals.ameron}'s guild to open a school here`, [up('aether', 'm'), down('independence', 'm')], 'takes']),
           task('scholars-2', `${P.garrick}, master of the Guild of smiths`, 'No orbs for young ideas',
             `A young smith came to me with a good design. No lender in ${N.world} will give her orbs before she has sold a thousand. In ${N.rivals.ameron} they lend first.`,
-            [`Open one lending chest for all ${N.zones}`, [down('orbs', 'm'), up('unity', 's')], 'adds'],
+            [`Open one lending chest for all ${N.zones}`, [down('orbs', 's'), up('unity', 's')], 'adds'], // a chest that lends, not one that spends
             ['Keep lending careful', [up('orbs', 's')], 'takes']),
           task('scholars-3', `${P.tobren}, harbour master`, `Every ${N.zone} has its own seals`,
             `A maker who sells in ${Z.hartmark} needs new seals, new papers and new fees to sell in ${Z.franiona}. In ${N.rivals.ameron} one seal covers the whole empire.`,

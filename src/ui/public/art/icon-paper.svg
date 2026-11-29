@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">
+<g id="outline">
+<path fill="#222020" d="M1 0h11v1h-11zM0 1h1v11h-1zM12 1h1v1h-1zM12 2h3v1h-3zM15 3h1v12h-1zM1 12h2v1h-2zM2 13h1v2h-1zM3 15h12v1h-12z"/>
+</g>
+<g id="front-page">
+<path fill="#e0cfa8" d="M11 3h1v8h-1zM1 11h11v1h-11z"/>
+<path fill="#efe4c6" d="M1 2h1v2h-1zM1 5h1v4h-1zM1 10h1v1h-1zM11 2h1v1h-1zM1 4h10v1h-10zM6 5h1v1h-1zM6 7h1v1h-1zM6 6h5v1h-5zM6 8h5v1h-5zM6 10h5v1h-5zM1 9h6v1h-6z"/>
+<path fill="#f5efdd" d="M1 1h11v1h-11z"/>
+</g>
+<g id="masthead">
+<path fill="#4e3c30" d="M2 2h4v2h-4zM8 2h3v2h-3z"/>
+</g>
+<g id="masthead-orb">
+<path fill="#e6a93a" d="M6 3h2v1h-2z"/>
+<path fill="#f5d26b" d="M6 2h2v1h-2z"/>
+</g>
+<g id="folded-half">
+<path fill="#a5835a" d="M14 9h1v5h-1zM3 14h12v1h-12z"/>
+<path fill="#c7ab80" d="M13 3h2v6h-2zM13 9h1v4h-1zM3 13h11v1h-11z"/>
+</g>
+<g id="picture">
+<path fill="#8c6a45" d="M3 6h2v2h-2z"/>
+<path fill="#a5835a" d="M2 5h4v1h-4zM2 8h4v1h-4zM2 6h1v2h-1zM5 6h1v2h-1z"/>
+</g>
+<g id="print-lines">
+<path fill="#4e3c30" d="M7 5h4v1h-4zM7 7h4v1h-4zM7 9h4v1h-4zM2 10h4v1h-4z"/>
+</g>
+<g id="ink-lines">
+<path fill="#222020" d="M12 3h1v9h-1zM3 12h10v1h-10z"/>
+</g>
+</svg>
