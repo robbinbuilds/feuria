@@ -1205,7 +1205,9 @@ function logo(): string {
   return `<div class="logo" role="img" aria-label="${esc(names.world)}" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>`;
 }
 
+let drawn = false; // false while the loading screen is up
 function render(): void {
+  if (!drawn) return; // still loading: nothing of the game is drawn yet
   music.set(moodNow());
   narrate();
   fit();
@@ -1338,8 +1340,39 @@ narrator.prepare(BRIEFING_WORDS, 'briefing'); // and have the narrator's recordi
 // A browser lets sound start only after a click: the first click anywhere on the briefing starts the telling.
 document.addEventListener('pointerdown', () => { if (screen === 'briefing' && entered) tellBriefing(); }, { once: false });
 tellBriefing(); // some browsers allow it straight away; then the title is skipped
-// The list of pictures comes first, so the first thing drawn is already the real art and not its stand-ins.
-let drawn = false;
+// ---------- loading: nothing of the game is drawn until its pictures are there ----------
+// On a slow connection the page used to draw itself before its art arrived. Now a loading screen stays up while the list of
+// pictures is fetched and the ones the first screens need are loaded: first the logo, which then plays on the loading screen itself.
 const first = () => { if (!drawn) { drawn = true; render(); } };
-setTimeout(first, 1500);
-fetch('/api/art').then((r) => r.json()).then((r) => { if (r.on) hasGenerator = !!r.on.generator; artNames = new Set((r.checked ?? []).map((c: { name: string }) => c.name)); if (drawn) render(); else first(); }).catch(first);
+const boot = (done: number, total: number, logoReady: boolean) => {
+  if (drawn) return;
+  const app = document.getElementById('app')!;
+  const frames = logoReady ? LOGO_FRAMES.filter(hasArt) : [];
+  const mark = frames.length ? `<div class="logo" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>` : `<div class="bootname">${esc(names.world)}</div>`;
+  app.innerHTML = `<div class="boot">${mark}<div class="bootbar"><i style="width:${total ? Math.round((100 * done) / total) : 4}%"></i></div><p>${total ? 'Unrolling the map…' : 'Waking the Council…'}</p></div>`;
+};
+// what the title, the briefing and the first season show; everything else (scenes of later years, crises, troubles) loads when it is needed
+const NEEDED = /^(ui-|icon-|world-base|terrain-|place-|unit-|banner-|ambio-|season-|state-|presence-|portrait-|body-|thing-|paper-emblem|year-1$)/;
+function preload(list: string[]): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve(); // no browser: nothing to load
+  const wanted = list.filter((n) => NEEDED.test(n));
+  const logo = LOGO_FRAMES.filter((n) => list.includes(n));
+  const rest = wanted.filter((n) => !logo.includes(n));
+  const load = (n: string) => new Promise<void>((ok) => { const im = new Image(); im.onload = im.onerror = () => ok(); im.src = `/art/${n}.svg`; });
+  let done = 0, logoReady = false;
+  const total = wanted.length;
+  boot(0, total, false);
+  return Promise.all(logo.map(load)).then(() => { logoReady = true; done += logo.length; boot(done, total, true); })
+    .then(() => Promise.race([
+      Promise.all(rest.map((n) => load(n).then(() => { done++; if (done % 8 === 0 || done === total) boot(done, total, logoReady); }))).then(() => undefined),
+      new Promise<void>((r) => setTimeout(r, 25000)), // a very slow line: start anyway, the rest keeps arriving
+    ]));
+}
+boot(0, 0, false);
+setTimeout(first, 45000); // if the list of pictures never comes, the game still starts, with its plain stand-ins
+fetch('/api/art').then((r) => r.json()).then((r) => {
+  if (r.on) hasGenerator = !!r.on.generator;
+  const list = (r.checked ?? []).map((c: { name: string }) => c.name) as string[];
+  artNames = new Set(list);
+  return preload(list);
+}).then(first).catch(first);

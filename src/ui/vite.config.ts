@@ -3,6 +3,9 @@
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 import { loadEnv } from '../gen/env.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, normalize } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 // ---------- for a hosted copy: a password on the door, and a limit on what the paid services may be asked ----------
 // SITE_PASSWORD: when set, the whole site asks for it (any user name). Give it to the people who should play.
@@ -29,11 +32,31 @@ function passwordOk(header: string | undefined): boolean {
 
 function generator(): Plugin {
   type Use = (fn: (req: any, res: any, next: () => void) => unknown) => void;
-  const install = (use: Use) => {
+  // A hosted copy serves several hundred small pictures. Sent as they are, on a slow line, they arrive one by one for a long time.
+  // So the built pictures, scripts and styles are sent compressed (an SVG shrinks about tenfold) and may be kept by the browser.
+  const DIST = join(import.meta.dirname, '../../dist');
+  const TYPES: Record<string, string> = { svg: 'image/svg+xml', js: 'text/javascript', css: 'text/css' };
+  const packed = new Map<string, Buffer>();
+  const quick = (req: any, res: any): boolean => {
+    const path = String(req.url ?? '').split('?')[0];
+    const m = path.match(/^\/(art|assets|logic)\/[A-Za-z0-9._\/-]+\.(svg|js|css)$/);
+    if (req.method !== 'GET' || !m || !/\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''))) return false;
+    const file = normalize(join(DIST, path));
+    if (!file.startsWith(DIST) || !existsSync(file)) return false;
+    if (!packed.has(file)) packed.set(file, gzipSync(readFileSync(file)));
+    res.setHeader('Content-Type', TYPES[m[2]]);
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Vary', 'Accept-Encoding');
+    res.setHeader('Cache-Control', m[1] === 'assets' ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    res.end(packed.get(file));
+    return true;
+  };
+  const install = (use: Use, built = false) => {
       loadEnv();
       const cache = new Map<string, unknown>();
       use(async (req, res, next) => {
         if (!passwordOk(req.headers.authorization)) { res.statusCode = 401; res.setHeader('WWW-Authenticate', 'Basic realm="Feuria"'); return res.end('Feuria asks for a password.'); }
+        if (built && quick(req, res)) return;
         const paid = req.method === 'POST' ? PAID[req.url ?? ''] : undefined;
         if (paid && !allowed(paid)) { res.statusCode = 429; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ error: 'the hourly limit of this copy is reached', source: 'sample', errors: ['limit'] })); }
         if (req.method === 'GET' && req.url === '/api/art') {
@@ -131,7 +154,7 @@ function generator(): Plugin {
   return {
     name: 'feuria-generator',
     configureServer(server) { install((fn) => server.middlewares.use(fn)); }, // npm run dev
-    configurePreviewServer(server) { install((fn) => server.middlewares.use(fn)); }, // npm start: the built page, with the same endpoints
+    configurePreviewServer(server) { install((fn) => server.middlewares.use(fn), true); }, // npm start: the built page, with the same endpoints
   };
 }
 
