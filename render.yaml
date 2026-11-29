@@ -1,0 +1,24 @@
+# Render blueprint: one web service that builds the page and serves it with the game's endpoints.
+# The keys are not in this file: Render asks for each one when the blueprint is applied.
+services:
+  - type: web
+    name: feuria
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: SITE_PASSWORD # the password players are asked for; any user name works
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ESPRESSO_API_KEY
+        sync: false
+      - key: GRADIUM_API_KEY
+        sync: false
+      - key: CLICKHOUSE_URL
+        sync: false
+      - key: CLICKHOUSE_USER
+        value: default
+      - key: CLICKHOUSE_PASSWORD
+        sync: false

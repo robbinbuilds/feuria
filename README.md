@@ -34,6 +34,10 @@ Copy `.env.example` to `.env` and fill in what you have. Each service is optiona
 
 Keys are read by the local server only. They never reach the browser and are never logged.
 
+### Letting others play the full game
+
+Keys never go in the repository. To let others play with them, host a copy that holds the keys, behind a password and with hourly limits: see [docs/HOSTING.md](docs/HOSTING.md).
+
 ### Useful addresses
 
 | Address | What |
@@ -80,7 +84,8 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 | `npm run gen:check -- 5` | generate years with Gemini and report which pass the checks |
 | `npm run art:check` | check that every picture the game expects is there and well-formed |
 | `npm run typecheck` | check the types |
-| `npm run build` | build the page |
+| `npm run build` | build the three pages |
+| `npm start` | serve the built pages with the game's endpoints, as a host does |
 
 ## Where things are
 

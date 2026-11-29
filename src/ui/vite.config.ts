@@ -4,13 +4,38 @@ import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 import { loadEnv } from '../gen/env.ts';
 
+// ---------- for a hosted copy: a password on the door, and a limit on what the paid services may be asked ----------
+// SITE_PASSWORD: when set, the whole site asks for it (any user name). Give it to the people who should play.
+// Limits per hour for everyone together, so a shared link cannot run up a bill: LIMIT_TEXT (Gemini), LIMIT_DRAW (Espresso), LIMIT_VOICE (Gradium).
+const PAID: Record<string, 'text' | 'draw' | 'voice'> = {
+  '/api/year': 'text', '/api/letters': 'text', '/api/outcome': 'text', '/api/edition': 'text', '/api/ending': 'text', '/api/reading': 'text', '/api/consequence': 'text',
+  '/api/draw': 'draw', '/api/monument': 'draw', '/api/voice': 'voice',
+};
+const used: Record<string, number[]> = { text: [], draw: [], voice: [] };
+function allowed(kind: 'text' | 'draw' | 'voice'): boolean {
+  const limit = Number(process.env[`LIMIT_${kind.toUpperCase()}`] ?? { text: 1500, draw: 60, voice: 200 }[kind]);
+  const hourAgo = Date.now() - 3_600_000;
+  used[kind] = used[kind].filter((t) => t > hourAgo);
+  if (used[kind].length >= limit) return false;
+  used[kind].push(Date.now());
+  return true;
+}
+function passwordOk(header: string | undefined): boolean {
+  const want = process.env.SITE_PASSWORD;
+  if (!want) return true;
+  const given = Buffer.from((header ?? '').replace(/^Basic /, ''), 'base64').toString();
+  return given.slice(given.indexOf(':') + 1) === want;
+}
+
 function generator(): Plugin {
-  return {
-    name: 'feuria-generator',
-    configureServer(server) {
+  type Use = (fn: (req: any, res: any, next: () => void) => unknown) => void;
+  const install = (use: Use) => {
       loadEnv();
       const cache = new Map<string, unknown>();
-      server.middlewares.use(async (req, res, next) => {
+      use(async (req, res, next) => {
+        if (!passwordOk(req.headers.authorization)) { res.statusCode = 401; res.setHeader('WWW-Authenticate', 'Basic realm="Feuria"'); return res.end('Feuria asks for a password.'); }
+        const paid = req.method === 'POST' ? PAID[req.url ?? ''] : undefined;
+        if (paid && !allowed(paid)) { res.statusCode = 429; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ error: 'the hourly limit of this copy is reached', source: 'sample', errors: ['limit'] })); }
         if (req.method === 'GET' && req.url === '/api/art') {
           const { checkAll } = await import('../art/check.ts');
           res.setHeader('Content-Type', 'application/json');
@@ -102,8 +127,19 @@ function generator(): Plugin {
           res.end(JSON.stringify({ error: (err as Error).message }));
         }
       });
-    },
+  };
+  return {
+    name: 'feuria-generator',
+    configureServer(server) { install((fn) => server.middlewares.use(fn)); }, // npm run dev
+    configurePreviewServer(server) { install((fn) => server.middlewares.use(fn)); }, // npm start: the built page, with the same endpoints
   };
 }
 
-export default defineConfig({ plugins: [generator()] });
+export default defineConfig({
+  plugins: [generator()],
+  // all three pages are built: the game, the logic canvas and the art check
+  build: { outDir: '../../dist', emptyOutDir: true, rollupOptions: { input: { index: new URL('./index.html', import.meta.url).pathname, logic: new URL('./logic.html', import.meta.url).pathname, art: new URL('./art.html', import.meta.url).pathname } } },
+  // a hosted copy is reached by the host's own name
+  preview: { host: true, port: Number(process.env.PORT) || 4173, allowedHosts: true },
+  server: { allowedHosts: true },
+});

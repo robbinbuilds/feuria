@@ -15,14 +15,17 @@
     "old:art": "node scripts/art.ts",
     "old:test": "node --test \"src/**/*.test.ts\"",
     "dev": "vite src/ui --open",
-    "build": "vite build src/ui --outDir ../../dist --emptyOutDir",
+    "build": "vite build src/ui",
     "gen:check": "node src/gen/check.ts",
     "art:check": "node src/art/check.ts",
-    "sim:load": "node src/sim/load.ts"
+    "sim:load": "node src/sim/load.ts",
+    "start": "vite preview src/ui"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
     "vite": "^8.4.0"
   }
 }
