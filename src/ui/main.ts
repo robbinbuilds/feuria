@@ -13,7 +13,7 @@ import { rowsFor } from '../data/telemetry.ts';
 import { STATE_SPOT } from '../art/scene.ts';
 import { drawMap } from './mapview.ts';
 import { names } from '../names.ts';
-import { isMuted, sfx, toggleMuted } from './sound.ts';
+import { isMuted, music, sfx, toggleMuted } from './sound.ts';
 
 const YEARS_PLAYABLE = 4;
 
@@ -1029,7 +1029,14 @@ function fit(): void {
   document.documentElement.style.setProperty('--s', String(s));
 }
 
+/** Which music fits what is on screen: tense while something is in the red or a crisis runs, and when Feuria is lost. */
+function moodNow(): 'calm' | 'tense' {
+  if (state.ended) return state.ended.kind === 'lost' || state.ended.type === 'outOfBalance' ? 'tense' : 'calm';
+  if (screen !== 'play' && screen !== 'scene') return 'calm';
+  return state.crises.some((c) => c.status === 'active') || E.redZones(state).length > 0 || E.nearRed(state).length >= 3 ? 'tense' : 'calm';
+}
 function render(): void {
+  music.set(moodNow());
   const app = document.getElementById('app')!;
   if (screen === 'ended' || screen === 'yearDone') {
     const e = state.ended;

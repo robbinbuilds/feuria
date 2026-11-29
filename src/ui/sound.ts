@@ -1,5 +1,5 @@
 // Sound effects, made in the browser as they are needed: square and triangle waves and bursts of noise,
-// the way small games of the 8-bit and 16-bit years did it. There are no sound files.
+// the way small games of the 8-bit and 16-bit years did it. The effects use no sound files; the music at the end of this file has two.
 // Nothing here knows about the game: the page decides which sound fits what happened.
 
 let ctx: AudioContext | null = null;
@@ -118,10 +118,56 @@ export const sfx = {
   ending: () => { run([N.c4, N.e4, N.g4, N.c5, N.g4, N.c5, N.e5], 0.14, 0.24, 'triangle', 0.13); [N.c4, N.e4, N.g4, N.c5].forEach((f) => note(f, 1.05, 1.4, 'triangle', 0.08)); },
 };
 
+// ---------- music: two tracks, and the state of Feuria decides which one is heard ----------
+// "optimistic times" while Feuria holds, "tense times" while something is in the red. One fades into the other.
+export type Mood = 'calm' | 'tense';
+const TRACK: Record<Mood, string> = { calm: '/audio/optimistic-times.mp3', tense: '/audio/tense-times.mp3' };
+const MUSIC_VOLUME = 0.22; // under the sound effects
+const FADE_MS = 2600;
+const players: Partial<Record<Mood, HTMLAudioElement>> = {};
+let mood: Mood | null = null;
+let fading: ReturnType<typeof setInterval> | null = null;
+function player(m: Mood): HTMLAudioElement | null {
+  if (typeof Audio === 'undefined') return null;
+  if (!players[m]) { const a = new Audio(TRACK[m]); a.loop = true; a.volume = 0; a.preload = 'auto'; players[m] = a; }
+  return players[m]!;
+}
+function fade(): void {
+  if (fading) clearInterval(fading);
+  const step = 50 / FADE_MS;
+  fading = setInterval(() => {
+    let moving = false;
+    for (const m of ['calm', 'tense'] as Mood[]) {
+      const a = players[m];
+      if (!a) continue;
+      const target = !muted && m === mood ? MUSIC_VOLUME : 0;
+      const next = a.volume + Math.sign(target - a.volume) * Math.min(Math.abs(target - a.volume), MUSIC_VOLUME * step);
+      a.volume = Math.max(0, Math.min(1, next));
+      if (Math.abs(a.volume - target) > 0.001) moving = true;
+      else if (target === 0 && !a.paused) a.pause(); // the track that faded out stops, and picks up where it was next time
+    }
+    if (!moving && fading) { clearInterval(fading); fading = null; }
+  }, 50);
+}
+export const music = {
+  /** Asks for the track that fits. Safe to call on every redraw: nothing happens when the mood is the same. */
+  set(next: Mood): void {
+    if (next === mood && (muted || (players[next] && !players[next]!.paused))) return;
+    mood = next;
+    const a = player(next);
+    if (!a) return;
+    // a browser only lets sound start after the player has clicked something; until then this quietly fails and is tried again
+    if (!muted && a.paused) void a.play().catch(() => {});
+    fade();
+  },
+  mood: () => mood,
+};
+
 export const isMuted = () => muted;
 export function toggleMuted(): boolean {
   muted = !muted;
   try { localStorage.setItem('feuria-muted', muted ? '1' : '0'); } catch { /* no storage */ }
   if (!muted) sfx.click();
+  if (mood) { const a = player(mood); if (a && !muted && a.paused) void a.play().catch(() => {}); fade(); } // the music follows the same switch
   return muted;
 }
