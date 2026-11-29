@@ -371,6 +371,9 @@ body.shake #stage { animation:shake .9s linear; } @keyframes shake { 10%,50%,90%
 .own { display:flex; gap:var(--gap); margin-top:var(--gap); } .own input { flex:1; min-width:0; font:inherit; font-family:var(--serif); font-size:.95em; padding:calc(var(--gap)*.6) var(--gap); border:1px solid var(--wood2); border-radius:3px; background:#fff8e6; color:var(--ink); }
 .own input:focus { outline:2px solid #c9861a; outline-offset:0; } .ownsend { font:700 .72em var(--label); padding:0 calc(var(--gap)*2); border:1px solid var(--wood2); border-radius:3px; background:var(--wood2); color:var(--parch); cursor:pointer; white-space:nowrap; } .ownsend:disabled { opacity:.6; cursor:default; }
 .letterpanel .ownnote { margin:calc(var(--gap)*.5) 0 0; font-size:.68em; } .record { display:block; margin:.4em 0; }
+/* the own-answer row sits in the command panel, under the two answers */
+.own { margin:0; gap:calc(var(--s)*1px); align-items:stretch; } .own input { font-size:.62em; padding:0 calc(var(--s)*2px); height:100%; border-radius:2px; } .ownsend { font-size:.8em; padding:0; width:calc(var(--s)*14px); flex:none; border-radius:2px; }
+.cmd.slim.two { font-size:.5em; line-height:1.1; }
 </style>
 </head>
 <body>

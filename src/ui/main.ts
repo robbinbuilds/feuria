@@ -982,8 +982,7 @@ function letterPanel(): string {
       return `<div><b>${i === 0 ? 'First' : 'Second'} answer:</b> ${parts.join(' ') || '<i class="muted">no change</i>'}${prog ? ` <span class="muted">· ${esc(prog)}</span>` : ''}</div>`;
     }).join('');
     const canWrite = !useSamples && state.clock.used < state.clock.budget && !timeUp;
-    const own = !canWrite ? '' : `<div class="own"><input data-own type="text" maxlength="240" placeholder="Or answer in your own words…" value="${esc(ownDraft)}" ${ownBusy ? 'disabled' : ''}><button class="ownsend" data-ownsend ${ownBusy ? 'disabled' : ''}>${ownBusy ? 'The clerk is reading…' : 'Send'}</button></div>
-      ${ownRefusal ? `<p class="small down">${esc(ownRefusal)}</p>` : `<p class="small muted ownnote">The Council's clerk reads what your order would cost. Nothing is free.</p>`}`;
+    const own = !canWrite ? '' : ownRefusal ? `<p class="small down">${esc(ownRefusal)}</p>` : ownBusy ? `<p class="small muted ownnote">The Council's clerk is reading your order…</p>` : '';
     const hints = `<div class="choicefx">${fx}</div>${own}`;
     return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3><blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
       ${t.source.kind === 'crisis' ? `<p class="small down">This letter belongs to a crisis. It has to be answered in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance, and it comes because ${names.world} dares. It will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">This cannot wait. Unanswered at the end of ${SEASON[state.quarter].toLowerCase()}, it will cost more than either answer.</p>` : ''}${t.growth ? '<p class="small down">This letter was left unanswered before, and its price has gone up.</p>' : ''}${hints}`;
@@ -1010,7 +1009,13 @@ function commandPanel(): string {
   const well = (y: number, action: Action | null, label: string, off = false, note = '', h = 18, cls = '') =>
     `<button class="cmd ${cls} ${off && action ? 'locked' : ''}" style="${inside(2, y, 112, h)}" ${action ? act(action) : ''} ${off || !action ? 'disabled' : ''} title="${esc(note || label)}"><span>${esc(label)}</span></button>`;
   let wells = '';
-  if (t) wells = t.content.answers.map((ans, i) => { const refused = E.answerRefused(state, t, ans); return well(2 + i * 20, { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : ''); }).join('');
+  if (t) {
+    // With live generation there is a third way to answer: in the player's own words, in a row of its own under the two answers.
+    const write = !useSamples && canTalk;
+    const h = write ? 13 : 18, step = write ? 14 : 20, top = write ? 1 : 2;
+    wells = t.content.answers.map((ans, i) => { const refused = E.answerRefused(state, t, ans); return well(top + i * step, { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : '', h, write ? 'slim two' : ''); }).join('');
+    if (write) wells += `<div class="own" style="${inside(2, 29, 112, 13)}"><input data-own type="text" maxlength="240" placeholder="Or answer in your own words…" title="The Council's clerk reads what your order would cost. Nothing is free." value="${esc(ownDraft)}" ${ownBusy ? 'disabled' : ''}><button class="ownsend" data-ownsend ${ownBusy ? 'disabled' : ''} title="Send your own answer">${ownBusy ? '…' : '→'}</button></div>`;
+  }
   else if (a) {
     const backNote = `Costs ${P.orbs.toLowerCase()}. If it works, ${names.world} gains ${P.ambio}, and ${P.ambio} holds back the tide.`;
     const awayNote = a.known && a.reckless ? 'You know the idea is reckless' : 'They may take the idea elsewhere';
