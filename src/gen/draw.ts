@@ -16,7 +16,8 @@ export async function drawPixel(req: DrawRequest): Promise<{ svg: string | null;
   if (errors.length) return { svg: null, source: 'sample', errors };
   try {
     // Espresso draws one subject well and a whole scene badly, so it is always asked for one thing, plainly drawn.
-    const { svg, ms } = await drawObject(`${prompt}. One single subject, drawn large with simple bold shapes and few small details, seen from the front or the side. No background, no ground, no text.`);
+    // Kept short: Teo's tests show that long style instructions do not make it through, and that the style belongs to our own code.
+    const { svg, ms } = await drawObject(`${prompt}. One single subject, shown whole, with few large flat shapes. No background, no text.`);
     return { svg: pixelize(svg, { w, h, ink: !!req.ink, colours: req.colours, trim: !!req.ink }), source: 'generated', errors: [], ms };
   } catch (err) {
     return { svg: null, source: 'sample', errors: [(err as Error).message] };

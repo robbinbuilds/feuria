@@ -298,7 +298,7 @@ frames.push({ id: 'gemini', title: '7 · Gemini: what it writes, and how it is k
 const count = (re: RegExp) => assets.filter((a) => re.test(a.name)).length;
 frames.push({ id: 'f13', title: '8 · F13 Espresso: from one sentence to pixels on the map', sub: 'drawn during play', html: `
   <h3>During play</h3>
-  ${flow(box('Engine event', 'a decision of the year, or a season without a fitting picture'), arrow(), box('Gemini', 'names ONE object and what it shows', 'grey'), arrow('word check'), box('F13 Espresso', 'draws it as flat vector shapes<br>35 to 60 s today, 2 at a time, 2 retries', 'grey'), arrow('SVG, 70 to 200 paths'), box('Pixel converter', 'our code, in the game', 'key'), arrow(), box('Map or newspaper', 'appears when ready; the game never waits for it'))}
+  ${flow(box('Engine event', 'a decision of the year, or a season without a fitting picture'), arrow(), box('Gemini', 'names ONE object and what it shows', 'grey'), arrow('word check'), box('F13 Espresso', 'draws it as flat vector shapes<br>35 to 60 s today, one at a time, retries', 'grey'), arrow('SVG, 70 to 200 paths'), box('Pixel converter', 'our code, in the game', 'key'), arrow(), box('Map or newspaper', 'appears when ready; the game never waits for it'))}
   <h3>What the converter does</h3>
   ${flow(box('1 · Read', 'every path: lines kept, curves cut into 6 straight pieces'), arrow(), box('2 · Fit', 'scaled into the target grid, standing on its bottom edge'), arrow(), box('3 · Sample', '9 points per pixel; the shape on top at most points wins; under half covered = empty'), arrow(), box('4 · Palette', `each colour snapped to the nearest of Teo\'s ${PALETTE.length}`), arrow(), box('5 · Calm', 'map: 6 colours at most, lone pixels removed. Paper: one ink, mid tones as dots'), arrow(), box('6 · Outline', 'dark line around the shape; saved as whole-pixel rectangles'))}
   ${table(['', 'What Espresso returned', 'On the map (24 × 20 pixels)', 'In the newspaper (ink, 96 pixels wide)'], [['stable', 'a heavy stone stable with double timber doors'], ['barge', 'a river barge loaded with sacks of grain'], ['wagon', 'a covered wagon']].map(([n, t]) => [
@@ -310,8 +310,9 @@ frames.push({ id: 'f13', title: '8 · F13 Espresso: from one sentence to pixels 
     ['A drawing takes 35 to 60 seconds', 'nothing waits for it: the monument appears a season later, the engraving when it is done'],
     ['The same description gives a different drawing each time, and the key expires', 'every drawing is kept by its description; nothing is drawn twice'],
     ['A language model could ask for anything', 'the description passes the same word checks as all other text before it is drawn'],
+    ['Espresso reads words literally and ignores style instructions (Teo\'s tests)', 'Gemini is told to describe how the thing looks, not what it is called, and the style is applied by our code'],
   ])}
-  <h3>Before play: Teo\'s art, made the same way</h3>
+  <h3>Before play: the art set (how it is made: frame 9)</h3>
   ${table(['Group', 'Pictures'], [
     ['Map: base in four seasons, terrain, places, units, banners, beacons, season sprites', count(/^(world-base|terrain-|place-|unit-|banner-|ambio-|season-)/)],
     ['Map: what a parameter in the red looks like, and the fleets of the two powers', count(/^(state-|presence-)/)],
@@ -322,7 +323,50 @@ frames.push({ id: 'f13', title: '8 · F13 Espresso: from one sentence to pixels 
   ], [1])}
   <p class="note">${SECOND_FRAME.length} map pieces and ${BODIES.length} figures have a second frame, shown in turn, so the map moves. The map itself is not one picture: the game places each piece by name, hides a town when its crisis picture takes its place, and lays the season over it.</p>` });
 
-frames.push({ id: 'proof', title: '9 · How we know it holds', sub: 'tests, automatic players, real play', wide: true, html: `
+frames.push({ id: 'art', title: '9 · The art pipeline: F13 to editable pixel art', sub: 'Teo\'s work, before play', html: `
+  <p class="note">From Teo's write-up of 28 November. The numbers in this frame are his measurements; they were not measured again here.</p>
+  <h3>One model call, then our own code</h3>
+  ${flow(box('Character brief', 'short, how it looks; one character per request; "entire body, head to boots"'), arrow(), box('F13 Espresso', 'text to SVG: 40 to 100 shapes, each with a plain label (cloak, beard, staff crystal)', 'grey'), arrow(), box('1 · Chibi (optional)', 'head parts scaled up around the chin, at most 2.2 times: possible only because parts are named'), arrow(), box('2 · Draw into the grid', '64 samples per pixel, no blended colours'), arrow(), box('3 · Pixel → part', 'the part covering most of it, from 40%; eye and pupil win at 12%, orb and staff crystal at 15%'))}
+  ${flow(box('4 · Repair labels', 'unnamed parts join a neighbour; stray colours move to their layer; skin layers keep only skin colour'), arrow(), box('5 · Style', 'one shared palette, shadow tone on each part\'s lower-right edge, 2-pixel eye, 1-pixel outline'), arrow(), box('Layered pixel SVG', 'character → part → tone, as merged rectangles. Corvin: 22 layers, from cloak to a one-pixel eye', 'key'), arrow(), box('The game', 'places it by name; a second frame with the same layers makes it move'))}
+  <div class="cols"><div>
+  <h3>Why Espresso, and what it cannot do</h3>
+  ${table(['Finding', 'Consequence'], [
+    ['It returns vectors with every part named', 'each pixel can remember its part: a cloak, a crystal or an eye can be recoloured or moved alone. A pixel-art image model returns one flat picture'],
+    ['It ignores style instructions: no grid, no palette, no proportions', 'the style is enforced by code, the same way every time'],
+    ['It reads words literally: "drake breeder" came back as a drake in an apron', 'briefs describe the look, not the lore, and say "human"'],
+    ['A request for four characters drew only the first', 'one character per request'],
+    ['It crops figures at the legs', 'briefs ask for the entire body'],
+    ['Some labels are missing or wrong (a mustache labelled "face")', 'three repair rules move pixels to the right layer'],
+    ['About one request a second; parallel requests failed; the key expires', 'one at a time with retries; every drawing is kept'],
+  ])}
+  </div><div>
+  <h3>Measured</h3>
+  ${table(['What', 'Number'], [
+    ['Colours across the first four characters, before → after merging', '219 → 57'],
+    ['Master palette for the whole art set', `${PALETTE.length} colours`],
+    ['Pixels moved by the label repair, per character (first cast)', '9 to 39'],
+    ['Ten-character test: 20 Espresso drawings', 'about 4 minutes'],
+    ['Pixelizing those 20', 'about 2 seconds'],
+    ['Asked for head and shoulders, drew the full body', '7 of 10'],
+    ['Agents that each made one group of files', '37'],
+    ['Groups passed by the art-director agent first time', '32 of 37'],
+    ['Files in the art set, all passing the file-rule check', `${assets.length - 1}`],
+  ], [1])}
+  <h3>Three ways an element is made</h3>
+  ${table(['Way', 'Used for'], [['Espresso → pixel converter', 'characters, objects, buildings, ships, creatures'], ['Drawn in code with the shared palette', 'terrain, season overlays, icons, interface'], ['Scene: code-drawn setting + Espresso figures placed on it', 'crises, years, troubles, decisions']])}
+  </div></div>
+  <h3>Two converters, one idea</h3>
+  ${table(['', 'Teo\'s converter (before play, Python)', 'The game\'s converter (during play, in the game\'s code)'], [
+    ['Keeps Espresso\'s part names as layers', 'yes: every pixel filed under its part', 'no: one flat drawing'],
+    ['Samples per pixel', '64', '9'],
+    ['Palette', 'the shared master palette', 'the same palette, then at most 6 colours on the map'],
+    ['Tiny parts that matter', 'win at 12 to 15% coverage', 'can vanish at map size'],
+    ['Checked by', 'an art-director agent and a file-rule check', 'word check on the description only'],
+    ['Made for', 'art a designer can keep editing', 'a monument or an engraving that must simply appear'],
+  ])}
+  <p class="note">Still open in Teo's notes: a true 16 to 24 colour palette, inner outlines, animation-ready body regions, and talking and blinking portraits that sit on a separate branch and are not in the game yet.</p>` });
+
+frames.push({ id: 'proof', title: '10 · How we know it holds', sub: 'tests, automatic players, real play', wide: true, html: `
   <div class="cols3"><div>
   <h3>Engine tests</h3>
   <p>24 tests on the rules alone, from a neutral world, so they hold whatever the numbers in the config are: the tide, Ambio, twists, events, crises, collapse, the decision, the path code.</p>

@@ -7,8 +7,8 @@ import { join } from 'node:path';
 
 const URL_ = 'https://ls-espresso-openai-yezmxbhcwq-ew.a.run.app/v1/chat/completions';
 const DIR = join(import.meta.dirname, '../../art-cache');
-const MAX_IN_FLIGHT = 2; // F13's limit
-const MIN_GAP_MS = 600;
+const MAX_IN_FLIGHT = 1; // one at a time: Teo's tests found that parallel requests fail
+const MIN_GAP_MS = 1000; // and that about one request a second is the limit
 
 export function hasEspressoKey(): boolean {
   return !!process.env.ESPRESSO_API_KEY;
@@ -45,8 +45,9 @@ async function ask(prompt: string, key: string, timeoutMs: number): Promise<stri
       return svg;
     }
     await res.arrayBuffer();
-    // up to two resends on 429 or a gateway error; nothing else is retried
-    if (attempt === 3 || ![429, 500, 502, 503, 504].includes(res.status)) throw new Error(`Espresso answered HTTP ${res.status}`);
+    // resends on "too many requests" or a gateway error; nothing else is retried
+    const limit = res.status === 429 ? 5 : 3; // "too many requests" is waited out up to five times, a gateway error twice
+    if (attempt >= limit || ![429, 500, 502, 503, 504].includes(res.status)) throw new Error(`Espresso answered HTTP ${res.status}`);
     const after = Number(res.headers.get('retry-after'));
     await sleep(res.status === 429 ? Math.min((after > 0 ? after : 2) * 1000, 30_000) : 1500 * attempt);
   }

@@ -346,7 +346,7 @@ Write:
 - voices: three or four short quotes from named ${N.inhabitants} who lived through it. Use people from the world facts and from the troubles. Each has "who" (name and role) and a quote of one or two sentences in their own voice. They do not all agree.
 - beyond: two or three sentences on how ${N.rivals.ameron} and ${N.rivals.qinara} take the news.
 - editorial: the paper's own verdict on the outsider, in three short paragraphs. Fair, specific, not flattering and not cruel. It names what was done well and what was not, and ends on one plain sentence.
-- picture: what the paper's engraver should draw for the lead story: ONE thing that can stand alone, an object, a building, a beast or a vehicle from the story, with two or three plain details, in at most twelve words. No people's names, no writing on it, no scene with several things. For example: "a stone toll gate with a heavy chain across the road".
+- picture: what the paper's engraver should draw for the lead story: ONE thing that can stand alone, an object, a building, a beast or a vehicle from the story, with two or three plain details, in at most twelve words. No people's names, no writing on it, no scene with several things. Espresso, which draws it, reads words literally and ignores style: describe how the thing LOOKS (shape, material, colour), never what it is called in the story ("a drake stable" may come back as a drake); no glow, light or smoke effects; if it is a person, say "human". For example: "a stone toll gate with a heavy chain across the road".
 - notice: one small notice from daily life (a market, a lost drake, a festival) that quietly shows the state ${N.world} is in.
 
 Stay inside the world, in the words of its own time: guild not company, hands not workers, the common chest not budget, the Council not government, craft not technology, half or one in three not percent. No real-world names, no modern words, no numbers for parameters, and none of these game words: parameter, path, turning point, main task, side quest, crisis letter, red zone, bold option, safe option. Plain English, short sentences. A newspaper, not a fable: dry where a paper would be dry.`;
@@ -460,7 +460,7 @@ export async function generateMonument(req: MonumentRequest): Promise<{ prompt: 
   const system = `${SYSTEM.split('HOW A YEAR IS BUILT')[0]}
 YOUR TASK NOW
 The outsider has taken the decision of the year for ${N.world}. You are told the decision, what was chosen and how it turned out. Name the ONE thing this decision leaves standing in ${N.world}, to be drawn small on the map: a building, a monument, a machine, a ship or a beast. It must follow from what was chosen, and show how it turned out (proud and whole if it went well, half built, shuttered or under a foreign flag if it did not).
-- "object": what to draw, in at most fourteen words, plain and concrete, with two or three visible details. One thing only. No people's names, no writing on it.
+- "object": what to draw, in at most fourteen words, plain and concrete, with two or three visible details. One thing only. No people's names, no writing on it. Espresso, which draws it, reads words literally and ignores style: describe how the thing LOOKS (shape, material, colour), never what it is called in the story ("a drake stable" may come back as a drake); no glow, light or smoke effects; if it is a person, say "human".
 - "name": what ${N.inhabitants} call it, at most four words.
 No real-world names and no modern words.`;
   try {
