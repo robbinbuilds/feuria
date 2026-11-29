@@ -480,6 +480,60 @@ Return one entry per letter, with its id.`;
   }
 }
 
+// ---------- the Wise: after a season where something happened ----------
+// The Wise ties what the outsider just did to something true in the outsider's own world, from the data base only.
+// The reveal is gradual: year 1 veiled, year 2 closer, year 3 names the countries and the powers, year 4 names Europe.
+export interface WiseRequest {
+  year: number;
+  season: string;
+  happened: string[]; // what happened this season, in words
+  problemIds: string[]; // the real problems behind the troubles decided this season
+  params: string[]; // the parameters that moved into or out of the red this season
+}
+export interface WiseText { text: string; fact: string; source: string; level: number }
+const LEVEL: Record<number, string> = {
+  1: `Speak veiled. Never use a real-world name (no country, city, continent, company, currency), and no modern words (no "AI", "cars", "startups"). Say "in your world" or "where you come from", and keep the real numbers and proportions of the fact, retold in the outsider's own world as things: "the wheeled carts of a land of makers", "thinking machines".`,
+  2: `Speak closer, but still no real-world names (no country, city, continent or company). You may use modern words for things (cars, gas, factories, thinking machines). Keep the real numbers of the fact.`,
+  3: `You may now name the real countries and the two great powers (for example Germany, France, the United States, China), but not the continent itself. Use the real numbers of the fact.`,
+  4: `Say it plainly: name Europe, the countries and the powers. Use the real numbers of the fact. This is the year the outsider must understand where they have been.`,
+};
+export async function generateWise(req: WiseRequest): Promise<{ wise: WiseText | null; source: 'generated' | 'sample'; errors: string[] }> {
+  const level = Math.max(1, Math.min(4, req.year));
+  // the real problems that fit the season: the troubles decided, then those of this year that move what went into or out of the red
+  const byId = req.problemIds.map((id) => database.find((p) => p.id === id)).filter((p): p is (typeof database)[number] => !!p);
+  const byParam = database.filter((p) => p.year === req.year && p.moves.some((m) => req.params.includes(m)) && !byId.includes(p));
+  const pool = [...byId, ...byParam, ...database.filter((p) => p.year === req.year && !byId.includes(p) && !byParam.includes(p))].slice(0, 4);
+  const facts = pool.flatMap((p) => p.dataPoints.slice(0, 3).map((d) => ({ problem: p.title, fact: d.fact, source: p.sources[0] ?? '' })));
+  if (!facts.length) return { wise: null, source: 'sample', errors: ['no facts'] };
+  const system = `You are ${N.wise}: the voice that sent the outsider to ${N.world} from another world, the outsider's own. ${N.world} is that world (Europe) under other names: ${N.terrazones.hartmark} is Germany, ${N.terrazones.franiona} is France, ${N.rivals.ameron} is the United States, ${N.rivals.qinara} is China; orbs are money and prosperity, aether is new technology and above all AI, ember is energy, the drakes are the car industry, the Hollows the cheaper rivals.
+A season has just ended. You are told what happened in it and given real facts from the outsider's world. Write what you say to the outsider now: one or two sentences, at most 45 words, in the second person, quiet and grave, not a lecture.
+- Tie one thing that happened this season to ONE of the given facts. The fact must keep its numbers and must not be changed or extended. Never invent a number or a fact.
+- ${LEVEL[level]}
+- No advice about what to do next. No judgement of the outsider.
+Return "text" and "fact": the index of the fact you used.`;
+  // Two tries: when the first breaks a rule (a real name too early), the second is told exactly why.
+  let errors: string[] = [];
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const user = JSON.stringify({ season: `${req.season} of year ${req.year}`, happened: req.happened, facts: facts.map((f, i) => ({ index: i, fact: f.fact, about: f.problem })),
+        ...(errors.length ? { yourPreviousAnswerWasRejected: errors.join('; ') + '. Write it again and keep to the rules.' } : {}) }, null, 1);
+      const { json } = await askJson(system, user, { type: 'OBJECT', required: ['text', 'fact'], properties: { text: str, fact: { type: 'INTEGER' } } }, 15000);
+      const text = String(json?.text ?? '').trim();
+      const i = Number(json?.fact);
+      const f = facts[Number.isInteger(i) && i >= 0 && i < facts.length ? i : 0];
+      errors = [
+        ...(text.length < 30 || text.length > 360 ? ['wrong length'] : []),
+        ...(level <= 2 ? realNames(text).map((r) => `it used the real-world name "${r}", which is not allowed before year 3`) : []),
+        ...(level === 3 && /\bEurope\w*/i.test(text) ? ['it named Europe, which is only allowed in year 4'] : []),
+      ];
+      if (!errors.length) return { wise: { text, fact: f.fact, source: f.source, level }, source: 'generated', errors };
+    } catch (err) {
+      errors = [(err as Error).message];
+    }
+  }
+  return { wise: null, source: 'sample', errors };
+}
+
 export interface OutcomeRequest {
   letter: { from: string; title: string; text: string };
   answer: string; // what the outsider chose

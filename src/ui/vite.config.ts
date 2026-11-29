@@ -11,7 +11,7 @@ import { gzipSync } from 'node:zlib';
 // SITE_PASSWORD: when set, the whole site asks for it (any user name). Give it to the people who should play.
 // Limits per hour for everyone together, so a shared link cannot run up a bill: LIMIT_TEXT (Gemini), LIMIT_DRAW (Espresso), LIMIT_VOICE (Gradium).
 const PAID: Record<string, 'text' | 'draw' | 'voice'> = {
-  '/api/year': 'text', '/api/letters': 'text', '/api/outcome': 'text', '/api/edition': 'text', '/api/ending': 'text', '/api/reading': 'text', '/api/consequence': 'text',
+  '/api/year': 'text', '/api/letters': 'text', '/api/outcome': 'text', '/api/edition': 'text', '/api/ending': 'text', '/api/reading': 'text', '/api/consequence': 'text', '/api/wise': 'text',
   '/api/draw': 'draw', '/api/monument': 'draw', '/api/voice': 'voice',
 };
 const used: Record<string, number[]> = { text: [], draw: [], voice: [] };
@@ -148,7 +148,7 @@ function generator(): Plugin {
             return res.end(JSON.stringify({ svg: null, errors: [(err as Error).message] }));
           }
         }
-        if (req.method !== 'POST' || !['/api/year', '/api/ending', '/api/edition', '/api/outcome', '/api/letters', '/api/reading', '/api/consequence'].includes(req.url ?? '')) return next();
+        if (req.method !== 'POST' || !['/api/year', '/api/ending', '/api/edition', '/api/outcome', '/api/letters', '/api/reading', '/api/consequence', '/api/wise'].includes(req.url ?? '')) return next();
         let body = '';
         for await (const chunk of req) body += chunk;
         const key = req.url + body;
@@ -156,7 +156,7 @@ function generator(): Plugin {
           if (!cache.has(key)) {
             const gen = await import('../gen/scenario.ts');
             const input = JSON.parse(body);
-            const out = req.url === '/api/reading' ? await gen.generateReading(input) : req.url === '/api/consequence' ? await gen.generateConsequence(input) : req.url === '/api/letters' ? await gen.generateLetters(input) : req.url === '/api/year' ? await gen.generateYear(input) : req.url === '/api/ending' ? await gen.generateEnding(input) : req.url === '/api/outcome' ? await gen.generateOutcome(input) : await gen.generateEdition(input);
+            const out = req.url === '/api/wise' ? await gen.generateWise(input) : req.url === '/api/reading' ? await gen.generateReading(input) : req.url === '/api/consequence' ? await gen.generateConsequence(input) : req.url === '/api/letters' ? await gen.generateLetters(input) : req.url === '/api/year' ? await gen.generateYear(input) : req.url === '/api/ending' ? await gen.generateEnding(input) : req.url === '/api/outcome' ? await gen.generateOutcome(input) : await gen.generateEdition(input);
             if ((out as { source: string }).source === 'generated') cache.set(key, out);
             else { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(out)); }
           }

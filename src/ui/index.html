@@ -475,6 +475,24 @@ button.mapname:hover { background:rgba(46,36,25,.55); text-decoration:none; }
 /* a scroll is readable even before its picture is there: the text area has the paper's own colour */
 .scroll.drawn .scrolltext { background:#efe4c6; }
 .bootgo { font:700 14px var(--label); color:#16130f; background:#c7ab80; border:0; border-radius:3px; padding:8px 16px; cursor:pointer; } .bootgo:hover { background:#e8c860; }
+
+/* the Wise rises from the bottom of the screen and covers its lower half: his picture left, his words on the papyrus */
+.wiseveil { position:absolute; inset:0; z-index:7; background:rgba(14,11,8,.45); }
+.wisepanel { position:absolute; z-index:8; display:flex; align-items:flex-end; gap:calc(var(--s)*6px); padding:0 calc(var(--s)*14px) 0 calc(var(--s)*10px);
+  background:linear-gradient(to top, rgba(22,16,11,.96) 0%, rgba(22,16,11,.9) 62%, rgba(22,16,11,0) 100%); animation:wiserise .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes wiserise { from { transform:translateY(100%); } }
+.wiseart { position:relative; flex:none; width:calc(var(--s)*128px); height:calc(var(--s)*128px); }
+.wiseart img { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
+.wisestand { position:absolute; left:15%; bottom:12%; width:70%; height:70%; display:block; opacity:.9; }
+.wisestand img { width:100%; height:100%; image-rendering:pixelated; }
+.papyrus { flex:1; margin-bottom:calc(var(--s)*10px); background:#eee2c4; color:#2b2118; border:calc(var(--s)*1px) solid #6b4a2b;
+  box-shadow:0 0 0 calc(var(--s)*1px) #e9c77a, 0 calc(var(--s)*3px) 0 rgba(0,0,0,.45); padding:calc(var(--s)*6px) calc(var(--s)*9px) calc(var(--s)*5px); font:500 calc(var(--s)*6.4px)/1.35 var(--serif); }
+.papyrus .kicker { font:700 calc(var(--s)*4.2px)/1 var(--label); letter-spacing:.14em; text-transform:uppercase; color:#1f3b6b; margin-bottom:calc(var(--s)*3px); }
+.papyrus .saying { font-style:italic; font-size:1.08em; margin:0 0 .5em; }
+.papyrus .proof { font:400 calc(var(--s)*4.2px)/1.35 var(--label); color:#5a4a30; border-top:1px dashed rgba(60,40,20,.35); padding-top:.4em; margin:0; }
+.papyrus .proof a { color:#1f3b6b; }
+.papyrus .actions { text-align:right; margin-top:calc(var(--s)*3px); }
+@media (prefers-reduced-motion: reduce) { .wisepanel { animation:none; } }
 </style>
 </head>
 <body>
