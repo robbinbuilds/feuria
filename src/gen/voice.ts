@@ -14,11 +14,11 @@ const LIMIT = { briefing: 2600, headline: 180 } as const;
 export type VoiceKind = keyof typeof LIMIT;
 
 // How the narrator is told to say things. What is shown on screen never changes: only what is sent to be spoken.
-//  - Names the voice gets wrong are spelled the way they sound. "Feuria" has the "eu" of Europe: FYOOR-ya.
+//  - Names the voice gets wrong are spelled the way they sound. "Feuria" is sent as "Furrya", the spelling Robbin found the voice says right.
 //  - A pause where a storyteller would take one: between paragraphs, after a turn in the story, before the last question.
-const SAY: [RegExp, string][] = [[/\bFeurians\b/g, 'Fyooryans'], [/\bFeurian\b/g, 'Fyooryan'], [/\bFeuria\b/g, 'Fyoorya'], [/\bterrazones\b/g, 'terra-zones'], [/\bterrazone\b/g, 'terra-zone']];
+const SAY: [RegExp, string][] = [[/\bFeurians\b/g, 'Furryans'], [/\bFeurian\b/g, 'Furryan'], [/\bFeuria\b/g, 'Furrya'], [/\bterrazones\b/g, 'terra-zones'], [/\bterrazone\b/g, 'terra-zone']];
 const pause = (s: number) => ` <break time="${s.toFixed(1)}s" /> `;
-const SCRIPT = 'v3'; // raise this when the way of telling changes, so old recordings are not reused
+const SCRIPT = 'v4'; // raise this when the way of telling changes, so old recordings are not reused
 function script(text: string, kind: VoiceKind): string {
   let t = text;
   for (const [from, to] of SAY) t = t.replace(from, to);
