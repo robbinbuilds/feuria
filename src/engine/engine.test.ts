@@ -129,7 +129,8 @@ test('a crisis completed in time returns the parameter to the safe zone', () => 
   const r = run(s, ...tasks.map((t) => ({ type: 'answer', taskId: t.id, answer: 'a' }) as Action));
   assert.ok(r.events.some((e) => e.type === 'crisisCompleted'));
   assert.equal(r.state.params.roots, cfg().redZones.roots.low + defaultConfig.crisis.returnMargin);
-  assert.notEqual(idle(r.state, 3).state.ended?.kind, 'lost');
+  const after = idle(r.state, 3).state.ended;
+  assert.ok(after?.kind !== "lost" || after.param !== "roots", JSON.stringify(after)); // the roots crisis itself is never what loses it
 });
 
 test('the turning point must be answered, and bold is locked without Ambio or with Unity too low', () => {

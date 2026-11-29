@@ -18,6 +18,7 @@ export function boxStyle(x: number, y: number, w: number, h: number, at: 'feet' 
 export interface MapState {
   season: string; // winter, spring, summer, autumn
   red: Partial<Record<WorldParam, Side>>; // the parameters in a red zone
+  near?: Partial<Record<WorldParam, Side>>; // close to a red zone: the map already starts to show it
   ambio: 'none' | 'some' | 'ready';
   presence: boolean; // the ships of the two powers are closing in
 }
@@ -28,7 +29,10 @@ export function drawMap(m: MapState, has: (name: string) => boolean, extra: Extr
   const out: string[] = [];
   const piece = (art: string, x: number, y: number, at: 'feet' | 'center' = 'feet', z = 0, cls = '') => {
     if (!has(art)) return;
-    const [w, h] = sizeOf(art);
+    const [fw, fh] = sizeOf(art);
+    // Scenery is drawn a little smaller than the states, so what changes stands out from what is always there.
+    const k = art.startsWith('presence') ? 0.7 : cls.includes('state') || z <= 1 || art.startsWith('ambio') ? 1 : 0.8; // the foreign fleets are a warning at the edge, not the subject
+    const w = Math.round(fw * k), h = Math.round(fh * k);
     const two = has(`${art}-frame2`); // a piece with a second frame moves: the two are shown in turn
     // pieces do not all move at the same moment: each starts its turn a little later, by where it stands
     const delay = two ? `;animation-delay:-${((x * 7 + y * 13) % 12) / 10}s` : '';
@@ -39,7 +43,13 @@ export function drawMap(m: MapState, has: (name: string) => boolean, extra: Extr
   if (has(base)) out.push(`<img class="px mapbase" src="/art/${base}.svg" alt="">`);
   // a state that has a picture takes the place of the pieces it replaces
   const shown = (Object.keys(m.red) as WorldParam[]).filter((p) => has(`state-${p}-${m.red[p]}`));
-  const hidden = new Set(shown.flatMap((p) => STATE_SPOT[p].hides));
+  // Close to the red, the place already changes: its own in-between picture, or else the red picture, faded.
+  const near = (Object.keys(m.near ?? {}) as WorldParam[]).filter((p) => !m.red[p]).map((p) => {
+    const side = m.near![p]!;
+    const own = `state-${p}-${side}-near`;
+    return has(own) ? { p, art: own, cls: 'state' } : has(`state-${p}-${side}`) ? { p, art: `state-${p}-${side}`, cls: 'state nearred' } : null;
+  }).filter((x): x is { p: WorldParam; art: string; cls: string } => x !== null);
+  const hidden = new Set([...shown, ...near.filter((n) => n.cls === 'state').map((n) => n.p)].flatMap((p) => STATE_SPOT[p].hides));
   for (const p of SCENERY) if (!p.id || !hidden.has(p.id)) piece(p.art, p.x, p.y, p.at ?? 'feet', p.ground ? 1 : 10 + p.y);
   piece(`ambio-${m.ambio}`, BEACONS.x, BEACONS.y, 'feet', 10 + BEACONS.y);
   const kit = `season-${m.season}`;
@@ -52,6 +62,7 @@ export function drawMap(m: MapState, has: (name: string) => boolean, extra: Extr
       out.push(`<span class="px mp kit" style="${boxStyle(s.x, s.y, w, h, 'feet', 12 + s.y)};background-image:url(/art/${kit}.svg);background-size:${pct(64, w)} ${pct(32, h)};background-position:${64 === w ? 0 : pct(sx, 64 - w)} ${32 === h ? 0 : pct(sy, 32 - h)}"></span>`);
     }
   for (const p of shown) piece(`state-${p}-${m.red[p]}`, STATE_SPOT[p].x, STATE_SPOT[p].y, 'feet', 10 + STATE_SPOT[p].y, 'state');
+  for (const n of near) piece(n.art, STATE_SPOT[n.p].x, STATE_SPOT[n.p].y, 'feet', 10 + STATE_SPOT[n.p].y, n.cls);
   // what the player's own decisions left standing: drawn while the game was played
   for (const e of extra) out.push(`<img class="px mp monument" src="${e.src}" alt="" title="${e.title.replace(/"/g, '&quot;')}" style="${boxStyle(e.x, e.y, e.w, e.h, 'feet', 12 + e.y)}">`);
   if (m.presence) { piece('presence-ameron', PRESENCE.ameron.x, PRESENCE.ameron.y, 'center', 300); piece('presence-qinara', PRESENCE.qinara.x, PRESENCE.qinara.y, 'center', 300); }

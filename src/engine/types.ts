@@ -149,6 +149,7 @@ export interface Config {
   clock: { base: number; perConversation: number; secondsPerConversation: number };
   reveal: { conversations: number };
   resultEffects: Record<ResultLabel, Effect[]>; // PLACEHOLDER until the six results are defined
+  mainResult: { succeeded: Effect[]; failed: Effect[] }; // what a main task gives back on its deadline: solving a trouble at its root pays
   rules: {
     // PROVISIONAL, on the questions list: what happens to an ambitious Feurian nobody answered
     ambitionUnanswered: 'turnedAway' | 'lapses';

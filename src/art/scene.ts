@@ -17,13 +17,13 @@ const stand = (art: string, x: number, y: number, id?: string): Piece => ({ art,
 
 export const SCENERY: Piece[] = [
   // the land itself
-  ground('terrain-ameron', 52, 38), ground('terrain-ameron', 58, 122),
-  ground('terrain-qinara', 368, 40), ground('terrain-qinara', 364, 140),
+  ground('terrain-ameron', 56, 80),
+  ground('terrain-qinara', 366, 90),
   ground('terrain-fields-franiona', 140, 128),
   ground('terrain-woods-hartmark', 192, 80),
   ground('terrain-greywood', 232, 76),
-  ground('terrain-pines', 236, 28), ground('terrain-pines', 272, 34),
-  ground('terrain-dry-south', 222, 134), ground('terrain-dry-south', 252, 124),
+  ground('terrain-pines', 254, 30),
+  ground('terrain-dry-south', 236, 130),
   ground('terrain-river', 226, 101),
   ground('place-road', 176, 94),
   stand('terrain-mountain-range', 204, 111), stand('terrain-mountain-large', 290, 47),
@@ -31,16 +31,16 @@ export const SCENERY: Piece[] = [
   // towns and places
   stand('place-town-hartmark', 196, 86, 'town-hartmark'), stand('place-town-franiona', 156, 104, 'town-franiona'), stand('place-town-lowmere', 254, 80),
   stand('place-academy-of-lutes', 267, 72), stand('place-stables', 182, 94), stand('place-windmills', 138, 126),
-  stand('place-harbour', 145, 88), stand('place-harbour', 232, 56), stand('place-harbour', 248, 136, 'harbour'),
+  stand('place-harbour', 248, 136, 'harbour'),
   { art: 'place-bridge', x: 226, y: 100, at: 'center', id: 'bridge' },
   stand('place-watchtower', 296, 72), stand('place-port-ameron', 62, 74), stand('place-port-qinara', 342, 98),
   stand('place-aether-works', 276, 92, 'aether-works'), stand('place-mine', 244, 88, 'mine'), stand('place-square', 164, 116, 'square'),
   // ships, wagons, drakes and banners
-  stand('unit-ship-feuria', 130, 88), stand('unit-ship-feuria', 256, 53), stand('unit-ship-feuria', 234, 142),
+  stand('unit-ship-feuria', 234, 142),
   stand('unit-ship-ameron', 90, 78), stand('unit-ship-qinara', 320, 108),
-  stand('unit-drake', 172, 98), stand('unit-drake', 190, 99), stand('unit-wagon', 170, 100), stand('unit-hollow', 290, 92),
+  stand('unit-drake', 186, 99), stand('unit-wagon', 170, 100), stand('unit-hollow', 290, 92),
   stand('banner-hartmark', 208, 80), stand('banner-franiona', 168, 98), stand('banner-lowmere', 243, 74),
-  stand('banner-ameron', 76, 64), stand('banner-qinara', 328, 88), stand('banner-feuria', 226, 62),
+  stand('banner-feuria', 226, 62),
 ];
 
 /** Where the beacons of Ambio stand. */

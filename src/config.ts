@@ -5,7 +5,7 @@ import type { Config } from './engine/types.ts';
 export const defaultConfig: Config = {
   // Parameters run from 0 to 100. Ambio has no red zone and no upper limit.
   // Feuria does not start in balance: the briefing says orbs are already running low.
-  paramStart: { roots: 56, orbs: 38, aether: 40, unity: 44, people: 45, independence: 40, ambio: 0 },
+  paramStart: { roots: 56, orbs: 44, aether: 40, unity: 44, people: 45, independence: 46, ambio: 0 }, // orbs low, but outside the warning band: the first crisis is earned, not given
   paramMin: 0,
   paramMax: 100,
 
@@ -20,7 +20,7 @@ export const defaultConfig: Config = {
   },
 
   // The fixed table that content picks from.
-  effectSizes: { small: 3, medium: 6, large: 10 },
+  effectSizes: { small: 3, medium: 7, large: 12 }, // medium and large bigger than before, so one answer shows on the map; small (the price of an unanswered letter) unchanged
 
   // Orbs and Independence slip every quarter. A safe choice speeds the slip up, a bold one slows it.
   // The tide: what Orbs, Independence and Aether lose every quarter. It grows every year.
@@ -37,11 +37,11 @@ export const defaultConfig: Config = {
   progress: { adds: 1, leaves: 0, takes: -1, redRaisesLine: 1 },
 
   // A crisis gives this many quarters after the one it starts in. Completed, the parameter returns this far inside the safe zone.
-  crisis: { quarters: 1, returnMargin: 12, letters: 1, collapseAt: 3 },
+  crisis: { quarters: 2, returnMargin: 20, letters: 1, collapseAt: 3 },
 
   // Ambio is the positive force. Held, it pushes back against the tide: every `holdsBack` Ambio takes 1 off each slip.
   // It is earned by ideas that work (and a little by trying, and by a trouble solved at its root); a reckless idea costs it.
-  ambio: { soundSuccess: 3, highRiskSuccess: 5, boldCost: 5, soundFailed: 1, mainSolved: 1, recklessLoss: 2, holdsBack: 6 },
+  ambio: { soundSuccess: 3, highRiskSuccess: 5, boldCost: 5, soundFailed: 1, mainSolved: 1, recklessLoss: 2, holdsBack: 3 }, // holdsBack 3: one idea that works already eases the tide, so Ambio is felt at once
 
   // Sizes from the fixed table: orbs paid to back, damage of a reckless idea, Independence lost when turned away.
   backing: { cost: 'medium', highRiskCost: 'medium', recklessDamage: 'large', highRiskRecklessDamage: 'large', turnedAway: 'medium' },
@@ -51,7 +51,7 @@ export const defaultConfig: Config = {
     highRiskRoll: 0.4,
     recklessShare: 0.5, // half of all ideas: backing without asking is a coin toss
     highRiskRecklessShare: 0.45,
-    extraBase: 0.4, // chance per quarter of an extra ambitious Feurian
+    extraBase: 0.5, // chance per quarter of an extra ambitious Feurian
     extraUnityBonus: 0.1,
     extraAetherBonus: 0.1,
     attractThreshold: 60,
@@ -62,7 +62,7 @@ export const defaultConfig: Config = {
     recklessAmbioMax: 0.25,
   },
 
-  aether: { orbReturnPerQuarter: 1 },
+  aether: { orbReturnPerQuarter: 2 },
 
   // A task left open: People drops each quarter and its costs grow by size steps.
   openTask: { peoplePerQuarter: 'small', growthPerQuarter: 1, growthWhenPeopleLow: 2 },
@@ -84,7 +84,7 @@ export const defaultConfig: Config = {
   twist: { chance: 0.25, luckyShare: 0.45 },
 
   // Within this distance of a red zone a parameter is "close to the red": the world shows it and trouble is drawn to it.
-  warning: { margin: 8 },
+  warning: { margin: 12 }, // wider: the map shows the in-between state earlier
 
   // Events: something happens and one urgent letter arrives, for one quarter only.
   events: { fromYear: 1, chance: 0.35, nearRedBonus: 0.1, opportunityAmbio: 3, opportunityShare: 0.5 },
@@ -126,6 +126,13 @@ export const defaultConfig: Config = {
       { param: 'people', dir: 'down', size: 'medium' },
       { param: 'unity', dir: 'down', size: 'small' },
     ],
+  },
+
+  // A trouble solved at its root pays back what was spent on it; one that fails leaves people bitter.
+  // Without this the orbs spent on troubles never return, and Orbs is a one-way drain (6 crises a game in the simulator).
+  mainResult: {
+    succeeded: [{ param: 'orbs', dir: 'up', size: 'large' }, { param: 'people', dir: 'up', size: 'small' }],
+    failed: [{ param: 'people', dir: 'down', size: 'small' }],
   },
 
   rules: { ambitionUnanswered: 'turnedAway' },

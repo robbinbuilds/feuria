@@ -417,6 +417,7 @@ function endQuarter(d: GameState, ev: Ev): void {
     for (const t of d.tasks) if (t.source.kind === 'main' && t.source.index === i && t.status !== 'answered') t.status = 'closed';
     ev.push({ type: 'mainResolved', index: i, success: m.result, progress: m.progress, line });
     if (m.result) move(d, ev, 'ambio', cfg.ambio.mainSolved, 'troubleSolved'); // a trouble solved at the root: Feuria believes it can
+    applyEffects(d, ev, m.result ? cfg.mainResult.succeeded : cfg.mainResult.failed, m.result ? 'troubleSolved' : 'troubleFailed'); // what was spent on it comes back, or does not
   });
 
   // 2. Quarter 3 closes the year's tasks: the fourth quarter holds only the turning point and open crises.

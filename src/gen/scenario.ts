@@ -13,7 +13,7 @@ import type { AnswerContent, ScenarioContext, TaskContent, YearContent } from '.
 import { names as N } from '../names.ts';
 import { askJson } from './gemini.ts';
 
-export const MAX_SYMPTOMS = 5; // a main task shows at most this many symptoms, however rich its data
+export const MAX_SYMPTOMS = 4; // a main task shows at most this many symptoms, however rich its data
 
 // ---------- real-world names that may never reach the player ----------
 const REAL = /\b(Europe\w*|EU|E\.U\.|Germany|German\w*|France|French|Ital\w+|Spain|Spanish|Portug\w+|Netherlands|Dutch|Greece|Greek|Ireland|Irish|Belgi\w+|Czech\w*|Serbia\w*|Hungar\w+|China|Chinese|America\w*|United States|USA?|U\.S\.|Russia\w*|Brussels|Berlin|Paris|Madrid|Lisbon|Athens|Draghi|Volkswagen|Mercedes|Schaeffler|Nasdaq|NATO|euros?|dollars?|GDP|AI|artificial intelligence|venture capital|populis\w+|far right|member states?|unicorns?|megawatt\w*|Hormuz|Middle East|rare earths?|cloud|chips?|drones?|cars?)\b|[€$]/;
@@ -97,7 +97,7 @@ HOW A YEAR IS BUILT
 - "helps" and "costs" must be what that choice really does. Buying, renting or borrowing from ${N.rivals.ameron} or ${N.rivals.qinara} saves orbs or brings aether, and it never raises independence. Doing something together across ${N.zones} raises unity. Sparing the land raises roots. Listening to people raises people.
 - Titles are in sentence case ("The blind watchtowers"), never Title Case. The scene title starts with "Year one:", "Year two:", "Year three:" or "Year four:".
 - "from" is always a name and a role, separated by a comma: "${N.people.brenna}, drake breeder of ${N.terrazones.hartmark}".
-- For every "helps" and "costs" you choose the parameter and a size from the fixed table (small, medium, large). Use mostly small and medium, rarely large. Spread the costs over different parameters across the year. You never write a number for an effect.
+- For every "helps" and "costs" you choose the parameter and a size from the fixed table (small, medium, large). Use mostly small and medium, rarely large. Spread the costs over different parameters across the year: orbs may be the cost of at most one answer in three, and at least two answers of the year must bring orbs in (selling, trading, a toll, a saving). You never write a number for an effect.
 - Each main task also needs: a title naming the larger problem in Feurian terms, one sentence describing it, the ${N.zone} it is in, one sentence starting "If enough goes its way," and one sentence each for how it turned out when it succeeded and when it failed.
 - The ambitious ${N.inhabitants}: you are given their names. For each, write a bold idea in their own voice (two or three sentences) that fits this year's troubles, what others say about it if it is sound ("The ... you ask say ..."), what others say if it is reckless, whether a success would raise aether, and which parameter a reckless version would damage. The idea itself must not reveal whether it is sound or reckless. Then tell how it ends, in one or two concrete sentences each, as something that happened: "worked" (the idea was sound and it worked: what can be seen of it now), "failed" (the idea was sound but did not work out: what bad luck stopped it, so the reader sees it was not a foolish idea), and "wentWrong" (the idea was reckless and was backed anyway: what it damaged, which must fit the parameter you chose for recklessDamage and what the others warned of).
 
@@ -130,11 +130,12 @@ function userPrompt(ctx: ScenarioContext, base: YearContent, writers: string[], 
     problemId: p.id, problem: p.title, canBe: p.dataPoints.length >= 3 ? 'main task' : 'side quest', couldAppearAs: p.inFeuria, usuallyMoves: p.moves,
     dataPoints: p.dataPoints.map((d) => ({ dataId: d.id, fact: d.fact, country: d.country })),
   }));
-  const ideas = [...base.ambitions, ...(base.highRisk ? [base.highRisk] : [])].map((a, i) => ({ index: i, person: a.person, highRisk: !!base.highRisk && a === base.highRisk }));
+  const ideas = [...base.ambitions, ...(base.highRisk ? [base.highRisk] : [])].map((a, i) => ({ index: i, person: a.person, highRisk: !!base.highRisk && a === base.highRisk, knownFor: a.idea }));
   return JSON.stringify({
     year: ctx.year,
     domainOfTheYear: DOMAINS[ctx.year - 1],
     whatHappenedBefore: describePath(ctx),
+    storySoFar: (ctx as ScenarioContext & { story?: string[] }).story ?? [],
     worldFacts: ctx.facts,
     parameters: ctx.params,
     parametersInARedZone: ctx.redZones,
@@ -142,7 +143,7 @@ function userPrompt(ctx: ScenarioContext, base: YearContent, writers: string[], 
     problemsOfThisDomain: problems,
     letterWriters: writers,
     ambitiousFeurians: ideas,
-    instructions: `Return the scene, two main tasks, one side quest and exactly ${ideas.length} ideas, in the order of ambitiousFeurians.${extra}`,
+    instructions: `Return the scene, two main tasks, one side quest and exactly ${ideas.length} ideas, in the order of ambitiousFeurians. Every year opens in winter: the scene is set in winter, and the letters run from winter to summer. Each ambitious Feurian keeps the core of the idea they are knownFor (their picture shows it): retell it for this story, do not swap it for another. storySoFar tells, in order, everything the outsider did and what followed. Continue that story: the scene opens on its consequences, and letter writers who appear in it remember what the outsider told them and what came of it.${extra}`,
   }, null, 1);
 }
 
@@ -234,6 +235,12 @@ export function checkGenerated(c: YearContent, raw: any, writers: string[]): str
   const loaded = loadedWords(c);
   if (loaded.length) out.push(`these words judge the choice, say what the answer protects in neutral words: ${loaded.join(', ')}`);
   if (modern.length) out.push(`these words do not belong in a fable, say it the way the VOICE rules show: ${modern.join(', ')}`);
+  // Costs spread over the parameters: when most answers cost orbs, Orbs becomes a one-way drain and every season ends in the same crisis.
+  const answers = [...c.mainTasks.flatMap((m) => m.symptoms), ...c.sideQuests.flatMap((q) => q.tasks)].flatMap((t) => t.answers);
+  const orbCosts = answers.filter((a) => a.effects.some((e) => e.param === 'orbs' && e.dir === 'down')).length;
+  const orbGains = answers.filter((a) => a.effects.some((e) => e.param === 'orbs' && e.dir === 'up')).length;
+  if (orbCosts > Math.ceil(answers.length * 0.4)) out.push(`${orbCosts} of ${answers.length} answers cost orbs: at most one in three may, spread the costs over other parameters`);
+  if (orbGains < 2) out.push('at least two answers of the year must bring orbs in');
   return out;
 }
 
@@ -276,7 +283,11 @@ export async function generateYear(ctx: ScenarioContext): Promise<Generated> {
   const taken = [...base.ambitions, ...(base.highRisk ? [base.highRisk] : [])].map((a) => a.person);
   // Whoever already writes an urgent letter or a crisis letter does not also write an ordinary one, as long as enough others are left.
   const busy = [...(base.events ?? []).map((e) => e.task.from ?? ''), ...Object.values(base.crises).flatMap((c) => c.tasks.map((t) => t.from ?? ''))];
-  const all = Object.values(N.people).filter((n) => n !== N.people.corvin && !taken.some((t) => t.startsWith(n)));
+  // The ambitious Feurians of every year only ever come with their own idea: they never write an ordinary letter,
+  // so a player does not meet them as a complainer in year 1 and as a visionary in year 3.
+  const P2 = N.people;
+  const ambitious: string[] = [P2.ysolde, P2.maud, P2.sela, P2.ansel, P2.tamsin, P2.keth, P2.petra, P2.joss, P2.idony, P2.berrin, P2.lysa, P2.corin];
+  const all = Object.values(N.people).filter((n) => n !== N.people.corvin && !ambitious.includes(n) && !taken.some((t) => t.startsWith(n)));
   const quiet = all.filter((n) => !busy.some((b) => b.includes(n)));
   const writers = quiet.length >= 6 ? quiet : all;
   if (process.env.FEURIA_DEBUG) console.log('writers', writers.length, 'of', all.length);
@@ -330,6 +341,7 @@ export interface EndingRequest {
   context: ScenarioContext;
   state: string[]; // the state of Feuria at the end, in plain sentences
   years: { year: number; troubles: string[]; decision: string; result: string }[];
+  story?: string[]; // everything that happened, in order
 }
 export async function generateEnding(req: EndingRequest): Promise<{ paper: Paper | null; source: 'generated' | 'sample'; errors: string[] }> {
   const system = `${SYSTEM.split('HOW A YEAR IS BUILT')[0]}
@@ -380,13 +392,14 @@ export interface EditionRequest {
   facts: string[]; // everything that happened this season
   state: string[]; // the state of Feuria, in plain sentences
   changes: string[]; // what rose and fell
+  story?: string[]; // what happened in earlier seasons
 }
 export interface EditionText { headline: string; kicker: string; article: string[]; briefs: { headline: string; text: string }[]; voice: { who: string; quote: string }; beyond: string; notice: string; picture?: string }
 export async function generateEdition(req: EditionRequest): Promise<{ text: EditionText | null; source: 'generated' | 'sample'; errors: string[] }> {
   const system = `${SYSTEM.split('HOW A YEAR IS BUILT')[0]}
 ${SYSTEM.slice(SYSTEM.indexOf('VOICE'), SYSTEM.indexOf('FAIRNESS'))}
 YOUR TASK NOW
-You write this season's edition of ${N.paper}, the newspaper of ${N.world}. You are given what happened this season and how ${N.world} stands. The decisions were taken by the outsider: a stranger sent by ${N.wise}, whom the paper calls "the outsider". Report only what you are given. Do not invent decisions, outcomes or people.
+You write this season's edition of ${N.paper}, the newspaper of ${N.world}. You are given what happened this season and how ${N.world} stands. The decisions were taken by the outsider: a stranger sent by ${N.wise}, whom the paper calls "the outsider". Report only what you are given. Do not invent decisions, outcomes or people. "story" tells what happened in earlier seasons: refer back to it where it explains this season, and never contradict it.
 
 Write a front page:
 - headline: at most eight words, sentence case, about the lead. A real headline: a subject and a verb.
@@ -419,6 +432,51 @@ No real-world names, no modern words, no numbers for the state of ${N.world}, an
   }
 }
 
+// ---------- the letters of a season, written from the story ----------
+// The engine has already fixed who writes, about what, and what each answer does. This only writes the words,
+// from everything the outsider did so far, so that the people of Feuria remember and the story holds together.
+export interface LettersRequest {
+  year: number;
+  season: string;
+  story: string[]; // everything that happened so far, in order
+  state: string[]; // the state of Feuria, in plain sentences
+  letters: { id: string; from: string; kind: string; about: string; title: string; text: string; answers: { label: string; does: string[] }[] }[];
+}
+export interface LetterText { id: string; title: string; text: string; a: string; b: string }
+export async function generateLetters(req: LettersRequest): Promise<{ letters: LetterText[]; source: 'generated' | 'sample'; errors: string[] }> {
+  if (!req.letters.length) return { letters: [], source: 'generated', errors: [] };
+  const system = `${SYSTEM.split('HOW A YEAR IS BUILT')[0]}
+${SYSTEM.slice(SYSTEM.indexOf('VOICE'), SYSTEM.indexOf('CONSISTENCY'))}
+YOUR TASK NOW
+It is ${req.season.toLowerCase()} of year ${req.year}. ${N.inhabitants} are about to bring these letters to the outsider. Each letter has a first draft. Rewrite each one so it continues the story the outsider has lived so far ("story", in order, oldest first).
+- Keep the same writer ("from"), the same trouble ("about") and the same two answers. Each answer must still plainly do what its "does" says (what rises, what falls, whether the larger trouble is helped or set back): only the wording may change.
+- The writer remembers. When something in the story really touched them, their place, their trade or their ${N.zone}, they say so in one concrete clause, anywhere in the letter. Do this in about half of the letters, the ones with a real link; the others stay with their own trouble. If the outsider backed or turned away someone they know, they may mention it. Let what is going badly in ${N.world} ("state") be felt in the details.
+- Vary how letters begin: no two letters start the same way, and none starts with "Since".
+- Keep the two answers as close to the draft as you can: same action, same people, same scale. Change their wording only where the story makes the draft wrong. Both stay choices a wise person could make.
+- Never repeat a letter of the story. Never contradict the story. Never invent an outcome the story does not contain.
+- title: at most seven words, sentence case. text: two to four sentences, first person, at most 70 words. Each answer: at most fourteen words, a short action said out loud.
+Return one entry per letter, with its id.`;
+  const schema = { type: 'OBJECT', required: ['letters'], properties: { letters: { type: 'ARRAY', items: { type: 'OBJECT', required: ['id', 'title', 'text', 'a', 'b'], properties: { id: str, title: str, text: str, a: str, b: str } } } } };
+  try {
+    const { json } = await askJson(system, JSON.stringify(req, null, 1), schema, 25000);
+    const errors: string[] = [];
+    const letters: LetterText[] = [];
+    for (const l of json?.letters ?? []) {
+      const t: LetterText = { id: String(l?.id ?? ''), title: String(l?.title ?? '').trim(), text: String(l?.text ?? '').trim(), a: String(l?.a ?? '').trim(), b: String(l?.b ?? '').trim() };
+      const bad = [
+        ...(!req.letters.some((x) => x.id === t.id) ? ['unknown id'] : []),
+        ...(t.text.length < 40 || t.text.length > 600 || !t.title || !t.a || !t.b || t.a.length > 140 || t.b.length > 140 ? ['wrong length'] : []),
+        ...realNames(t).map((r) => `real-world word: ${r}`), ...modernWords(t).map((r) => `modern word: ${r}`),
+        ...(/\b(parameters?|path code|turning points?|main tasks?|side quests?|red zones?|the player)\b/i.test(strings(t).join(' ')) ? ['game words'] : []),
+      ];
+      if (bad.length) errors.push(`${t.id}: ${bad.join(', ')}`); else letters.push(t);
+    }
+    return { letters, source: letters.length ? 'generated' : 'sample', errors };
+  } catch (err) {
+    return { letters: [], source: 'sample', errors: [(err as Error).message] };
+  }
+}
+
 export interface OutcomeRequest {
   letter: { from: string; title: string; text: string };
   answer: string; // what the outsider chose
@@ -426,6 +484,7 @@ export interface OutcomeRequest {
   changes: string[]; // what changed in Feuria, in words: decided by the rules, never by the writer
   twist: 'lucky' | 'setback' | null;
   state: string[];
+  story?: string[]; // what happened before this letter
 }
 /** Two or three sentences on what followed from an answer. The rules decided what changed; this only tells it. */
 export async function generateOutcome(req: OutcomeRequest): Promise<{ text: string | null; source: 'generated' | 'sample'; errors: string[] }> {
@@ -438,6 +497,7 @@ Write "text": two or three short sentences, at most 55 words.
 - Say concretely what followed from the answer: who did what, what was built, paid, closed, lost or won. Stay with the people and places of the letter.
 - Every change you are given must be understandable from what you tell, as cause and effect. Do not mention any change you were not given, and do not contradict one.
 - If twist is "lucky": something nobody foresaw made it turn out better or cheaper than expected. If twist is "setback": something nobody foresaw went wrong and it cost more than expected. The surprise must grow out of the situation in the letter: a person, the weather, a rival, a detail already there. Never a miracle, never a disaster from nowhere. If twist is null, it went as could be expected.
+- "story", when given, is what happened earlier in the game: let what follows fit it, and name an earlier event or person when it is the cause.
 - Do not judge the outsider or the answer. No advice. No numbers. Do not use the words ${P.roots}, ${P.unity}, ${P.people}, ${P.independence} or ${P.ambio} as names of scores: show them in what happens.
 No real-world names and no modern words.`;
   try {

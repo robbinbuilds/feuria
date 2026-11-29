@@ -330,6 +330,41 @@ body.shake #stage { animation:shake .9s linear; } @keyframes shake { 10%,50%,90%
 .cmd.slim { font-size:.56em; }
 .letterpanel .more { margin:var(--gap) 0 0; font-size:.72em; }
 .engraving .drawn { width:100%; height:auto; max-height:11em; object-fit:contain; image-rendering:pixelated; display:block; } .engraving .atwork { display:block; width:100%; aspect-ratio:3/2; background:repeating-linear-gradient(135deg, transparent 0 6px, rgba(43,33,24,.08) 6px 7px); }
+.mp.nearred { opacity:.6; }
+.wise { margin:calc(var(--s)*4px) 0; padding:calc(var(--s)*3px) calc(var(--s)*4px); border:1px solid rgba(60,40,20,.35); background:rgba(255,248,225,.6); font-style:italic; font-size:.88em; }
+.wise b { font-style:normal; display:block; margin-bottom:calc(var(--s)*1px); }
+.wise .wiseseal { float:right; width:calc(var(--s)*20px); height:calc(var(--s)*20px); }
+.wisefarewell .reveal { float:right; width:40%; margin-left:1em; }
+.scenecard { position:absolute; inset:0; z-index:450; background:#1b140e; animation:scenein .35s ease-out; }
+.scenecard img { width:100%; height:100%; display:block; image-rendering:pixelated; }
+.map:has(.scenecard) .paperbtn, .map:has(.scenecard) .mutebtn, .map:has(.scenecard) .banner { visibility:hidden; }
+.scenecard.stage { background:rgba(22,16,11,.78); display:flex; align-items:center; justify-content:center; }
+.stagecard { display:flex; gap:calc(var(--s)*8px); align-items:center; background:var(--parch, #f1e4c3); border:calc(var(--s)*2px) solid #6b4a2b; box-shadow:0 0 0 calc(var(--s)*1px) #e9c77a, 0 calc(var(--s)*3px) 0 rgba(0,0,0,.4); padding:calc(var(--s)*6px) calc(var(--s)*10px) calc(var(--s)*6px) calc(var(--s)*6px); max-width:88%; }
+.stagecard .stageface { flex:none; background:#2a2119; border:calc(var(--s)*1px) solid #6b4a2b; line-height:0; }
+.stagecard .stageface img { image-rendering:pixelated; display:block; }
+.stagecard .stageface .face { display:block; width:calc(var(--s)*128px); height:calc(var(--s)*128px); line-height:calc(var(--s)*128px); text-align:center; font-size:calc(var(--s)*40px); color:#f1e4c3; }
+.stagecard .stagetext { min-width:0; color:#2b2118; }
+.stagecard .kicker { font:700 calc(var(--s)*4.5px) var(--label, sans-serif); letter-spacing:.12em; text-transform:uppercase; color:#8a5a1c; }
+.scenecard.crisis .stagecard .kicker { color:#a3322a; } .scenecard.chance .stagecard .kicker { color:#2f7a45; }
+.stagecard h2 { margin:calc(var(--s)*1px) 0 calc(var(--s)*2px); font-size:calc(var(--s)*9px); line-height:1.1; }
+.stagecard .sig { font-style:italic; font-size:calc(var(--s)*5px); opacity:.8; }
+.stagecard .props { display:flex; gap:calc(var(--s)*6px); align-items:flex-end; margin-top:calc(var(--s)*6px); }
+.stagecard .props img { image-rendering:pixelated; }
+.scenecap.crisis { background:rgba(140,30,24,.9); } .scenecap.chance, .scenecap.idea { background:rgba(150,90,20,.9); }
+.scenecap { position:absolute; left:50%; transform:translateX(-50%); top:calc(var(--s)*4px); white-space:nowrap; padding:calc(var(--s)*1px) calc(var(--s)*3px); background:rgba(27,20,14,.8); color:#f3e6c4; font-size:calc(var(--s)*5px); }
+@keyframes scenein { from { opacity:0; } }
+.roll { text-align:center; animation:rollaway .35s 1.7s forwards; }
+.roll img.spin, .roll .spin { width:calc(var(--s)*40px); height:calc(var(--s)*40px); display:inline-block; animation:spin .45s linear 4; }
+.roll .dot { border-radius:50%; background:radial-gradient(circle,#ffe7a0,#c8962c); }
+.rolled { opacity:0; animation:showroll .4s 1.8s forwards; }
+@keyframes spin { to { transform:rotate(360deg) scale(1.1); } }
+@keyframes rollaway { to { opacity:0; height:0; overflow:hidden; margin:0; } }
+@keyframes showroll { to { opacity:1; } }
+/* the map: names of waiting Feurians only on hover or when chosen, so the figures can be told apart */
+.pins .pin .pinname { opacity:0; transition:opacity .15s; } .pins .pin:hover .pinname, .pins .pin.selected .pinname, .pins .pin.decision .pinname { opacity:1; }
+.choicefx { margin-top:calc(var(--s)*2px); font-size:calc(var(--s)*4.2px); line-height:1.35; border-top:1px dashed rgba(60,40,20,.3); padding-top:calc(var(--s)*1.5px); }
+.choicefx i { font-style:normal; margin-right:calc(var(--s)*2px); white-space:nowrap; }
+.choicefx i.up { color:#2f7a3a; } .choicefx i.down { color:#a3322a; }
 .mp.monument { filter:drop-shadow(0 0 calc(var(--s)*.6px) rgba(255,215,106,.9)); pointer-events:auto; }
 .letterpanel .others { margin-top:var(--gap); }
 </style>
