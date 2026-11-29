@@ -1298,7 +1298,7 @@ function render(): void {
   }
   let scroll = '';
   const mast = `${logo() || img('ui-title', 'title')}${hasArt('ui-title-orbs') || hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}`;
-  const aboutScroll = () => `<h1>${esc(about.title)}</h1><p class="spoiler">${esc(about.spoiler)}</p>${about.sections.map((sec, k) => `<h3 class="sub">${esc(sec.head)}</h3>${k === 0 ? `<figure class="makers"><span class="pxframe"><img src="${about.photo.src}" alt="${esc(about.photo.caption)}"></span><figcaption>${esc(about.photo.caption)}</figcaption></figure>` : ''}${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
+  const aboutScroll = () => `<h1>${esc(about.title)}</h1><p class="spoiler">${esc(about.spoiler)}</p>${about.sections.map((sec, k) => `<h3 class="sub">${esc(sec.head)}</h3>${k === 0 ? `<figure class="makers"><span class="pxframe"><img src="${about.photo.src}" alt="${esc(about.photo.caption)}"></span><figcaption>${esc(about.photo.caption)}</figcaption></figure>` : ''}${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}<p class="logiclink"><a href="${about.logic.href}" target="_blank" rel="noopener">${esc(about.logic.text)} →</a></p>
       <div class="actions"><button class="primary" data-overlay="">${screen === 'briefing' ? 'Back' : 'Back to the map'}</button></div>`;
   if (overlay === 'about' && (screen === 'briefing' || screen === 'play')) scroll = aboutScroll();
   else if (screen === 'briefing' && !entered) scroll = `${mast}<p class="enterline">A story of four years, told with sound.</p>
@@ -1407,20 +1407,45 @@ tellBriefing(); // some browsers allow it straight away; then the title is skipp
 // On a slow connection the page used to draw itself before its art arrived. Now a loading screen stays up while the list of
 // pictures is fetched and the ones the first screens need are loaded: first the logo, which then plays on the loading screen itself.
 const first = () => { if (!drawn) { drawn = true; render(); } };
-let bootShown = '';
+// The loading screen is empty until the logo's own frames are there. Then the logo fades in, and after it the bar.
+// A fast load is held back on purpose: the logo is on screen for at least BOOT.least, and the bar fills over that time.
+const BOOT = { logoFade: 900, barAfter: 1000, barFade: 600, least: 4500, wayOut: 7000 }; // milliseconds
 const bootSince = Date.now();
-let bootState: [number, number, boolean] = [0, 0, false];
+let bootShown = '', bootBuilt = '';
+let logoAt = 0; // when the logo appeared; 0 while it is not there yet
+let bootReal = 0; // how much has really arrived, 0 to 1
 const boot = (done: number, total: number, logoReady: boolean) => {
+  bootReal = total ? Math.min(1, done / total) : 0;
+  if (logoReady && !logoAt) logoAt = Date.now();
+  paintBoot();
+};
+function paintBoot(): void {
   if (drawn) return;
-  bootState = [done, total, logoReady];
-  const step = `${total ? Math.round((100 * done) / total) : -1}${logoReady}${Date.now() - bootSince > 7000}`; // redrawn only when the bar moves, the logo arrives, or the way out appears
-  if (step === bootShown) return;
-  bootShown = step;
+  const now = Date.now();
+  const frames = logoAt ? LOGO_FRAMES.filter(hasArt) : [];
+  const age = now - logoAt;
+  // the bar shows what has arrived, but never runs ahead of the time the logo is given
+  const pct = frames.length ? Math.round(100 * Math.max(0, Math.min(bootReal, (age - BOOT.barAfter) / (BOOT.least - BOOT.barAfter - 500)))) : 0;
+  const impatient = now - bootSince > BOOT.wayOut;
+  const built = `${frames.length}${impatient}`;
+  if (`${built}${pct}` === bootShown) return;
+  bootShown = `${built}${pct}`;
   const app = document.getElementById('app')!;
-  const frames = logoReady ? LOGO_FRAMES.filter(hasArt) : [];
-  const mark = frames.length ? `<div class="logo" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>` : `<div class="bootname">${esc(names.world)}</div>`;
-  const impatient = Date.now() - bootSince > 7000 ? '<button class="bootgo" data-bootgo>Start now</button>' : '';
-  app.innerHTML = `<div class="boot">${mark}<div class="bootbar"><i style="width:${total ? Math.round((100 * done) / total) : 4}%"></i></div><p>${total ? 'Unrolling the map…' : 'Waking the Council…'}</p>${impatient}</div>`;
+  const fill = built === bootBuilt ? (app as any).querySelector?.('.bootbar i') : null;
+  if (fill) { fill.style.width = `${pct}%`; return; } // only the bar moves: the logo keeps playing undisturbed
+  bootBuilt = built;
+  const go = impatient ? '<button class="bootgo" data-bootgo>Start now</button>' : '';
+  app.innerHTML = frames.length
+    ? `<div class="boot"><div class="logo" style="--n:${frames.length};animation-delay:-${age}ms">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div><div class="bootbar" style="animation-delay:${BOOT.barAfter - age}ms"><i style="width:${pct}%"></i></div><p style="animation-delay:${BOOT.barAfter - age}ms">Unrolling the map…</p>${go}</div>`
+    : `<div class="boot">${go}</div>`;
+}
+/** Loading is over. If the logo has not had its time yet, the game waits for it. */
+const finish = () => {
+  if (drawn) return;
+  if (!logoAt && LOGO_FRAMES.some(hasArt)) logoAt = Date.now(); // it all came at once: the logo still gets its moment
+  bootReal = 1;
+  paintBoot();
+  setTimeout(first, logoAt ? Math.max(0, logoAt + BOOT.least - Date.now()) : 0);
 };
 // what the title, the briefing and the first season show; everything else (scenes of later years, crises, troubles) loads when it is needed
 const NEEDED = /^(ui-|icon-|world-base|terrain-|place-|unit-|banner-|ambio-|season-|state-|presence-|portrait-|body-|thing-|paper-emblem|year-1$)/;
@@ -1470,10 +1495,10 @@ async function loadPack(list: string[]): Promise<boolean> {
 }
 boot(0, 0, false);
 setTimeout(first, 30000); // a firm limit: after half a minute the game starts with whatever has arrived
-setInterval(() => { if (!drawn) boot(...bootState); }, 1000); // keeps the loading screen current, so the way out appears even when nothing arrives
+setInterval(paintBoot, 100); // keeps the bar moving with the clock, and lets the way out appear even when nothing arrives
 fetch('/api/art', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).then(async (r) => {
   if (r.on) hasGenerator = !!r.on.generator;
   const list = (r.checked ?? []).map((c: { name: string }) => c.name) as string[];
   artNames = new Set(list);
   if (!(await loadPack(list))) await preload(list); // one download; if that fails, the pictures one by one
-}).then(first).catch(first);
+}).then(finish).catch(finish);

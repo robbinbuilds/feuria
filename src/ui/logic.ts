@@ -266,7 +266,7 @@ frames.push({ id: 'year', title: '5 · The shape of a year', sub: 'four seasons,
     ['Real-world problems in the data base that generated letters retell', database.length],
     ...(dataPoints ? [['Data points with sources behind those problems', dataPoints] as (string | number)[]] : []),
   ], [1])}
-  <p class="note">Each year opens with a hand-written note from ${names.wise}, each a little plainer than the last about which world this is; the last one is printed in the final newspaper. No real-world name is used anywhere.</p>
+  <p class="note">${names.wise} speaks after a season in which something happened, each year a little plainer about which world this is: years 1 and 2 stay veiled and a check refuses any real-world name; year 3 may name real countries and the two powers; year 4 names Europe. From year 3 the real fact and its source are shown under his words. His farewell is printed in the final newspaper. Nobody else in the game ever uses a real-world name.</p>
   <p class="note">The player cannot hear everyone: a season fits about ${budget(7)} conversations when 7 are waiting. Which letters go unanswered is itself a choice.</p>` });
 
 const resultRow = (choice: 'Bold' | 'Safe', labels: ResultLabel[]) => [`<b>${choice}</b>`, ...labels.map((l) => `<b>${LABEL_GAME[l]}</b><br>${effects(c.resultEffects[l])}`), choice === 'Bold' ? `tide −${c.slip.afterBold} for good, Ambio −${c.ambio.boldCost}` : `tide +${c.slip.afterSafe} for good; what it gives shrinks: ${c.safeWorth.map((w) => `${pct(w, 1)}%`).join(' → ')}`];
@@ -333,6 +333,7 @@ frames.push({ id: 'gemini', title: '7 · Gemini: what it writes, and how it is k
     ['Outcome', 'after every answer', 'the letter, the answer, what the engine changed, the twist', '2 or 3 sentences that make the changes make sense', '1.1 to 2.6 s (3 calls)', 'a plain sentence'],
     ['Reading', 'when the player sends an answer of their own', 'the letter, the two written answers and what they do, the player\'s words', 'a short restatement, what it costs, what it helps', '1.1 to 9.4 s (5 calls)', 'a refusal from the clerk'],
     ['Consequence', 'after about half of the answers, while fewer than ' + c.seeds.maxWaiting + ' are waiting', 'the letter, the answer, who may write later, the story log', 'a later event with its letter and answers', '2.6 s (1 call)', 'no consequence'],
+    ['${names.wise}', 'end of a season in which something happened: a trouble decided, a crisis begun or answered, an idea backed or lost, the decision of the year. Asked while the player reads the newspaper', 'what happened that season, up to 4 real problems from the data base with their facts', 'one or two sentences tying the season to one real fact, which keeps its numbers and its source', '15 s limit; at most 6 s on screen', 'the hand-written note of that year, or the bare fact'],
     ['Newspaper', 'end of every season', 'what happened, state in words', 'front page: headline, article, briefs, a voice, a notice, what to draw', 'shown when done, 12 s limit', 'template edition'],
     ['Monument', 'after the decision of the year', 'the decision, the choice, the result', 'one object to draw and its name', 'under 12 s limit', 'no monument'],
     ['Final edition', 'the end', 'the whole chronicle, the ending', 'the last newspaper', 'not timed here', 'plain edition'],

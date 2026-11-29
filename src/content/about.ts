@@ -6,6 +6,7 @@ export const about = {
   title: `About ${N.world}`,
   spoiler: `This page says what ${N.world} really is. If you would rather find that out by playing, close it and come back later.`,
   photo: { src: '/about/robbin-and-teo.jpg', caption: 'Robbin and Teo, on their way to the Big Berlin Hack, November 2026' },
+  logic: { href: '/logic.html', text: 'See how it works: every rule, number and model call on one canvas' },
   sections: [
     { head: 'Why we made this', paragraphs: [
       `${N.world} was made in one hackathon weekend by Robbin and Teo. It began with a book: "Europe 2031" (in Dutch, "Als Europa verliest"), a scenario of how Europe could slide into irrelevance if it keeps underestimating how fast artificial intelligence moves, and of what it would take to change course.`,
