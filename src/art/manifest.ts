@@ -23,9 +23,10 @@ export function mapPos(x: number, y: number): string {
 }
 /** REGIONS: where the Feurians of a terrazone stand when they want to talk. Chosen on open ground, clear of the towns. */
 export const REGIONS: Record<string, [number, number][]> = {
-  franiona: [[112, 124], [144, 92], [168, 104], [116, 140]],
-  hartmark: [[218, 70], [176, 106], [210, 108]],
-  lowmere: [[222, 26], [282, 30], [300, 100], [216, 128]],
+  // Free spots on each terrazone's land, clear of the six stages, the beacons and the names, spread apart (29 November layout).
+  franiona: [[113, 135], [173, 110], [145, 144]],
+  hartmark: [[184, 111], [207, 110]],
+  lowmere: [[281, 41], [293, 51], [135, 80]],
 };
 /** Where the names of the lands are written. */
 export const LABELS: Record<string, [number, number]> = { franiona: [128, 154], hartmark: [190, 56], lowmere: [292, 122], ameron: [60, 98], qinara: [346, 120] };
@@ -232,6 +233,9 @@ export const assets: Asset[] = [
   { name: 'ui-slot-crisis', list: 'I', group: 'Interface', w: 144, h: 32 },
   { name: 'ui-slot-selected', list: 'I', group: 'Interface', w: 144, h: 32 },
   { name: 'ui-title', list: 'I', group: 'Interface', w: 240, h: 64 },
+  // The logo of 29 November: eight frames, 110 ms each, shown in turn on the start screen.
+  { name: 'ui-title-orbs', list: 'I', group: 'Interface', w: 232, h: 112 },
+  ...[2, 3, 4, 5, 6, 7, 8].map((f) => ({ name: `ui-title-orbs-frame${f}`, list: 'I', group: 'Interface', w: 232, h: 112 })),
 ];
 // Requested on 29 November with the logic changes (docs/art-requests.md and docs/art-requests-2.md).
 for (const p of WORLD_PARAMS) for (const side of ['low', 'high']) assets.push({ name: `state-${p}-${side}-near`, list: 'B', group: 'Map: in-between states', w: 48, h: 40 });

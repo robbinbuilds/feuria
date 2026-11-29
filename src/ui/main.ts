@@ -54,7 +54,7 @@ const MONUMENT_SPOT: [number, number][] = [[214, 42], [116, 70], [220, 146], [13
 const asImage = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 let edition: Edition | null = null;
 let seasonStart: GameState['params'] | null = null; // the parameters when the season began
-let seasonFacts: { rank: number; headline: string; text: string }[] = []; // what happened this season, most important first by rank
+let seasonFacts: { rank: number; headline: string; text: string; long?: string }[] = []; // long: the fuller telling, for the story log only // what happened this season, most important first by rank
 let unread = false; // an edition the player has not opened yet
 let freshEdition = false; // the paper was laid down by the end of a season, not picked up by the player
 let yearTurns = false; // the year is over: the next one begins when the paper is put down
@@ -168,7 +168,8 @@ function plainPaper(): Paper {
   ].filter(Boolean);
   return {
     headline, subhead: lost ? `The outsider's time in ${names.world} ends early.` : `Four years after the outsider arrived, ${names.world} takes stock.`,
-    lead: [text, E.redZones(state).map((r) => state.content!.crises[`${r.param}:${r.side}`]).map((c) => `${c.title}. ${c.text}`).join(' ') || `Every part of ${names.world} is in balance.`, people.join(' ')].filter(Boolean),
+    // the crisis that ended it is already told in the first paragraph: the second tells only what else is in the red
+    lead: [text, E.redZones(state).filter((r) => !(lost && e.param === r.param && e.side === r.side)).map((r) => state.content!.crises[`${r.param}:${r.side}`]).map((c) => `${c.title}. ${c.text}`).join(' ') || (lost ? '' : `Every part of ${names.world} is in balance.`), people.join(' ')].filter(Boolean),
     years: chronicle.map((c) => `Year ${c.year}: ${[...c.troubles, c.decision && `In autumn: “${c.decision}”.`, c.result].filter(Boolean).join(' ')}`),
     voices: [], beyond: '', editorial: [], notice: '',
   };
@@ -251,7 +252,9 @@ function dispatch(action: Action): void {
     if (note) lines.push(note);
   }
   const context = state.content ? state : res.state;
-  if (action.type === 'answer') { const t = state.tasks.find((x) => x.id === action.taskId)!; seasonFacts.push({ rank: 1, headline: t.content.title, text: `${t.content.from ?? 'A Feurian'} wrote to the outsider about "${t.content.title}": "${t.content.text}" The outsider answered: "${t.content.answers.find((x) => x.id === action.answer)!.label}" (and did not choose: "${t.content.answers.find((x) => x.id !== action.answer)!.label}").` }); }
+  if (action.type === 'answer') { const t = state.tasks.find((x) => x.id === action.taskId)!; const chosen = t.content.answers.find((x) => x.id === action.answer)!.label, other = t.content.answers.find((x) => x.id !== action.answer)!.label;
+    seasonFacts.push({ rank: 1, headline: t.content.title, text: `The outsider told ${t.content.from ?? 'a Feurian'}, about "${t.content.title}": "${chosen}".`,
+      long: `${t.content.from ?? 'A Feurian'} wrote to the outsider about "${t.content.title}": "${t.content.text}" The outsider answered: "${chosen}" (and did not choose: "${other}").` }); }
   if (action.type === 'askAround') { const a = res.state.ambitions.find((x) => x.id === action.ambitionId)!; storyLog.push({ when: `Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}`, fact: { text: `${a.content.person} came with a bold idea: "${a.content.idea}" The outsider asked around first, and heard it was ${a.reckless ? 'reckless' : 'sound'}.` } }); }
   for (const e of res.events) {
     const cc = context.content!;
@@ -345,7 +348,7 @@ function dispatch(action: Action): void {
     else {
       last.story = null;
       const mine = ++storyCount, forLast = last;
-      const done = (text: string) => { forLast.story = text; if (text && fact) fact.text += ` What followed: ${text}`; if (mine === storyCount && last === forLast) render(); };
+      const done = (text: string) => { forLast.story = text; if (text && fact) { fact.text += ` What followed: ${text}`; if (fact.long) fact.long += ` What followed: ${text}`; } if (mine === storyCount && last === forLast) render(); };
       const timer = setTimeout(() => { if (forLast.story === null) done(plainStory); }, 9000);
       fetch('/api/outcome', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         letter: { from: t.content.from ?? `a ${names.inhabitant}`, title: t.content.title, text: t.content.text }, answer: chosen.label, other: other.label,
@@ -446,8 +449,8 @@ function councilNotes(now: GameState): string[] {
 }
 let editionCount = 0;
 /** Everything that happened, in order and in words. Every request to the generator carries it, so the story holds together. */
-let storyLog: { when: string; fact: { text: string } }[] = [];
-const storyLines = () => storyLog.slice(-60).map((e) => `${e.when}: ${e.fact.text}`.slice(0, 600));
+let storyLog: { when: string; fact: { text: string; long?: string } }[] = [];
+const storyLines = () => storyLog.slice(-60).map((e) => `${e.when}: ${e.fact.long ?? e.fact.text}`.slice(0, 600));
 /** The letters already rewritten from the story, and those being rewritten now. */
 const rewritten = new Set<string>(), rewriting = new Set<string>();
 /** At the start of a season, Gemini rewrites its letters from the story: same writer, same trouble, same answers, new words. */
@@ -555,7 +558,7 @@ function start(): void {
   gameId = `play-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; rowSeq = 0; endingShare = '';
   editionCount = 0;
   monuments = [];
-  storyLog = []; rewritten.clear();
+  storyLog = []; rewritten.clear(); lastStage = null; pendingGlow.clear(); activeGlow.clear();
   log = []; last = null; before = null; paper = null; chronicle = []; selected = null; overlay = null; edition = null; unread = false; freshEdition = false; seasonFacts = []; seasonStart = null; yearTurns = false;
   void beginYear();
 }
@@ -743,6 +746,34 @@ function regionOf(text: string, id: string): string {
   return keys[h % keys.length];
 }
 
+/**
+ * A quiet cue when a place on the map changes: a soft halo behind it pulses twice and fades. Warm when things get worse,
+ * green when they recover. It starts only once the map can be seen, so a change made behind the paper is not missed.
+ */
+let lastStage: Partial<Record<WorldParam, string>> | null = null;
+const pendingGlow = new Map<WorldParam, 'worse' | 'better'>();
+const activeGlow = new Map<WorldParam, { kind: 'worse' | 'better'; at: number }>();
+const GLOW_MS = 2600;
+function stageGlows(mapVisible: boolean): string {
+  const level = (p: WorldParam) => (E.zone(state, p) ? 2 : E.nearRed(state).some((n) => n.param === p) ? 1 : 0);
+  const now: Partial<Record<WorldParam, string>> = {};
+  for (const p of E.WORLD_PARAMS) now[p] = `${level(p)}:${E.zone(state, p) ?? E.nearRed(state).find((n) => n.param === p)?.side ?? ''}`;
+  if (lastStage) for (const p of E.WORLD_PARAMS) if (now[p] !== lastStage[p]) pendingGlow.set(p, Number(now[p]!.split(':')[0]) >= Number(lastStage[p]!.split(':')[0]) ? 'worse' : 'better');
+  lastStage = now;
+  const t = Date.now();
+  if (mapVisible) for (const [p, kind] of pendingGlow) { activeGlow.set(p, { kind, at: t }); pendingGlow.delete(p); }
+  const out: string[] = [];
+  for (const [p, g] of activeGlow) {
+    const age = t - g.at;
+    if (age > GLOW_MS) { activeGlow.delete(p); continue; }
+    const m = STATE_SPOT[p];
+    // negative delay: a redraw in the middle of the pulse carries on from where it was, instead of starting over
+    out.push(`<span class="stageglow ${g.kind}" style="${mapPos(m.x, m.y - 17)};animation-delay:-${age}ms"></span>`);
+  }
+  if (activeGlow.size) setTimeout(() => { if (activeGlow.size && [...activeGlow.values()].every((g) => Date.now() - g.at > GLOW_MS)) render(); }, GLOW_MS + 50);
+  return out.join('');
+}
+
 function worldView(): string {
   const season = SEASON[state.quarter].toLowerCase();
   const pos = mapPos;
@@ -772,11 +803,21 @@ function worldView(): string {
   }
 
   // The Feurians who want to talk stand on the map, in their own terrazone.
-  const used: Record<string, number> = {};
+  // Each Feurian stands on a free spot of their own terrazone; when those are taken, on a free spot elsewhere;
+  // only when every spot is taken do two stand side by side.
+  const taken = new Set<string>();
+  const allSpots = Object.values(REGIONS).flat();
+  const spotFor = (region: string): [number, number] => {
+    const free = (list: [number, number][]) => list.find(([x, y]) => !taken.has(`${x},${y}`));
+    const s = free(REGIONS[region]) ?? free(allSpots);
+    if (s) { taken.add(`${s[0]},${s[1]}`); return s; }
+    const [x, y] = REGIONS[region][taken.size % REGIONS[region].length];
+    taken.add(`${x},${y},${taken.size}`);
+    return [x + 9 * ((taken.size % 3) - 1), y + 2];
+  };
   const pin = (cls: string, attr: string, face: string, label: string, text: string, id: string, who = '') => {
     const region = regionOf(text, id);
-    const spots = REGIONS[region];
-    const [x, y] = spots[(used[region] = (used[region] ?? -1) + 1) % spots.length];
+    const [x, y] = spotFor(region);
     const figure = body(who);
     return figure ? `<button class="pin walker ${cls}" style="${pos(x, y)};--d:-${((x * 7 + y * 3) % 10) / 10}s" ${attr} title="${esc(label)}"><span class="pinbody">${figure}</span><span class="pinname">${esc(label.split(' ')[0])}</span></button>`
       : `<button class="pin ${cls}" style="${pos(x, y)}" ${attr} title="${esc(label)}"><span class="pinface">${face}</span><span class="pinname">${esc(label.split(' ')[0])}</span></button>`;
@@ -784,8 +825,8 @@ function worldView(): string {
   const c = state.content!;
   const pins = [
     ...E.offeredAmbitions(state).map((a) => pin(`ambitious ${selected?.id === a.id ? 'selected' : ''}`, `data-select="amb:${a.id}"`, portrait(a.content.person), a.content.person.split(',')[0], a.content.person + a.content.idea, a.id, a.content.person)),
-    // Ordinary letters wait in the hall; only those with a moment of their own stand on the map, so it stays readable.
-    ...E.openTasks(state).filter((t) => t.source.kind === 'crisis' || t.source.kind === 'event' || selected?.id === t.id).map((t) => pin(`${t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : ''} ${selected?.id === t.id ? 'selected' : ''}`, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? names.inhabitant).split(',')[0].replace(/^Captain /, ''),
+    // Everyone who is waiting stands on the map; crisis and urgent letters choose their spot first.
+    ...E.openTasks(state).sort((a, b) => Number(b.source.kind === 'crisis' || b.source.kind === 'event') - Number(a.source.kind === 'crisis' || a.source.kind === 'event')).map((t) => pin(`${t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : ''} ${selected?.id === t.id ? 'selected' : ''}`, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? names.inhabitant).split(',')[0].replace(/^Captain /, ''),
       (t.source.kind === 'main' ? c.mainTasks[t.source.index].terrazones.join(' ') : '') + (t.content.from ?? '') + t.content.title, t.id, t.content.from ?? '')),
   ].join('');
   const decision = state.quarter === 4 && !state.turningPointChosen ? `<button class="pin decision" style="${pos(226, 58)}" data-overlay="decision"><span class="pinface">!</span><span class="pinname">The decision</span></button>` : '';
@@ -794,7 +835,7 @@ function worldView(): string {
   const banner = active.length ? `<div class="banner" title="Answer the crisis letters in time, or ${names.world} is lost">${img('ui-crisis-banner')}${img('icon-crisis', 'bell')}<span>Crisis: ${active.map((x) => esc(c.crises[`${x.param}:${x.side}`].title)).join(' · ')}. Answer before the end of ${when(Math.min(...active.map((x) => x.deadline)))}.</span></div>` : '';
   const folded = edition ? `<button class="paperbtn ${unread ? 'unread' : ''} ${banner ? 'lower' : ''}" data-overlay="paper" title="${esc(`${names.paper}: ${edition.headline}`)}">${img('icon-paper') || '<span class="sheet"><i></i><i></i><i></i></span>'}<span class="paperlabel">${unread ? 'New edition' : esc(names.paper)}</span></button>` : '';
   const mute = `<button class="mutebtn ${banner ? 'lower' : ''}" data-mute title="${isMuted() ? 'Sound is off: turn it on' : 'Sound is on: turn it off'}">${isMuted() ? 'Sound off' : 'Sound on'}</button>`;
-  return `${layers.join('')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${conversations()}`;
+  return `${layers.join('')}${stageGlows(!overlay && screen === 'play')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${conversations()}`;
 }
 
 function clockText(): string {
@@ -1048,6 +1089,14 @@ function moodNow(): 'calm' | 'tense' {
   if (screen !== 'play' && screen !== 'scene') return 'calm';
   return state.crises.some((c) => c.status === 'active') || E.redZones(state).length > 0 || E.nearRed(state).length >= 3 ? 'tense' : 'calm';
 }
+/** The logo on the start screen: Teo's eight frames stacked, each shown for 110 ms in turn (CSS only, see .logo). */
+const LOGO_FRAMES = ['ui-title-orbs', ...[2, 3, 4, 5, 6, 7, 8].map((f) => `ui-title-orbs-frame${f}`)];
+function logo(): string {
+  if (!hasArt(LOGO_FRAMES[0])) return '';
+  const frames = LOGO_FRAMES.filter(hasArt);
+  return `<div class="logo" role="img" aria-label="${esc(names.world)}" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>`;
+}
+
 function render(): void {
   music.set(moodNow());
   fit();
@@ -1081,7 +1130,7 @@ function render(): void {
     return;
   }
   let scroll = '';
-  if (screen === 'briefing') scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+  if (screen === 'briefing') scroll = `${logo() || img('ui-title', 'title')}${hasArt('ui-title-orbs') || hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
       <div class="actions"><button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
   else if (screen === 'loading') scroll = `<h1>The year turns…</h1><p class="muted">The story of this year is being written from everything that happened before it. Time stands still while you wait.</p>`;
   else if (screen === 'scene') {

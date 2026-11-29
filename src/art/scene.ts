@@ -60,32 +60,14 @@ export const STATE_SPOT: Record<WorldParam, { x: number; y: number; place: strin
 /** Where the ships of the two powers close in when Independence falls (centre of the 70 x 25 picture). */
 export const PRESENCE = { ameron: { x: 118, y: 30 }, qinara: { x: 292, y: 162 } };
 
-/** What each season lays over the map: sprites from that season's kit, standing on the given points. */
+/**
+ * What each season lays over the map: sprites from that season's kit, standing on the given points.
+ * Placed for the layout of 29 November by a search: ground sprites on land, water sprites on the sea, and none on a stage
+ * or a building (so nothing floats where a piece used to be). Roof snow is left out: the winter map already snows the land.
+ */
 export const SEASON_LAYER: Record<string, { sprite: string; x: number; y: number }[]> = {
-  winter: [
-    { sprite: 'snow-cap-roof-16', x: 196, y: 71 }, { sprite: 'snow-cap-roof-16', x: 156, y: 89 }, { sprite: 'snow-cap-roof-16', x: 254, y: 65 },
-    { sprite: 'snow-cap-roof-12', x: 182, y: 84 }, { sprite: 'snow-cap-tree-large', x: 180, y: 70 }, { sprite: 'snow-cap-tree-large', x: 204, y: 72 },
-    { sprite: 'snow-cap-tree-small', x: 222, y: 66 }, { sprite: 'snow-cap-tree-small', x: 240, y: 68 }, { sprite: 'snow-cap-pine', x: 232, y: 22 }, { sprite: 'snow-cap-pine', x: 244, y: 26 }, { sprite: 'snow-cap-pine', x: 270, y: 28 },
-    { sprite: 'smoke-puff-medium', x: 200, y: 66 }, { sprite: 'smoke-puff-small', x: 160, y: 84 }, { sprite: 'smoke-puff-drift', x: 258, y: 60 },
-    { sprite: 'snow-drift-wide', x: 150, y: 132 }, { sprite: 'snow-drift-patch', x: 128, y: 126 }, { sprite: 'snow-drift-wide', x: 274, y: 112 }, { sprite: 'snow-drift-small', x: 214, y: 124 }, { sprite: 'snow-drift-patch', x: 290, y: 48 },
-    { sprite: 'ice-floes', x: 216, y: 48 }, { sprite: 'ice-floes', x: 262, y: 20 }, { sprite: 'ice-floes', x: 150, y: 70 },
-  ],
-  spring: [
-    { sprite: 'blossom-tree-large', x: 150, y: 112 }, { sprite: 'blossom-tree-small', x: 170, y: 122 }, { sprite: 'blossom-tree-white', x: 128, y: 134 }, { sprite: 'blossom-tree-leafing', x: 206, y: 96 },
-    { sprite: 'blossom-tree-small', x: 262, y: 90 }, { sprite: 'young-green-tree', x: 288, y: 110 }, { sprite: 'blossom-tree-white', x: 244, y: 100 },
-    { sprite: 'sprouting-field', x: 146, y: 140 }, { sprite: 'meadow-flowers', x: 272, y: 114 }, { sprite: 'fresh-grass-tufts', x: 218, y: 128 }, { sprite: 'meadow-flowers', x: 186, y: 108 },
-    { sprite: 'bird-flock', x: 190, y: 50 }, { sprite: 'bird-pair', x: 120, y: 96 }, { sprite: 'bird-single', x: 300, y: 40 }, { sprite: 'petals-drift', x: 162, y: 108 },
-  ],
-  summer: [
-    { sprite: 'water-glints-row', x: 108, y: 120 }, { sprite: 'water-glints-scatter', x: 196, y: 150 }, { sprite: 'water-glint-sun', x: 312, y: 56 }, { sprite: 'water-glints-row', x: 250, y: 12 },
-    { sprite: 'water-glint-star', x: 100, y: 60 }, { sprite: 'water-glints-scatter', x: 300, y: 150 }, { sprite: 'water-glint-dash', x: 170, y: 62 },
-    { sprite: 'gulls-group', x: 124, y: 78 }, { sprite: 'gull-single', x: 250, y: 150 }, { sprite: 'swallows-pair', x: 200, y: 60 }, { sprite: 'swallow-single', x: 270, y: 56 },
-    { sprite: 'heat-haze-wide', x: 232, y: 142 }, { sprite: 'heat-haze-small', x: 288, y: 128 },
-  ],
-  autumn: [
-    { sprite: 'autumn-tree-orange-large', x: 180, y: 76 }, { sprite: 'autumn-tree-mixed', x: 204, y: 78 }, { sprite: 'autumn-tree-brown', x: 190, y: 70 }, { sprite: 'autumn-tree-orange-small', x: 222, y: 72 },
-    { sprite: 'autumn-tree-thinning', x: 240, y: 74 }, { sprite: 'autumn-tree-mixed', x: 262, y: 92 }, { sprite: 'autumn-tree-orange-small', x: 150, y: 114 },
-    { sprite: 'amber-field-patch', x: 132, y: 140 }, { sprite: 'stubble-rows', x: 152, y: 138 }, { sprite: 'haystack', x: 124, y: 128 }, { sprite: 'haystack', x: 146, y: 126 }, { sprite: 'amber-field-small', x: 276, y: 116 },
-    { sprite: 'road-leaves-h', x: 176, y: 96 }, { sprite: 'leaf-pile', x: 200, y: 92 }, { sprite: 'falling-leaves', x: 214, y: 70 }, { sprite: 'leaves-scatter', x: 232, y: 86 },
-  ],
+  winter: [{ sprite: 'smoke-puff-medium', x: 192, y: 60 }, { sprite: 'smoke-puff-small', x: 162, y: 75 }, { sprite: 'smoke-puff-drift', x: 278, y: 97 }, { sprite: 'snow-drift-wide', x: 116, y: 126 }, { sprite: 'snow-drift-patch', x: 145, y: 139 }, { sprite: 'snow-drift-small', x: 178, y: 112 }, { sprite: 'snow-drift-specks', x: 300, y: 101 }, { sprite: 'snow-drift-patch', x: 214, y: 38 }, { sprite: 'snow-drift-wide', x: 218, y: 130 }, { sprite: 'ice-floes', x: 150, y: 72 }, { sprite: 'ice-floes', x: 202, y: 52 }, { sprite: 'ice-floes', x: 300, y: 130 }, { sprite: 'ice-floes', x: 186, y: 140 }],
+  spring: [{ sprite: 'blossom-tree-large', x: 117, y: 121 }, { sprite: 'blossom-tree-small', x: 145, y: 142 }, { sprite: 'blossom-tree-white', x: 176, y: 101 }, { sprite: 'blossom-tree-leafing', x: 217, y: 67 }, { sprite: 'young-green-tree', x: 300, y: 101 }, { sprite: 'blossom-tree-small', x: 212, y: 36 }, { sprite: 'blossom-tree-white', x: 218, y: 132 }, { sprite: 'meadow-flowers', x: 117, y: 138 }, { sprite: 'fresh-grass-tufts', x: 177, y: 114 }, { sprite: 'petals-drift', x: 165, y: 106 }, { sprite: 'bird-flock', x: 200, y: 50 }, { sprite: 'bird-pair', x: 120, y: 90 }, { sprite: 'bird-single', x: 300, y: 40 }],
+  summer: [{ sprite: 'water-glints-row', x: 105, y: 120 }, { sprite: 'water-glints-scatter', x: 196, y: 150 }, { sprite: 'water-glint-sun', x: 312, y: 56 }, { sprite: 'water-glint-star', x: 100, y: 60 }, { sprite: 'water-glints-scatter', x: 300, y: 150 }, { sprite: 'water-glint-dash', x: 170, y: 62 }, { sprite: 'water-glints-row', x: 160, y: 160 }, { sprite: 'gulls-group', x: 124, y: 80 }, { sprite: 'gull-single', x: 230, y: 162 }, { sprite: 'swallows-pair', x: 200, y: 58 }, { sprite: 'swallow-single', x: 290, y: 30 }, { sprite: 'heat-haze-small', x: 293, y: 115 }],
+  autumn: [{ sprite: 'autumn-tree-orange-large', x: 117, y: 121 }, { sprite: 'autumn-tree-mixed', x: 176, y: 103 }, { sprite: 'autumn-tree-brown', x: 216, y: 66 }, { sprite: 'autumn-tree-orange-small', x: 145, y: 142 }, { sprite: 'autumn-tree-thinning', x: 300, y: 101 }, { sprite: 'autumn-tree-mixed', x: 212, y: 36 }, { sprite: 'haystack', x: 126, y: 147 }, { sprite: 'haystack', x: 140, y: 147 }, { sprite: 'amber-field-small', x: 218, y: 130 }, { sprite: 'leaf-pile', x: 297, y: 112 }, { sprite: 'leaves-scatter', x: 180, y: 113 }, { sprite: 'falling-leaves', x: 214, y: 54 }],
 };
