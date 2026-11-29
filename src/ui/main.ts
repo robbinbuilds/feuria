@@ -1298,9 +1298,10 @@ function keepTyping(): void {
   if (el && !el.disabled) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
 }
 document.addEventListener('click', (ev) => {
-  const el = (ev.target as HTMLElement).closest('[data-lore],[data-mute],[data-start],[data-go],[data-act],[data-select],[data-overlay],[data-tell],[data-enter],[data-ownsend]') as HTMLButtonElement | null;
+  const el = (ev.target as HTMLElement).closest('[data-lore],[data-mute],[data-start],[data-go],[data-act],[data-select],[data-overlay],[data-tell],[data-enter],[data-ownsend],[data-bootgo]') as HTMLButtonElement | null;
   if (!el || el.disabled) return;
   if (el.hasAttribute('data-mute')) { toggleMuted(); return render(); }
+  if (el.hasAttribute('data-bootgo')) return first();
   if (el.hasAttribute('data-ownsend')) return submitOwn();
   if (el.hasAttribute('data-tell')) { briefingTold = 'no'; tellBriefing(); return; }
   if (el.hasAttribute('data-enter')) { entered = true; sfx.click(); tellBriefing(); return render(); }
@@ -1350,15 +1351,19 @@ tellBriefing(); // some browsers allow it straight away; then the title is skipp
 // pictures is fetched and the ones the first screens need are loaded: first the logo, which then plays on the loading screen itself.
 const first = () => { if (!drawn) { drawn = true; render(); } };
 let bootShown = '';
+const bootSince = Date.now();
+let bootState: [number, number, boolean] = [0, 0, false];
 const boot = (done: number, total: number, logoReady: boolean) => {
   if (drawn) return;
-  const step = `${total ? Math.round((100 * done) / total) : -1}${logoReady}`; // redrawn only when the bar moves or the logo arrives
+  bootState = [done, total, logoReady];
+  const step = `${total ? Math.round((100 * done) / total) : -1}${logoReady}${Date.now() - bootSince > 7000}`; // redrawn only when the bar moves, the logo arrives, or the way out appears
   if (step === bootShown) return;
   bootShown = step;
   const app = document.getElementById('app')!;
   const frames = logoReady ? LOGO_FRAMES.filter(hasArt) : [];
   const mark = frames.length ? `<div class="logo" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>` : `<div class="bootname">${esc(names.world)}</div>`;
-  app.innerHTML = `<div class="boot">${mark}<div class="bootbar"><i style="width:${total ? Math.round((100 * done) / total) : 4}%"></i></div><p>${total ? 'Unrolling the map…' : 'Waking the Council…'}</p></div>`;
+  const impatient = Date.now() - bootSince > 7000 ? '<button class="bootgo" data-bootgo>Start now</button>' : '';
+  app.innerHTML = `<div class="boot">${mark}<div class="bootbar"><i style="width:${total ? Math.round((100 * done) / total) : 4}%"></i></div><p>${total ? 'Unrolling the map…' : 'Waking the Council…'}</p>${impatient}</div>`;
 };
 // what the title, the briefing and the first season show; everything else (scenes of later years, crises, troubles) loads when it is needed
 const NEEDED = /^(ui-|icon-|world-base|terrain-|place-|unit-|banner-|ambio-|season-|state-|presence-|portrait-|body-|thing-|paper-emblem|year-1$)/;
@@ -1381,7 +1386,11 @@ function preload(list: string[]): Promise<void> {
 async function loadPack(list: string[]): Promise<boolean> {
   if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL || typeof Image === 'undefined') return false;
   try {
-    const res = await fetch('/api/artpack');
+    const stop = new AbortController();
+    let alive = Date.now();
+    const watch = setInterval(() => { if (Date.now() - alive > 8000) stop.abort(); }, 1000); // no byte for eight seconds: give up on the pack
+    try {
+    const res = await fetch('/api/artpack', { signal: stop.signal });
     if (!res.ok || !res.body) return false;
     const full = Number(res.headers.get('X-Full-Size')) || 12_000_000;
     // the logo's own frames are small: fetched beside the pack, so the logo can already play while the rest comes in
@@ -1393,17 +1402,19 @@ async function loadPack(list: string[]): Promise<boolean> {
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      parts.push(value); got += value.length;
+      parts.push(value); got += value.length; alive = Date.now();
       boot(Math.min(got, full * 0.98), full, logoReady);
     }
     const all = JSON.parse(await new Blob(parts as BlobPart[]).text()) as Record<string, string>;
     for (const [name, svg] of Object.entries(all)) inMemory.set(name, URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })));
     return inMemory.size > 0;
+    } finally { clearInterval(watch); }
   } catch { return false; }
 }
 boot(0, 0, false);
-setTimeout(first, 60000); // if nothing ever comes, the game still starts, with its plain stand-ins
-fetch('/api/art').then((r) => r.json()).then(async (r) => {
+setTimeout(first, 30000); // a firm limit: after half a minute the game starts with whatever has arrived
+setInterval(() => { if (!drawn) boot(...bootState); }, 1000); // keeps the loading screen current, so the way out appears even when nothing arrives
+fetch('/api/art', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).then(async (r) => {
   if (r.on) hasGenerator = !!r.on.generator;
   const list = (r.checked ?? []).map((c: { name: string }) => c.name) as string[];
   artNames = new Set(list);
