@@ -366,7 +366,34 @@ frames.push({ id: 'art', title: '9 · The art pipeline: F13 to editable pixel ar
   ])}
   <p class="note">Still open in Teo's notes: a true 16 to 24 colour palette, inner outlines, animation-ready body regions, and talking and blinking portraits that sit on a separate branch and are not in the game yet.</p>` });
 
-frames.push({ id: 'proof', title: '10 · How we know it holds', sub: 'tests, automatic players, real play', wide: true, html: `
+frames.push({ id: 'clickhouse', title: '10 · ClickHouse: every game written down, then asked questions', sub: 'one table, one row per step', wide: true, html: `
+  <div class="cols"><div>
+  <h3>What is written</h3>
+  ${flow(box('Engine step', '<code>apply(state, action)</code> returns the new state and its events'), arrow(), box('Row builder', 'one row per action and per event, with the state after it. Pure code, shared by page and simulator'), arrow(), box('ClickHouse', 'table <code>events</code>, MergeTree, ordered by (type, ref, game, seq)', 'key'), arrow('as rows arrive'), box('Two materialized views', 'answers per letter and endings per way of playing, counted on insert: what the game asks during play reads a handful of rows'))}
+  ${table(['Column', 'Holds'], [
+    ['game_id, source, style, content', 'a random id; played or simulated; human or which automatic player; sample or generated content'],
+    ['seq, year, quarter, ts', 'where in the game, and when it was written'],
+    ['kind, type', 'action: answer, askAround, back, turnAway, turningPoint, endQuarter. event: crisisStarted, crisisCompleted, mainResolved, eventHappened, eventIgnored, ended'],
+    ['ref, choice, label', 'which letter, idea, event or parameter; a or b, bold or safe, asked or blind; the words of the answer'],
+    ['outcome', 'lucky or setback; success, failed or reckless; the result of the year; the ending'],
+    ['roots … ambio, tide, red', 'the seven numbers after the step, what Orbs lose this season, how many are red'],
+  ])}
+  <p class="note">No personal data is written: a game is a random id. The page only ever talks to our own server; the address and password of the data base stay there.</p>
+  </div><div>
+  <h3>What it is used for</h3>
+  ${table(['Use', 'Question asked', 'Where it shows'], [
+    ['Other players', 'how did earlier games answer this same letter?', 'under the outcome of an answer: "Of N earlier answers, P in 100 chose the same"'],
+    ['The ending in context', 'how did all recorded games end?', 'under the final newspaper'],
+    ['Balance', 'endings, losses and the tide by way of playing, over every game ever simulated', 'this frame, and the tuning of the config'],
+    ['Which choices matter', 'each answer joined to how its game ended: after which answers are most games lost, or won?', 'this frame'],
+    ['Does asking pay', 'ideas backed after asking around against ideas backed blind', 'this frame'],
+  ])}
+  <p class="note">Filling it: <code>npm run sim:load -- 2000</code> plays 2,000 games for each of five automatic players and writes every step. Played games are added as they are played.</p>
+  </div></div>
+  <h3>Live from the data base <span class="note" id="chnote" style="text-transform:none;letter-spacing:0;font-weight:400">: asking…</span></h3>
+  <div id="chlive"><p class="note">asking…</p></div>` });
+
+frames.push({ id: 'proof', title: '11 · How we know it holds', sub: 'tests, automatic players, real play', wide: true, html: `
   <div class="cols3"><div>
   <h3>Engine tests</h3>
   <p>24 tests on the rules alone, from a neutral world, so they hold whatever the numbers in the config are: the tide, Ambio, twists, events, crises, collapse, the decision, the path code.</p>
@@ -537,3 +564,33 @@ async function simulate(): Promise<void> {
   const keep = current; layout(); go(keep || 'all');
 }
 void simulate();
+
+// ---------- ClickHouse: asked live, through our own server ----------
+interface ChAnswer { rows: Record<string, string | number>[]; ms: number; read: number; error: string }
+async function clickhouse(): Promise<void> {
+  const note = document.getElementById('chnote')!, live = document.getElementById('chlive')!;
+  const done = () => { const keep = current; layout(); go(keep || 'all'); };
+  try {
+    const g = await (await fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'dashboard' }) })).json();
+    if (g.off) { note.textContent = ': not connected'; live.innerHTML = '<p class="down">No data base is connected. Set CLICKHOUSE_URL, CLICKHOUSE_USER and CLICKHOUSE_PASSWORD in .env, restart the server, and run <code>npm run sim:load</code>.</p>'; return done(); }
+    if (g.error) { note.textContent = ': error'; live.innerHTML = `<p class="down">${esc(String(g.error))}</p>`; return done(); }
+    const A = g.answers as Record<string, ChAnswer>;
+    const o = A.overview.rows[0] ?? {};
+    note.textContent = `: data base "${g.database}", ${Number(o.total_rows ?? 0).toLocaleString('en')} rows from ${Number(o.games ?? 0).toLocaleString('en')} games (${Number(o.played ?? 0).toLocaleString('en')} played, ${Number(o.simulated ?? 0).toLocaleString('en')} simulated)`;
+    const block = (title: string, a: ChAnswer, head: string[], cols: string[], numeric: number[]) => `<div><h3>${title}</h3>${a.error ? `<p class="down">${esc(a.error)}</p>` : table(head, a.rows.map((r) => cols.map((k) => (typeof r[k] === 'string' ? esc(String(r[k])) : String(r[k])))), numeric)}<p class="note small">${a.ms} ms, ${a.read.toLocaleString('en')} rows read, as ClickHouse reports it</p></div>`;
+    // the tide as one row per way of playing, one column per season
+    const seasons = [...new Set(A.tide.rows.map((r) => Number(r.season)))].sort((x, y) => x - y);
+    const styles = [...new Set(A.tide.rows.map((r) => String(r.style)))];
+    const tideTable = table(['Way of playing', ...seasons.map((s) => `Y${Math.ceil(s / 4)} S${((s - 1) % 4) + 1}`)], styles.map((st) => [st, ...seasons.map((s) => { const r = A.tide.rows.find((x) => String(x.style) === st && Number(x.season) === s); return r ? String(r.avg_tide) : ''; })]), seasons.map((_, i) => i + 1));
+    live.innerHTML = `<div class="cols">
+      ${block('Endings by way of playing (%)', A.byStyle, ['Style', 'Games', 'Good ending', 'Lost', 'of which collapse'], ['style', 'games', 'good', 'lost', 'collapse'], [1, 2, 3, 4])}
+      ${block('Backing an idea: after asking around, or blind (%)', A.asking, ['Backed', 'Ideas', 'Worked', 'Reckless'], ['choice', 'backed', 'worked', 'reckless'], [1, 2, 3])}
+      ${block('Answers after which most games were lost', A.deadliest, ['Letter', 'Answer', 'Words', 'Games', 'Lost %'], ['ref', 'choice', 'label', 'games', 'lost'], [3, 4])}
+      ${block('Answers after which most games reached the good ending', A.luckiest, ['Letter', 'Answer', 'Words', 'Games', 'Good %'], ['ref', 'choice', 'label', 'games', 'good'], [3, 4])}
+      </div>
+      <h3>What Orbs lose per season, averaged over every recorded game: the tide, by way of playing</h3>${A.tide.error ? `<p class="down">${esc(A.tide.error)}</p>` : tideTable}<p class="note small">${A.tide.ms} ms, ${A.tide.read.toLocaleString('en')} rows read. A number at or below 0 means the tide has turned.</p>
+      ${block('Which crises start most', A.crises, ['Crisis', 'Year', 'Times'], ['ref', 'year', 'n'], [1, 2])}`;
+  } catch { note.textContent = ': not reachable'; live.innerHTML = '<p class="down">The server did not answer.</p>'; }
+  done();
+}
+void clickhouse();

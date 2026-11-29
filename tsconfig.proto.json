@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"], "resolveJsonModule": true },
-  "include": ["src/engine", "src/content", "src/sim", "src/gen", "src/art", "src/ui", "src/config.ts", "src/names.ts"]
+  "include": ["src/engine", "src/content", "src/sim", "src/data", "src/gen", "src/art", "src/ui", "src/config.ts", "src/names.ts"]
 }

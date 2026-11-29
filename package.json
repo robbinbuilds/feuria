@@ -17,7 +17,8 @@
     "dev": "vite src/ui --open",
     "build": "vite build src/ui --outDir ../../dist --emptyOutDir",
     "gen:check": "node src/gen/check.ts",
-    "art:check": "node src/art/check.ts"
+    "art:check": "node src/art/check.ts",
+    "sim:load": "node src/sim/load.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -8,6 +8,7 @@ import { lore } from '../content/lore.ts';
 import * as E from '../engine/index.ts';
 import type { Action, AmbitionState, FinalType, GameEvent, GameState, Param, ResultLabel, TaskState, WorldParam } from '../engine/index.ts';
 import { LABELS, REGIONS, mapPos, sizeOf } from '../art/manifest.ts';
+import { rowsFor } from '../data/telemetry.ts';
 import { STATE_SPOT } from '../art/scene.ts';
 import { drawMap } from './mapview.ts';
 import { names } from '../names.ts';
@@ -27,13 +28,17 @@ let source = ''; // where the content of the current year came from, shown in th
 interface Paper { headline: string; subhead: string; lead: string[]; years: string[]; voices: { who: string; quote: string }[]; beyond: string; editorial: string[]; notice: string }
 let paper: Paper | null = null; // the last edition, once it is written
 let paperNote = '';
+// What is written down about this game for ClickHouse: a random id, and a counter for its rows. Nothing about the player.
+let gameId = '';
+let rowSeq = 0;
+let endingShare = '';
 // What happened in each year, in words: the last edition of the paper is written from it.
 let chronicle: { year: number; troubles: string[]; decision: string; result: string }[] = [];
 const chapter = (year: number) => chronicle.find((c) => c.year === year) ?? chronicle[chronicle.push({ year, troubles: [], decision: '', result: '' }) - 1];
 let state: GameState = E.createGame(config, seed);
 let screen: Screen = 'briefing';
 let log: string[] = [];
-let last: { title: string; lines: string[]; story?: string | null; twist?: 'lucky' | 'setback' } | null = null; // story: what followed, in words (null while it is being written)
+let last: { title: string; lines: string[]; story?: string | null; twist?: 'lucky' | 'setback'; others?: string } | null = null; // story: what followed, in words (null while it is being written)
 let storyCount = 0; // what the last action did
 let before: GameState['params'] | null = null; // parameters before the last action, to show the change
 let selected: { kind: 'task' | 'amb'; id: string } | null = null; // who the player is talking to
@@ -284,6 +289,20 @@ function dispatch(action: Action): void {
     overlay = action.type === 'endQuarter' || action.type === 'turningPoint' ? 'report' : null;
     log = [`<div class="head">Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}: ${esc(title)}</div>`, ...lines.map((l) => `<div>${l}</div>`), ...log];
   }
+  {
+    // every step is written down; if there is no ClickHouse the server says so and nothing happens
+    const rows = rowsFor({ game_id: gameId, source: 'play', style: 'human', content: useSamples ? 'sample' : 'generated' }, rowSeq, state, action, res.state, res.events);
+    rowSeq += rows.length;
+    if (rows.length) fetch('/api/log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rows }) }).catch(() => {});
+    if (res.state.ended) {
+      const e = res.state.ended, mine = e.kind === 'final' ? e.type : e.collapse ? 'collapse' : 'lost';
+      fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'endings' }) }).then((r) => r.json()).then((g) => {
+        const all = (g.rows ?? []) as { outcome: string; total: string | number }[];
+        const total = all.reduce((n, r) => n + Number(r.total), 0), same = Number(all.find((r) => r.outcome === mine)?.total ?? 0);
+        if (total >= 20) { endingShare = `Of ${total.toLocaleString('en')} games on record, ${Math.round((100 * same) / total)} in 100 ended this way.`; render(); }
+      }).catch(() => {});
+    }
+  }
   const decided = res.events.find((e) => e.type === 'turningPoint');
   if (decided?.type === 'turningPoint' && action.type === 'turningPoint' && !useSamples) {
     const tp = state.content!.turningPoint, year = state.year;
@@ -302,6 +321,15 @@ function dispatch(action: Action): void {
     const other = t.content.answers.find((x) => x.id !== action.answer)!;
     const plainStory = twist === 'lucky' ? 'It went better than anyone had reckoned.' : twist === 'setback' ? 'It did not go as planned, and it cost more than anyone had reckoned.' : '';
     if (twist) last.twist = twist;
+    {
+      // what earlier games answered to this same letter
+      const forLast = last, ref = `${t.source.kind}:${t.content.id}`;
+      fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'choice', ref }) }).then((r) => r.json()).then((g) => {
+        const all = (g.rows ?? []) as { choice: string; total: string | number }[];
+        const total = all.reduce((n, r) => n + Number(r.total), 0), same = Number(all.find((r) => r.choice === action.answer)?.total ?? 0);
+        if (total >= 10) { forLast.others = `Of ${total.toLocaleString('en')} earlier answers to this letter, ${Math.round((100 * same) / total)} in 100 chose the same.`; if (last === forLast) render(); }
+      }).catch(() => {});
+    }
     const fact = seasonFacts[seasonFacts.length - 1];
     if (useSamples) last.story = plainStory;
     else {
@@ -469,6 +497,7 @@ function makeOpening(): void {
 
 function start(): void {
   state = E.createGame(config, seed);
+  gameId = `play-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; rowSeq = 0; endingShare = '';
   editionCount = 0;
   monuments = [];
   log = []; last = null; before = null; paper = null; chronicle = []; selected = null; overlay = null; edition = null; unread = false; freshEdition = false; seasonFacts = []; seasonStart = null; yearTurns = false;
@@ -559,7 +588,8 @@ function happenedBody(): string {
   const story = last.story === null ? '<p class="story muted"><i>Word of what followed is on its way…</i></p>' : last.story ? `<p class="story">${esc(last.story)}</p>` : '';
   const changes = [...sums].filter(([, d]) => d !== 0).map(([name, d]) => `<i class="${d > 0 ? 'up' : 'down'}">${name} ${num(d)}</i>`).join('');
   const rest = last.lines.filter((l) => !isChange(l)).map((l) => `<div class="line">${l}</div>`).join('');
-  return `${changes ? `<div class="chips">${changes}</div>` : ''}${twistLine}${story}${rest}` || '<div class="muted">Nothing else changed.</div>';
+  const others = last.others ? `<p class="small muted others">${esc(last.others)}</p>` : '';
+  return `${changes ? `<div class="chips">${changes}</div>` : ''}${twistLine}${story}${rest}${others}` || '<div class="muted">Nothing else changed.</div>';
 }
 const isChance = (t: TaskState) => t.source.kind === 'event' && !!state.content?.events?.find((e) => t.source.kind === 'event' && e.id === t.source.eventId)?.opportunity;
 function belongs(t: TaskState): string {
@@ -909,7 +939,7 @@ function render(): void {
         ${paper.editorial.length ? `<section class="editorial"><h3>The verdict of this paper</h3>${ps(paper.editorial)}</section>` : ''}`;
     const type = e?.kind === 'final' ? e.type : lost ? `lost, ${e.param} too ${e.side}` : '';
     app.innerHTML = `<div class="page"><article class="paper">${mast}${body}</article>
-      <div class="after"><button class="primary" data-start>Play again</button><span class="muted small">For testing: ending type “${type}”, path ${E.pathCode(state) || 'none'}, paper: ${esc(paperNote)}.</span></div>
+      <div class="after"><button class="primary" data-start>Play again</button>${endingShare ? `<span class="small">${esc(endingShare)}</span> ` : ''}<span class="muted small">For testing: ending type “${type}”, path ${E.pathCode(state) || 'none'}, paper: ${esc(paperNote)}.</span></div>
       <details class="after"><summary>Everything that happened</summary><div class="log">${log.join('')}</div></details></div>`;
     return;
   }

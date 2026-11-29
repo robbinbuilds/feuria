@@ -16,6 +16,29 @@ function generator(): Plugin {
           res.setHeader('Content-Type', 'application/json');
           return res.end(JSON.stringify(checkAll()));
         }
+        if (req.method === 'POST' && (req.url === '/api/log' || req.url === '/api/stats')) {
+          // ClickHouse: every step of a game is written down, and the page asks it what earlier games did.
+          let raw = '';
+          for await (const chunk of req) raw += chunk;
+          res.setHeader('Content-Type', 'application/json');
+          try {
+            const ch = await import('../gen/clickhouse.ts');
+            if (!ch.hasClickHouse()) return res.end(JSON.stringify({ off: true }));
+            const input = JSON.parse(raw || '{}');
+            if (req.url === '/api/log') {
+              // rows come from the page: only the columns we know, and always marked as a played game
+              const rows = (Array.isArray(input.rows) ? input.rows : []).slice(0, 200).map((r: Record<string, unknown>) => ({ ...r, source: 'play', style: 'human', game_id: String(r.game_id ?? '').slice(0, 60), label: String(r.label ?? '').slice(0, 300), ref: String(r.ref ?? '').slice(0, 120) }));
+              return res.end(JSON.stringify({ written: await ch.insert(rows) }));
+            }
+            if (input.kind === 'choice') return res.end(JSON.stringify(await ch.queries.choice(String(input.ref ?? ''))));
+            if (input.kind === 'endings') return res.end(JSON.stringify(await ch.queries.endings()));
+            const names = ['overview', 'byStyle', 'asking', 'tide', 'deadliest', 'luckiest', 'crises'] as const;
+            const answers = await Promise.all(names.map((n) => ch.queries[n]().then((a) => ({ ...a, error: '' })).catch((err) => ({ rows: [], ms: 0, read: 0, error: (err as Error).message }))));
+            return res.end(JSON.stringify({ database: ch.database(), answers: Object.fromEntries(names.map((n, i) => [n, answers[i]])) }));
+          } catch (err) {
+            return res.end(JSON.stringify({ error: (err as Error).message }));
+          }
+        }
         if (req.method === 'POST' && (req.url === '/api/draw' || req.url === '/api/monument')) {
           // Drawings: the text generator says what to draw, Espresso draws it, and it is turned into pixel art here.
           let raw = '';
