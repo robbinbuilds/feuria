@@ -367,6 +367,10 @@ body.shake #stage { animation:shake .9s linear; } @keyframes shake { 10%,50%,90%
 .choicefx i.up { color:#2f7a3a; } .choicefx i.down { color:#a3322a; }
 .mp.monument { filter:drop-shadow(0 0 calc(var(--s)*.6px) rgba(255,215,106,.9)); pointer-events:auto; }
 .letterpanel .others { margin-top:var(--gap); }
+.scrolltext .enterline { text-align:center; font-style:italic; margin:1.2em 0 .4em; }
+.own { display:flex; gap:var(--gap); margin-top:var(--gap); } .own input { flex:1; min-width:0; font:inherit; font-family:var(--serif); font-size:.95em; padding:calc(var(--gap)*.6) var(--gap); border:1px solid var(--wood2); border-radius:3px; background:#fff8e6; color:var(--ink); }
+.own input:focus { outline:2px solid #c9861a; outline-offset:0; } .ownsend { font:700 .72em var(--label); padding:0 calc(var(--gap)*2); border:1px solid var(--wood2); border-radius:3px; background:var(--wood2); color:var(--parch); cursor:pointer; white-space:nowrap; } .ownsend:disabled { opacity:.6; cursor:default; }
+.letterpanel .ownnote { margin:calc(var(--gap)*.5) 0 0; font-size:.68em; } .record { display:block; margin:.4em 0; }
 </style>
 </head>
 <body>

@@ -2,10 +2,10 @@
 // No interface, no display text, no names, no numbers of its own: every number comes from the config.
 import { SIZES, TIDAL, WORLD_PARAMS } from './types.ts';
 import type {
-  Action, AmbitionContent, EventContent, AmbitionState, AnswerContent, Config, Effect, FinalType, GameEvent, GameState, Param,
+  Action, AmbitionContent, EventContent, OwnAnswer, AmbitionState, AnswerContent, Config, Effect, FinalType, GameEvent, GameState, Param,
   ResultLabel, Result, Tidal, ScenarioContext, Side, Size, TaskState, WorldParam, YearContent,
 } from './types.ts';
-import { validateYear } from './validate.ts';
+import { validateEvent, validateYear } from './validate.ts';
 
 export const YEARS = 4;
 export const QUARTERS = 4;
@@ -105,6 +105,35 @@ export function twisted(effects: Effect[], kind: 'lucky' | 'setback' | null): Ef
   });
   return out.filter((e): e is Effect => e !== null);
 }
+const WEIGHT: Record<Size, number> = { small: 1, medium: 2, large: 3 };
+/**
+ * Why an answer in the player's own words cannot be accepted. Empty when it can.
+ * The rule is the same one the written answers follow: nothing is free. What it gives may not outweigh what it costs.
+ */
+export function ownAnswerProblems(config: Config, own: OwnAnswer, forMainTask: boolean): string[] {
+  const out: string[] = [];
+  if (!own || typeof own.label !== 'string' || own.label.trim().length < 3) return ['the answer has no words'];
+  if (!Array.isArray(own.effects) || own.effects.length < 1) return ['an answer must change something'];
+  if (own.effects.length > config.ownAnswer.maxEffects) out.push(`an answer may touch at most ${config.ownAnswer.maxEffects} parameters`);
+  for (const e of own.effects) {
+    if (!(WORLD_PARAMS as readonly string[]).includes(e?.param)) out.push(`unknown or forbidden parameter "${e?.param}"`);
+    if (e?.dir !== 'up' && e?.dir !== 'down') out.push('direction must be up or down');
+    if (!(SIZES as readonly string[]).includes(e?.size)) out.push('size must be small, medium or large');
+  }
+  if (new Set(own.effects.map((e) => e.param)).size !== own.effects.length) out.push('each parameter may appear once');
+  if (own.progress !== undefined && !['adds', 'leaves', 'takes'].includes(own.progress)) out.push('progress must be adds, leaves or takes');
+  if (own.progress !== undefined && own.progress !== 'leaves' && !forMainTask) out.push('this letter belongs to no larger trouble');
+  if (out.length) return out;
+  const sum = (dir: string) => own.effects.filter((e) => e.dir === dir).reduce((n, e) => n + WEIGHT[e.size], 0);
+  const gives = sum('up') + (own.progress === 'adds' ? 1 : 0), costs = sum('down') + (own.progress === 'takes' ? 1 : 0);
+  if (costs === 0) out.push('nothing is free: the answer must cost something');
+  else if (gives > costs) out.push('the answer gives more than it costs');
+  return out;
+}
+/** An event by its id: one of the year's own, or a consequence that has arrived. */
+export function eventById(s: GameState, id: string): EventContent | undefined {
+  return s.content?.events?.find((e) => e.id === id) ?? s.seeds.find((x) => x.event.id === id)?.event;
+}
 /** People too high: costly answers are refused. */
 export function answerRefused(s: GameState, task: TaskState, answer: AnswerContent): boolean {
   if (zone(s, 'people') !== 'high') return false;
@@ -181,6 +210,7 @@ export function createGame(config: Config, seed: number): GameState {
     crises: [],
     crisisCount: 0,
     eventsSeen: [],
+    seeds: [],
     clock: { budget: 0, used: 0 },
     turningPointChosen: false,
     ended: null,
@@ -237,7 +267,14 @@ function startQuarter(d: GameState, ev: Ev): void {
       if (d.ambitionPool.length > reserved && rand(d) < extraAmbitionOdds(d)) spawnAmbition(d, ev, d.ambitionPool.pop()!, false);
     }
   }
-  if (d.quarter < QUARTERS && d.content?.events?.length && d.year >= d.config.events.fromYear && rand(d) < eventOdds(d)) {
+  // A consequence that is due arrives first, and takes the place of this quarter's chance event. Not in the quarter of the decision.
+  const due = d.quarter < QUARTERS ? d.seeds.find((x) => x.status === 'waiting' && x.due <= abs) : undefined;
+  if (due) {
+    due.status = 'arrived';
+    const taskId = `y${d.year}q${d.quarter}:${due.event.id}`;
+    d.tasks.push({ id: taskId, content: due.event.task, source: { kind: 'event', eventId: due.event.id }, appears: abs, status: 'open', growth: 0 });
+    ev.push({ type: 'eventHappened', eventId: due.event.id, taskId });
+  } else if (d.quarter < QUARTERS && d.content?.events?.length && d.year >= d.config.events.fromYear && rand(d) < eventOdds(d)) {
     const unseen = d.content.events.filter((e) => !d.eventsSeen.includes(e.id));
     const chances = unseen.filter((e) => e.opportunity);
     const lucky = chances.length > 0 && d.params.ambio >= d.config.events.opportunityAmbio && rand(d) < d.config.events.opportunityShare;
@@ -302,10 +339,16 @@ function talk(d: GameState): void {
   d.clock.used++;
 }
 
-function answer(d: GameState, ev: Ev, taskId: string, answerId: string): void {
+function answer(d: GameState, ev: Ev, taskId: string, answerId: string, own?: OwnAnswer): void {
   const t = d.tasks.find((x) => x.id === taskId && x.status === 'open');
   if (!t) throw new Error(`answer: no open task "${taskId}"`);
-  const a = t.content.answers.find((x) => x.id === answerId);
+  let a: AnswerContent | undefined;
+  if (own) {
+    const problems = ownAnswerProblems(d.config, own, t.source.kind === 'main');
+    if (problems.length) throw new Error(`ownAnswer: ${problems.join('; ')}`);
+    a = { id: 'a', label: own.label, effects: own.effects, progress: t.source.kind === 'main' ? (own.progress ?? 'leaves') : undefined };
+    t.own = { label: own.label, effects: own.effects, progress: a.progress };
+  } else a = t.content.answers.find((x) => x.id === answerId);
   if (!a) throw new Error(`answer: task "${taskId}" has no answer "${answerId}"`);
   if (answerRefused(d, t, a)) throw new Error('answer: refused, People is too high for a costly answer');
   talk(d);
@@ -315,7 +358,7 @@ function answer(d: GameState, ev: Ev, taskId: string, answerId: string): void {
   if (kind) ev.push({ type: 'twist', kind, taskId });
   move(d, ev, 'people', d.config.listening.peoplePerAnswer, 'listened'); // a Feurian was heard
   t.status = 'answered';
-  t.answer = a.id;
+  t.answer = own ? 'own' : a.id;
   if (t.source.kind === 'main') {
     const m = d.mains[t.source.index];
     m.progress += d.config.progress[a.progress ?? 'leaves'];
@@ -434,7 +477,7 @@ function endQuarter(d: GameState, ev: Ev): void {
     if (t.source.kind !== 'event') continue;
     const id = t.source.eventId;
     t.status = 'closed';
-    applyEffects(d, ev, d.content!.events?.find((e) => e.id === id)?.ignored ?? [], 'eventIgnored');
+    applyEffects(d, ev, eventById(d, id)?.ignored ?? [], 'eventIgnored');
     ev.push({ type: 'eventIgnored', eventId: id });
   }
 
@@ -516,6 +559,21 @@ export function apply(state: GameState, action: Action): Result {
     if (d.phase !== 'quarter') throw new Error(`${action.type}: the year has not begun`);
     switch (action.type) {
       case 'answer': answer(d, ev, action.taskId, action.answer); break;
+      case 'ownAnswer': answer(d, ev, action.taskId, 'own', action.own); break;
+      case 'plant': {
+        // A consequence costs no conversation: it is written down now and arrives by itself.
+        const sd = d.config.seeds;
+        if (d.seeds.filter((x) => x.status === 'waiting').length >= sd.maxWaiting) throw new Error('plant: too many consequences are already on their way');
+        if (!Number.isInteger(action.after) || action.after < sd.minAfter || action.after > sd.maxAfter) throw new Error(`plant: a consequence arrives after ${sd.minAfter} to ${sd.maxAfter} quarters`);
+        const id = `seed${d.seeds.length + 1}`;
+        const event: EventContent = { ...structuredClone(action.event), id, task: { ...structuredClone(action.event.task), id: `${id}-letter` } };
+        const errors = validateEvent(event);
+        if (errors.length) throw new Error('plant: invalid consequence\n' + errors.join('\n'));
+        const dueAt = absQuarter(d) + action.after;
+        d.seeds.push({ event, due: dueAt, planted: absQuarter(d), status: 'waiting' });
+        ev.push({ type: 'planted', eventId: id, due: dueAt });
+        break;
+      }
       case 'askAround': {
         const a = findAmbition(d, action.ambitionId);
         if (a.known) throw new Error('askAround: already asked');

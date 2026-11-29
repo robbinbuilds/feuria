@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { defaultConfig } from '../config.ts';
 import { placeholderYear } from '../content/placeholder.ts';
-import { apply, boldLock, nearRed, tide, twisted, createGame, legalActions, mainLine, openTasks, pathCode, scenarioContext, validateYear } from './index.ts';
+import { apply, boldLock, eventById, nearRed, ownAnswerProblems, tide, twisted, createGame, legalActions, mainLine, openTasks, pathCode, scenarioContext, validateYear } from './index.ts';
 import type { Action, Config, GameEvent, GameState } from './index.ts';
 
 // The rules are tested from a world that starts in the middle with wide safe bands, whatever the real numbers are.
@@ -329,4 +329,45 @@ test('a twist moves an answer one size step, in a direction that fits it', () =>
   const t = openTasks(s)[0];
   const r = apply(s, { type: 'answer', taskId: t.id, answer: 'a' });
   assert.ok(r.events.some((e) => e.type === 'twist' && e.kind === 'lucky'));
+});
+
+test('an answer in the own words of the player must cost at least what it gives, and is then applied like any other', () => {
+  const c = cfg();
+  const s = start(c);
+  const t = openTasks(s)[0];
+  const fx = (param: string, dir: string, size: string) => ({ param, dir, size }) as any;
+  assert.deepEqual(ownAnswerProblems(c, { label: 'Pay for it from the chests', effects: [fx('orbs', 'down', 'medium'), fx('unity', 'up', 'small')] }, false), []);
+  assert.ok(ownAnswerProblems(c, { label: 'Make everyone happy', effects: [fx('people', 'up', 'large')] }, false).some((p) => /free/.test(p)));
+  assert.ok(ownAnswerProblems(c, { label: 'A bargain', effects: [fx('orbs', 'down', 'small'), fx('people', 'up', 'large')] }, false).some((p) => /more than it costs/.test(p)));
+  assert.ok(ownAnswerProblems(c, { label: 'Dare more', effects: [fx('ambio', 'up', 'small'), fx('orbs', 'down', 'small')] }, false).some((p) => /forbidden/.test(p)));
+  assert.ok(ownAnswerProblems(c, { label: 'x', effects: [] }, false).length > 0);
+  assert.throws(() => apply(s, { type: 'ownAnswer', taskId: t.id, own: { label: 'Make everyone happy', effects: [fx('people', 'up', 'large')] } }), /ownAnswer/);
+  const r = apply(s, { type: 'ownAnswer', taskId: t.id, own: { label: 'Pay for it from the chests', effects: [fx('orbs', 'down', 'medium'), fx('unity', 'up', 'small')], progress: 'adds' } });
+  assert.equal(r.state.params.orbs, s.params.orbs - c.effectSizes.medium);
+  assert.equal(r.state.params.unity, s.params.unity + c.effectSizes.small);
+  const done = r.state.tasks.find((x) => x.id === t.id)!;
+  assert.equal(done.answer, 'own');
+  assert.equal(r.state.clock.used, s.clock.used + 1);
+});
+
+test('a consequence is planted now, arrives as an urgent letter when it is due, and takes its toll if ignored', () => {
+  const c = cfg({ events: { fromYear: 1, chance: 0, nearRedBonus: 0, opportunityAmbio: 99, opportunityShare: 0 } });
+  c.crisis.quarters = 99;
+  const s = start(c);
+  const event: any = { id: 'x', title: 'The gate comes back', text: 'It follows from the gate.', cause: 'Year 1, winter', ignored: [{ param: 'unity', dir: 'down', size: 'large' }],
+    task: { id: 'x-letter', title: 'About the gate', text: 'You remember the gate.', from: 'Someone', answers: [{ id: 'a', label: 'a', effects: [{ param: 'orbs', dir: 'down', size: 'small' }] }, { id: 'b', label: 'b', effects: [{ param: 'people', dir: 'down', size: 'small' }] }] } };
+  assert.throws(() => apply(s, { type: 'plant', event, after: 9 }), /arrives after/);
+  assert.throws(() => apply(s, { type: 'plant', event: { ...event, ignored: [{ param: 'ambio', dir: 'down', size: 'large' }] }, after: 2 }), /invalid consequence/);
+  const p = apply(s, { type: 'plant', event, after: 2 });
+  assert.ok(p.events.some((e) => e.type === 'planted'));
+  assert.equal(p.state.clock.used, s.clock.used); // it costs no conversation
+  const q2 = apply(p.state, END);
+  assert.ok(!q2.events.some((e) => e.type === 'eventHappened')); // not yet
+  const q3 = apply(q2.state, END);
+  const arrived = q3.events.find((e) => e.type === 'eventHappened') as any;
+  assert.ok(arrived && eventById(q3.state, arrived.eventId)?.cause === 'Year 1, winter');
+  assert.ok(openTasks(q3.state).some((t) => t.id === arrived.taskId));
+  const ignored = apply(q3.state, END);
+  assert.ok(ignored.events.some((e) => e.type === 'eventIgnored'));
+  assert.ok(ignored.events.some((e) => e.type === 'param' && e.param === 'unity' && e.reason === 'eventIgnored'));
 });

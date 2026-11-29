@@ -47,6 +47,18 @@ function ambition(a: any, path: string, out: string[], ids: Set<string>): void {
   if (!(WORLD_PARAMS as readonly string[]).includes(a.recklessDamage)) out.push(`${path}: recklessDamage must be a world parameter`);
 }
 
+/** One event, checked the way the events of a year are. Used for consequences that are written while the game is played. */
+export function validateEvent(e: any, p = 'event', ids = new Set<string>()): string[] {
+  const out: string[] = [];
+  if (!e || typeof e !== 'object') return [`${p}: not an event`];
+  findNumbers(e, p, out);
+  if (!isStr(e.id)) out.push(`${p}: missing id`);
+  if (!isStr(e.title) || !isStr(e.text)) out.push(`${p}: missing title or text`);
+  if (e.weak !== undefined && !(WORLD_PARAMS as readonly string[]).includes(e.weak)) out.push(`${p}: weak must be a world parameter`);
+  effects(e.ignored, `${p}.ignored`, out);
+  task(e.task, `${p}.task`, out, ids);
+  return out;
+}
 export function validateYear(c: YearContent): string[] {
   const out: string[] = [];
   const ids = new Set<string>();

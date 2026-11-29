@@ -26,6 +26,12 @@ export interface AnswerContent {
   effects: Effect[];
   progress?: ProgressMove; // only meaningful for a symptom of a main task
 }
+/** An answer the player wrote in their own words, as a referee read it: still only labels from the fixed table, never a number. */
+export interface OwnAnswer {
+  label: string; // the player's answer, said short
+  effects: Effect[];
+  progress?: ProgressMove; // only for a symptom of a main task
+}
 export interface TaskContent {
   id: string;
   title: string;
@@ -81,6 +87,7 @@ export interface EventContent {
   id: string;
   title: string;
   text: string; // what happened
+  cause?: string; // for a consequence: the earlier decision it follows from, in words
   opportunity?: boolean; // a chance, not a trouble: it only comes to a Feuria that has Ambio
   weak?: WorldParam; // more likely while this parameter is close to a red zone, or in one
   ignored: Effect[]; // what it costs when the letter is not answered in its own quarter
@@ -143,7 +150,9 @@ export interface Config {
     independenceHighOrbs: Size;
     unityHighBudget: number;
   };
-  twist: { chance: number; luckyShare: number }; // an answer can turn out better or worse than expected, by one size step
+  twist: { chance: number; luckyShare: number };
+  ownAnswer: { maxEffects: number }; // an answer in the player's own words may touch at most this many parameters, and may not give more than it costs
+  seeds: { maxWaiting: number; minAfter: number; maxAfter: number }; // consequences that arrive later: how many may wait at once, and after how many quarters they may come // an answer can turn out better or worse than expected, by one size step
   warning: { margin: number }; // a parameter this close to a red zone is "close to the red"
   events: { fromYear: number; chance: number; nearRedBonus: number; opportunityAmbio: number; opportunityShare: number }; // with this much Ambio, this share of events are opportunities // chance per quarter (1 to 3), raised per parameter close to or in the red
   clock: { base: number; perConversation: number; secondsPerConversation: number };
@@ -171,7 +180,8 @@ export interface TaskState {
   appears: number; // absolute quarter, 1 to 16
   status: 'scheduled' | 'open' | 'answered' | 'closed';
   growth: number; // size steps its costs have grown while left open
-  answer?: AnswerId;
+  answer?: AnswerId | 'own';
+  own?: OwnAnswer; // what was answered, when it was the player's own
 }
 export interface MainState {
   id: string;
@@ -243,6 +253,7 @@ export interface GameState {
   crises: CrisisState[];
   crisisCount: number;
   eventsSeen: string[];
+  seeds: { event: EventContent; due: number; planted: number; status: 'waiting' | 'arrived' }[]; // consequences of earlier answers, on their way
   clock: { budget: number; used: number };
   turningPointChosen: boolean;
   ended: Ending | null;
@@ -253,6 +264,8 @@ export interface GameState {
 export type Action =
   | { type: 'beginYear'; content: YearContent }
   | { type: 'answer'; taskId: string; answer: AnswerId }
+  | { type: 'ownAnswer'; taskId: string; own: OwnAnswer }
+  | { type: 'plant'; event: EventContent; after: number } // a consequence written now, to arrive `after` quarters from now
   | { type: 'askAround'; ambitionId: string }
   | { type: 'back'; ambitionId: string }
   | { type: 'turnAway'; ambitionId: string }
@@ -274,6 +287,7 @@ export type GameEvent =
   | { type: 'twist'; kind: 'lucky' | 'setback'; taskId: string }
   | { type: 'eventHappened'; eventId: string; taskId: string }
   | { type: 'eventIgnored'; eventId: string }
+  | { type: 'planted'; eventId: string; due: number }
   | { type: 'turningPoint'; choice: 'B' | 'S'; variant?: SafeId; label: ResultLabel; pathCode: string }
   | { type: 'yearEnded'; year: number }
   | { type: 'ended'; ending: Ending };

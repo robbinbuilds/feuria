@@ -5,9 +5,12 @@
 // The generator receives what the document lists: the path code, the world facts, the parameters and red zones,
 // the data of the year's domain, and the rules. It picks effects from the fixed table; it never sets a number.
 // Whatever comes back is checked. If it does not pass, the hand-written sample year is used.
+import { ownAnswerProblems } from '../engine/engine.ts';
+import { defaultConfig } from '../config.ts';
+import type { Effect, EventContent, OwnAnswer } from '../engine/types.ts';
 import { DOMAINS, database } from '../content/database.ts';
 import { yearContent as sampleYear } from '../content/index.ts';
-import { validateYear } from '../engine/validate.ts';
+import { validateEvent, validateYear } from '../engine/validate.ts';
 import { SIZES, WORLD_PARAMS } from '../engine/types.ts';
 import type { AnswerContent, ScenarioContext, TaskContent, YearContent } from '../engine/types.ts';
 import { names as N } from '../names.ts';
@@ -530,5 +533,120 @@ No real-world names and no modern words.`;
     return { prompt: errors.length ? null : prompt, name, errors };
   } catch (err) {
     return { prompt: null, name: '', errors: [(err as Error).message] };
+  }
+}
+
+// ---------- the referee: an answer in the player's own words, read into the fixed table ----------
+// The player may write anything. The model's only job is to say which parameters that answer would move, in which direction
+// and how strongly, in labels. It has no field for a number, and what it returns is checked by the engine's own rule
+// (nothing is free: an answer may not give more than it costs) before the game accepts it.
+
+const effects = { type: 'ARRAY', items: effect };
+const fx = (list: unknown, dir: 'up' | 'down'): Effect[] => (Array.isArray(list) ? list : []).map((e: any) => ({ param: e?.param, dir, size: e?.size }));
+/**
+ * Makes a reading fair without asking again: the clerk may be generous, the rule is not.
+ * What the answer helps is shrunk, largest first, until it no longer outweighs what it costs. An answer with no cost
+ * at all gets the plainest one, a little of the orbs it takes to carry anything out. What the player asked for stays; only its size gives way.
+ */
+function makeFair(own: OwnAnswer): OwnAnswer {
+  const W = { small: 1, medium: 2, large: 3 } as const, DOWN = { large: 'medium', medium: 'small' } as const;
+  const seen = new Set<string>();
+  let effects = own.effects.filter((e) => (WORLD_PARAMS as readonly string[]).includes(e.param) && (SIZES as readonly string[]).includes(e.size) && !seen.has(e.param) && !!seen.add(e.param)).slice(0, defaultConfig.ownAnswer.maxEffects);
+  if (!effects.some((e) => e.dir === 'down')) effects = [{ param: effects.some((e) => e.param === 'orbs') ? 'people' : 'orbs', dir: 'down', size: 'small' } as Effect, ...effects].slice(0, defaultConfig.ownAnswer.maxEffects);
+  const sum = (dir: string) => effects.filter((e) => e.dir === dir).reduce((n, e) => n + W[e.size], 0);
+  const extra = () => (own.progress === 'adds' ? 1 : 0) - (own.progress === 'takes' ? 1 : 0);
+  for (let guard = 0; guard < 12 && sum('up') + extra() > sum('down'); guard++) {
+    const big = effects.filter((e) => e.dir === 'up').sort((a, b) => W[b.size] - W[a.size])[0];
+    if (!big) break; // only the progress is left: it stands, the cost carries it
+    if (big.size === 'small') effects = effects.filter((e) => e !== big);
+    else big.size = DOWN[big.size];
+  }
+  // a lone "adds" against a small cost is even (1 against 1); against no room at all the cost grows one step
+  if (sum('up') + extra() > sum('down')) { const c = effects.find((e) => e.dir === 'down' && e.size !== 'large'); if (c) c.size = c.size === 'small' ? 'medium' : 'large'; }
+  return { ...own, effects };
+}
+export interface ReadingRequest {
+  letter: { from: string; title: string; text: string };
+  given: { label: string; does: string[] }[]; // the two written answers and what each does, as a measure
+  words: string; // what the player wrote
+  forTrouble: boolean; // the letter is one piece of a larger trouble of the year
+  state: string[];
+  story?: string[];
+}
+export async function generateReading(req: ReadingRequest): Promise<{ own: OwnAnswer | null; refusal: string; errors: string[] }> {
+  const words = String(req.words ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  if (words.length < 4) return { own: null, refusal: 'There is nothing written on the page.', errors: ['empty'] };
+  const system = `${SYSTEM.split('HOW A YEAR IS BUILT')[0]}
+YOUR TASK NOW
+A ${N.inhabitant} wrote a letter to the outsider. Two answers were offered, and you are told what each of them does. The outsider wrote an answer of their own instead. You are the Council's clerk: you say, soberly, what that answer would do in ${N.world}. You do not decide whether it is wise.
+
+Read the outsider's words as a ruler's order and return:
+- "label": the order said short and plain, as one action, at most fourteen words, in the outsider's sense. No judgement.
+- "costs": what it lowers, and "helps": what it raises. Each is a list of a parameter (${WORLD_PARAMS.join(', ')}) and a size (small, medium, large). At most three entries in all, each parameter once.
+- Measure against the two offered answers: an order of the same weight gets the same sizes. Use large only for something that changes a ${N.zone} for years.
+- NOTHING IS FREE. Every order costs something real: orbs, land, trust, the goodwill of a ${N.zone}, or leaning on ${N.rivals.ameron} or ${N.rivals.qinara}. If the outsider names no cost, you name the one that honestly follows. What it helps may never weigh more than what it costs (small 1, medium 2, large 3).
+- An order that only wishes ("make everyone happy", "fix it") or asks for something impossible gets the cost of trying and little or no help.
+${req.forTrouble ? '- "progress": this letter is one piece of a larger trouble. "adds" if the order goes at the root of that trouble (this counts as help of weight 1), "takes" if it makes the trouble worse (this counts as a cost of weight 1), otherwise "leaves".' : '- "progress": always "leaves".'}
+- "refusal": leave empty, unless the words are no answer to this letter at all (empty talk, an insult, something outside this world, an order to harm people for sport). Then write one short sentence, as the clerk, saying the Council cannot act on it, and leave the lists empty.
+Never write a number. Never use a real-world name.`;
+  const schema = { type: 'OBJECT', required: ['label', 'costs', 'helps', 'progress', 'refusal'], properties: { label: str, costs: effects, helps: effects, progress: { type: 'STRING', enum: ['adds', 'leaves', 'takes'] }, refusal: str } };
+  let last: string[] = [];
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const { json } = await askJson(system, JSON.stringify({ ...req, words, ...(last.length ? { yourLastReadingWasRejectedBecause: last } : {}) }, null, 1), schema, 12000);
+      const refusal = String(json?.refusal ?? '').trim();
+      if (refusal && !(json?.costs ?? []).length && !(json?.helps ?? []).length) return { own: null, refusal: realNames(refusal).length ? 'The Council cannot act on this.' : refusal.slice(0, 200), errors: [] };
+      const own = makeFair({ label: String(json?.label ?? '').trim().slice(0, 140), effects: [...fx(json?.costs, 'down'), ...fx(json?.helps, 'up')], progress: req.forTrouble ? json?.progress : undefined });
+      last = [...ownAnswerProblems(defaultConfig, own, req.forTrouble), ...realNames(own.label).map((r) => `real-world word: ${r}`), ...modernWords(own.label).map((r) => `modern word: ${r}`)];
+      if (!last.length) return { own, refusal: '', errors: [] };
+    } catch (err) {
+      last = [(err as Error).message];
+    }
+  }
+  return { own: null, refusal: 'The clerk cannot make an order of this that the Council could carry out. Say it more plainly, or choose one of the two answers.', errors: last };
+}
+
+// ---------- a consequence: written when the answer is given, arriving seasons later ----------
+export interface ConsequenceRequest {
+  letter: { from: string; title: string; text: string };
+  answer: string;
+  when: string; // when it was decided, in words
+  writers: string[]; // who may bring the news later
+  state: string[];
+  story?: string[];
+}
+export async function generateConsequence(req: ConsequenceRequest): Promise<{ event: EventContent | null; after: number; errors: string[] }> {
+  const system = `${SYSTEM.split('HOW A YEAR IS BUILT')[0]}
+${SYSTEM.slice(SYSTEM.indexOf('VOICE'), SYSTEM.indexOf('CONSISTENCY'))}
+YOUR TASK NOW
+The outsider has just answered a letter. Every decision seems sensible on the day; the bill arrives later. Write what THIS decision brings back some seasons from now: something that grew out of it and that nobody thought of on the day. It must follow from the decision itself (who gained, who was passed over, what was built, what was left), not from bad luck.
+- "after": how many seasons from now it arrives: 2, 3 or 4.
+- "title": what has happened, at most eight words. "text": two sentences that say what happened and make plain that it grew out of the earlier decision.
+- "from": who brings it, one of "writers", with their role. "letterTitle": at most seven words. "letter": what they write to the outsider, first person, two to four sentences, naming the earlier decision in their own words.
+- "a" and "b": two answers a wise person could choose between, each at most fourteen words, each with what it "costs" (a parameter and a size). Neither is the right one. Different parameters.
+- "ignored": what it costs if the outsider does not answer at all: two entries, heavier than either answer.
+Parameters: ${WORLD_PARAMS.join(', ')}. Sizes: small, medium, large. Never write a number. No real-world names, no modern words.`;
+  const cost = { type: 'OBJECT', required: ['label', 'costs'], properties: { label: str, costs: effect } };
+  const schema = { type: 'OBJECT', required: ['after', 'title', 'text', 'from', 'letterTitle', 'letter', 'a', 'b', 'ignored'], properties: { after: { type: 'STRING', enum: ['2', '3', '4'] }, title: str, text: str, from: str, letterTitle: str, letter: str, a: cost, b: cost, ignored: effects } };
+  try {
+    const { json } = await askJson(system, JSON.stringify(req, null, 1), schema, 15000);
+    const one = (x: any): Effect[] => fx([x?.costs], 'down');
+    const event: EventContent = {
+      id: 'seed', title: String(json?.title ?? '').trim(), text: String(json?.text ?? '').trim(), cause: `${req.when}, to ${req.letter.from.split(',')[0]}: “${req.answer}”`,
+      ignored: fx(json?.ignored, 'down').slice(0, 2), ignoredText: 'No answer came, and it ran its course.',
+      task: { id: 'seed-letter', from: String(json?.from ?? '').trim(), title: String(json?.letterTitle ?? '').trim(), text: String(json?.letter ?? '').trim(),
+        answers: [{ id: 'a', label: String(json?.a?.label ?? '').trim(), effects: one(json?.a) }, { id: 'b', label: String(json?.b?.label ?? '').trim(), effects: one(json?.b) }] },
+    };
+    const said = { title: event.title, text: event.text, letter: event.task.text, a: event.task.answers[0].label, b: event.task.answers[1].label, t: event.task.title };
+    const errors = [
+      ...validateEvent(event),
+      ...(event.text.length < 30 || event.task.text.length < 40 || !event.task.answers.every((x) => x.label.length > 3 && x.effects.length === 1) ? ['incomplete'] : []),
+      ...(!req.writers.some((w) => event.task.from!.startsWith(w.split(',')[0])) ? ['the writer is not one of the people offered'] : []),
+      ...realNames(said).map((r) => `real-world word: ${r}`), ...modernWords(said).map((r) => `modern word: ${r}`),
+      ...(/\b(parameters?|path code|turning points?|main tasks?|side quests?|red zones?|the player)\b/i.test(strings(said).join(' ')) ? ['game words'] : []),
+    ];
+    return errors.length ? { event: null, after: 0, errors } : { event, after: Number(json?.after) || 3, errors: [] };
+  } catch (err) {
+    return { event: null, after: 0, errors: [(err as Error).message] };
   }
 }

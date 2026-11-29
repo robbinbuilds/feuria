@@ -157,7 +157,7 @@ function describe(e: GameEvent, s: GameState): string | null {
     case 'turnedAway': return e.cost ? `They pack their things and leave for ${names.rivals.ameron}.` : 'The idea was reckless. Nothing is lost by saying no.';
     case 'mainRevealed': return `<b>You now see the larger problem</b> behind these letters: ${esc(c.mainTasks[e.index].title)}.`;
     case 'mainResolved': { const m = c.mainTasks[e.index]; return `<b>${esc(m.title)}: ${e.success ? 'it turned out well' : 'it went wrong'}.</b> ${esc((e.success ? m.succeeded : m.failed) ?? '')} <span class="muted">(${e.progress} in its favour, ${e.line} needed)</span>`; }
-    case 'eventHappened': case 'eventIgnored': case 'twist': return null;
+    case 'eventHappened': case 'eventIgnored': case 'twist': case 'planted': return null;
     case 'crisisStarted': { const cr = c.crises[`${e.param}:${e.side}`]; return `<b class="down">Crisis: ${esc(cr.title)}.</b> ${esc(cr.text)} Answer its letters before the end of ${when(e.deadline)}, or ${names.world} is lost.`; }
     case 'crisisCompleted': return `<b class="up">The crisis is over.</b> ${P[e.param]} is back in balance.`;
     case 'turningPoint': return `<b>${RESULT[e.label][0]}.</b> ${RESULT[e.label][1]} ${P.orbs} and ${P.independence} will slip ${e.choice === 'B' ? 'more slowly' : 'faster'} from now on.`;
@@ -173,6 +173,7 @@ function titleOf(s: GameState, a: Action): string {
     case 'back': return `You backed ${s.ambitions.find((x) => x.id === a.ambitionId)!.content.person.split(',')[0]}`;
     case 'turnAway': return `You turned ${s.ambitions.find((x) => x.id === a.ambitionId)!.content.person.split(',')[0]} away`;
     case 'turningPoint': { const tp = s.content!.turningPoint; return `You chose: “${a.choice === 'bold' ? tp.bold.label : tp.safe.find((v) => v.id === a.choice)!.label}”`; }
+    case 'ownAnswer': case 'plant': return '';
     case 'endQuarter': return `${SEASON[s.quarter]} is over`;
     case 'beginYear': return '';
   }

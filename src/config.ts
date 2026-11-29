@@ -83,6 +83,12 @@ export const defaultConfig: Config = {
   // Nothing goes exactly as planned: this share of answers turns out one size step better or worse.
   twist: { chance: 0.25, luckyShare: 0.45 },
 
+  // An answer in the player's own words: read by a referee into the fixed table, then checked here.
+  ownAnswer: { maxEffects: 3 },
+
+  // Consequences: an answer can leave something behind that arrives as an urgent letter some seasons later.
+  seeds: { maxWaiting: 2, minAfter: 2, maxAfter: 4 },
+
   // Within this distance of a red zone a parameter is "close to the red": the world shows it and trouble is drawn to it.
   warning: { margin: 12 }, // wider: the map shows the in-between state earlier
 

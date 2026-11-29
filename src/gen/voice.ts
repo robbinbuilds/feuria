@@ -8,13 +8,30 @@ import { join } from 'node:path';
 
 const URL_ = 'https://api.gradium.ai/api/speech/tts';
 const DIR = join(import.meta.dirname, '../../voice-cache');
-// "Warren": described by Gradium as low and chest-deep, holding its shape over long paragraphs. One narrator for the whole game.
-const VOICE = process.env.GRADIUM_VOICE ?? '2rvLkgYrTjtRKncj';
+// One narrator for the whole game: the voice Robbin chose. Another can be tried with GRADIUM_VOICE in the environment.
+const VOICE = process.env.GRADIUM_VOICE ?? 'WZnkNRg670mFcD18';
 const LIMIT = { briefing: 2600, headline: 180 } as const;
 export type VoiceKind = keyof typeof LIMIT;
 
+// How the narrator is told to say things. What is shown on screen never changes: only what is sent to be spoken.
+//  - Names the voice gets wrong are spelled the way they sound. "Feuria" has the "eu" of Europe: FYOOR-ya.
+//  - A pause where a storyteller would take one: between paragraphs, after a turn in the story, before the last question.
+const SAY: [RegExp, string][] = [[/\bFeurians\b/g, 'Fyooryans'], [/\bFeurian\b/g, 'Fyooryan'], [/\bFeuria\b/g, 'Fyoorya'], [/\bterrazones\b/g, 'terra-zones'], [/\bterrazone\b/g, 'terra-zone']];
+const pause = (s: number) => ` <break time="${s.toFixed(1)}s" /> `;
+const SCRIPT = 'v3'; // raise this when the way of telling changes, so old recordings are not reused
+function script(text: string, kind: VoiceKind): string {
+  let t = text;
+  for (const [from, to] of SAY) t = t.replace(from, to);
+  if (kind === 'briefing') {
+    t = t.replace(/\n\s*\n/g, pause(1.1)) // between paragraphs
+      .replace(/\. (But |We did not\.|For centuries)/g, `.${pause(0.6)}$1`) // a turn in the story
+      .replace(/: /g, `:${pause(0.4)}`)
+      .replace(/(Will you help us\?)/, `${pause(0.9)}$1`);
+  }
+  return t.replace(/[ \t]+/g, ' ').replace(/\n/g, ' ').trim();
+}
 export const hasVoiceKey = (): boolean => !!process.env.GRADIUM_API_KEY;
-const fileOf = (text: string, kind: VoiceKind) => join(DIR, `${kind}-${createHash('sha1').update(`${VOICE}|${kind}|${text}`).digest('hex').slice(0, 16)}.wav`);
+const fileOf = (text: string, kind: VoiceKind) => join(DIR, `${kind}-${createHash('sha1').update(`${VOICE}|${SCRIPT}|${kind}|${text}`).digest('hex').slice(0, 16)}.wav`);
 
 /** 16-bit mono samples with the 44-byte header that makes them a WAV file any browser plays. */
 function wav(pcm: Buffer, rate: number): Buffer {
@@ -26,7 +43,7 @@ function wav(pcm: Buffer, rate: number): Buffer {
 const pending = new Map<string, Promise<Buffer>>();
 /** The words as a WAV recording: from the cache, or spoken once and then kept. */
 export async function speak(text: string, kind: VoiceKind): Promise<{ audio: Buffer; cached: boolean }> {
-  const words = text.replace(/\s+/g, ' ').trim();
+  const words = text.replace(/[ \t]+/g, ' ').trim(); // line breaks are kept: a blank line is a pause
   if (!words) throw new Error('nothing to say');
   if (words.length > LIMIT[kind]) throw new Error(`too long for a ${kind}: ${words.length} characters`);
   const file = fileOf(words, kind);
@@ -39,8 +56,9 @@ export async function speak(text: string, kind: VoiceKind): Promise<{ audio: Buf
       const res = await fetch(URL_, {
         method: 'POST',
         headers: { 'x-api-key': key, 'Content-Type': 'application/json' },
-        // a storyteller: a little slower than the default, and steady. A headline is read plainly.
-        body: JSON.stringify({ text: words, voice_id: VOICE, output_format: 'pcm_24000', only_audio: true, json_config: { temp: 0.6, padding_bonus: kind === 'briefing' ? 0.8 : 0.3 } }),
+        // a storyteller: unhurried, and with more life in the voice than the default (a higher temperature lets the delivery vary).
+        // A headline is called out like a crier would.
+        body: JSON.stringify({ text: script(words, kind), voice_id: VOICE, output_format: 'pcm_24000', only_audio: true, json_config: { temp: kind === 'briefing' ? 1.05 : 0.95, padding_bonus: kind === 'briefing' ? 1.0 : 0.4 } }),
         signal: AbortSignal.timeout(90_000),
       });
       if (!res.ok) throw new Error(`Gradium answered HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);

@@ -33,6 +33,14 @@ let paperNote = '';
 let gameId = '';
 let rowSeq = 0;
 let endingShare = '';
+let endingCompare = '';
+// An answer in the player's own words: what is being typed, whether the clerk is reading it, and what the clerk said if it was refused.
+let ownDraft = '';
+let ownBusy = false;
+let ownRefusal = '';
+let ownFocus = false;
+// Consequences written by the generator that could not be planted yet (the year had ended): tried again at the next step.
+let plantQueue: { event: E.EventContent; after: number }[] = [];
 // What happened in each year, in words: the last edition of the paper is written from it.
 let chronicle: { year: number; troubles: string[]; decision: string; result: string }[] = [];
 const chapter = (year: number) => chronicle.find((c) => c.year === year) ?? chronicle[chronicle.push({ year, troubles: [], decision: '', result: '' }) - 1];
@@ -208,9 +216,10 @@ function describe(e: GameEvent, s: GameState): string | null {
     case 'turnedAway': return e.cost ? `They pack their things and leave for ${names.rivals.ameron}.` : 'The idea was reckless. Nothing is lost by saying no.';
     case 'mainRevealed': return `<b>You now see the larger problem</b> behind these letters: ${esc(c.mainTasks[e.index].title)}.`;
     case 'mainResolved': { const m = c.mainTasks[e.index]; return `<b>${esc(m.title)}: ${e.success ? 'it turned out well' : 'it went wrong'}.</b> ${esc((e.success ? m.succeeded : m.failed) ?? '')} <span class="muted">(${e.progress} in its favour, ${e.line} needed)</span>`; }
-    case 'eventHappened': { const x = c.events?.find((k) => k.id === e.eventId); return !x ? null : x.opportunity ? `<b class="up">A chance: ${esc(x.title)}.</b> ${esc(x.text)} It comes because ${names.world} dares. It will not be offered twice.` : `<b class="warnc">Word has come: ${esc(x.title)}.</b> ${esc(x.text)} An urgent letter is waiting. It will not wait beyond this season.`; }
-    case 'eventIgnored': { const x = c.events?.find((k) => k.id === e.eventId); return !x ? null : `<b class="${x.opportunity ? 'muted' : 'down'}">${esc(x.title)}: nobody answered.</b> ${esc(x.ignoredText ?? '')}`; }
+    case 'eventHappened': { const x = E.eventById(s, e.eventId); return !x ? null : x.cause ? `<b class="warnc">What you decided comes back: ${esc(x.title)}.</b> ${esc(x.text)} <span class="muted">It follows from this: ${esc(x.cause)}</span>` : x.opportunity ? `<b class="up">A chance: ${esc(x.title)}.</b> ${esc(x.text)} It comes because ${names.world} dares. It will not be offered twice.` : `<b class="warnc">Word has come: ${esc(x.title)}.</b> ${esc(x.text)} An urgent letter is waiting. It will not wait beyond this season.`; }
+    case 'eventIgnored': { const x = E.eventById(s, e.eventId); return !x ? null : `<b class="${x.opportunity ? 'muted' : 'down'}">${esc(x.title)}: nobody answered.</b> ${esc(x.ignoredText ?? '')}`; }
     case 'twist': return null; // told with the story of the answer
+    case 'planted': return null; // not told: it arrives when it arrives
     case 'crisisStarted': { const cr = c.crises[`${e.param}:${e.side}`]; return `<b class="down">Crisis: ${esc(cr.title)}.</b> ${esc(cr.text)} Answer its letters before the end of ${when(e.deadline)}, or ${names.world} is lost.`; }
     case 'crisisCompleted': return `<b class="up">The crisis is over.</b> ${P[e.param]} is back in balance.`;
     case 'turningPoint': return `<b>${RESULT[e.label][0]}.</b> ${RESULT[e.label][1]} ${P.orbs} and ${P.independence} will slip ${e.choice === 'B' ? 'more slowly' : 'faster'} from now on.`;
@@ -221,7 +230,8 @@ function describe(e: GameEvent, s: GameState): string | null {
 
 function titleOf(s: GameState, a: Action): string {
   switch (a.type) {
-    case 'answer': { const t = s.tasks.find((x) => x.id === a.taskId)!; return `You answered ${t.content.from?.split(',')[0] ?? 'them'}`; }
+    case 'answer': case 'ownAnswer': { const t = s.tasks.find((x) => x.id === a.taskId)!; return `You answered ${t.content.from?.split(',')[0] ?? 'them'}${a.type === 'ownAnswer' ? ' in your own words' : ''}`; }
+    case 'plant': return '';
     case 'askAround': { const am = s.ambitions.find((x) => x.id === a.ambitionId)!; return `You asked around about ${am.content.person.split(',')[0]}`; }
     case 'back': return `You backed ${s.ambitions.find((x) => x.id === a.ambitionId)!.content.person.split(',')[0]}`;
     case 'turnAway': return `You turned ${s.ambitions.find((x) => x.id === a.ambitionId)!.content.person.split(',')[0]} away`;
@@ -231,6 +241,42 @@ function titleOf(s: GameState, a: Action): string {
   }
 }
 
+/** Plants the consequences that are waiting, on the state as it is now. One that does not fit (too many waiting, the game over) is dropped. */
+function tryPlant(on: GameState): void {
+  if (!plantQueue.length || on.phase !== 'quarter') return;
+  const queue = plantQueue; plantQueue = [];
+  let s = on;
+  for (const p of queue) {
+    try {
+      const action: Action = { type: 'plant', event: p.event, after: p.after };
+      const r = E.apply(s, action);
+      const rows = rowsFor({ game_id: gameId, source: 'play', style: 'human', content: 'generated' }, rowSeq, s, action, r.state, r.events);
+      rowSeq += rows.length;
+      if (rows.length) fetch('/api/log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rows }) }).catch(() => {});
+      s = r.state;
+    } catch { /* it did not fit: it is let go */ }
+  }
+  if (s !== on && on === state) state = s;
+}
+/** Sends the player's own words to the clerk; if they can be read as an order, the answer is given. */
+function submitOwn(): void {
+  const t = currentTask();
+  const words = ownDraft.trim();
+  if (!t || ownBusy || words.length < 4) return;
+  ownBusy = true; ownRefusal = ''; render();
+  const does = (a: E.AnswerContent) => E.effectiveEffects(t, a).map((e) => `${P[e.param]} ${e.dir === 'up' ? 'rises' : 'falls'} ${e.size === 'large' ? 'sharply' : e.size === 'medium' ? 'clearly' : 'a little'}`);
+  fetch('/api/reading', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    letter: { from: t.content.from ?? `a ${names.inhabitant}`, title: t.content.title, text: t.content.text }, given: t.content.answers.map((a) => ({ label: a.label, does: does(a) })),
+    words, forTrouble: t.source.kind === 'main', state: worldInWords().filter((w) => !w.endsWith('in balance.')), story: storyLines(),
+  }) }).then((r) => r.json()).then((g) => {
+    ownBusy = false;
+    const still = E.openTasks(state).find((x) => x.id === t.id);
+    if (!still) return render();
+    if (!g.own) { ownRefusal = g.refusal || 'The clerk could not read an order in this.'; return render(); }
+    ownDraft = ''; ownFocus = false;
+    dispatch({ type: 'ownAnswer', taskId: t.id, own: g.own });
+  }).catch(() => { ownBusy = false; ownRefusal = 'The clerk did not answer. Choose one of the two answers, or try again.'; render(); });
+}
 function dispatch(action: Action): void {
   let res;
   try { res = E.apply(state, action); } catch (err) { last = { title: 'That is not possible', lines: [esc((err as Error).message)] }; return render(); }
@@ -243,21 +289,23 @@ function dispatch(action: Action): void {
     const a = res.state.ambitions.find((x) => x.id === action.ambitionId)!;
     lines.push(esc((a.reckless ? a.content.ifReckless : a.content.ifSound) ?? (a.reckless ? 'They say the idea is reckless.' : 'They say the idea is sound.')));
   }
-  if (action.type === 'answer') {
-    const t = state.tasks.find((x) => x.id === action.taskId)!;
-    const given = t.content.answers.find((x) => x.id === action.answer)!;
+  const answered = action.type === 'answer' || action.type === 'ownAnswer' ? action : null;
+  const answerOf = (t: TaskState) => (action.type === 'ownAnswer' ? { id: 'own', label: action.own.label, progress: action.own.progress } : t.content.answers.find((x) => action.type === 'answer' && x.id === action.answer)!);
+  if (answered) {
+    const t = state.tasks.find((x) => x.id === answered.taskId)!;
+    const given = answerOf(t);
     lines.push(`<em>“${esc(given.label)}”</em>`);
     const note = progressNote(t, given.progress);
     if (note) lines.push(note);
   }
   const context = state.content ? state : res.state;
-  if (action.type === 'answer') { const t = state.tasks.find((x) => x.id === action.taskId)!; seasonFacts.push({ rank: 1, headline: t.content.title, text: `${t.content.from ?? 'A Feurian'} wrote to the outsider about "${t.content.title}": "${t.content.text}" The outsider answered: "${t.content.answers.find((x) => x.id === action.answer)!.label}" (and did not choose: "${t.content.answers.find((x) => x.id !== action.answer)!.label}").` }); }
+  if (answered) { const t = state.tasks.find((x) => x.id === answered.taskId)!; seasonFacts.push({ rank: 1, headline: t.content.title, text: `${t.content.from ?? 'A Feurian'} wrote to the outsider about "${t.content.title}": "${t.content.text}" The outsider answered${action.type === 'ownAnswer' ? ', in their own words' : ''}: "${answerOf(t).label}" (and did not choose: ${t.content.answers.filter((x) => !(action.type === 'answer' && x.id === action.answer)).map((x) => `"${x.label}"`).join(' or ')}).` }); }
   if (action.type === 'askAround') { const a = res.state.ambitions.find((x) => x.id === action.ambitionId)!; storyLog.push({ when: `Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}`, fact: { text: `${a.content.person} came with a bold idea: "${a.content.idea}" The outsider asked around first, and heard it was ${a.reckless ? 'reckless' : 'sound'}.` } }); }
   for (const e of res.events) {
     const cc = context.content!;
     if (e.type === 'mainResolved') { const m = cc.mainTasks[e.index]; const told = (e.success ? m.succeeded : m.failed) ?? ''; seasonFacts.push({ rank: 5, headline: firstSentence(told) || m.title, text: `${m.title}: ${e.success ? 'it turned out well' : 'it went wrong'}. ${told}` }); }
-    if (e.type === 'eventHappened') { const x = cc.events?.find((k) => k.id === e.eventId); if (x) seasonFacts.push({ rank: 4, headline: x.title, text: `It happened this season: ${x.title}. ${x.text}` }); }
-    if (e.type === 'eventIgnored') { const x = cc.events?.find((k) => k.id === e.eventId); if (x) seasonFacts.push({ rank: 4, headline: x.title, text: `${x.title}. The Council gave no answer. ${x.ignoredText ?? ''}` }); }
+    if (e.type === 'eventHappened') { const x = E.eventById(context, e.eventId); if (x) seasonFacts.push({ rank: 4, headline: x.title, text: `It happened this season: ${x.title}. ${x.text}` }); }
+    if (e.type === 'eventIgnored') { const x = E.eventById(context, e.eventId); if (x) seasonFacts.push({ rank: 4, headline: x.title, text: `${x.title}. The Council gave no answer. ${x.ignoredText ?? ''}` }); }
     if (e.type === 'crisisStarted') { const cr = cc.crises[`${e.param}:${e.side}`]; seasonFacts.push({ rank: 4, headline: cr.title, text: `A crisis has begun: ${cr.title}. ${cr.text}` }); }
     if (e.type === 'crisisCompleted') seasonFacts.push({ rank: 3, headline: 'A crisis passes', text: `A crisis was answered in time. ${plain(describe(e, context) ?? '')}` });
     if (e.type === 'backed') { const who = state.ambitions.find((x) => x.id === e.ambitionId)!.content.person; seasonFacts.push({ rank: 3, headline: e.outcome === 'success' ? `${who.split(',')[0]}'s idea works` : e.outcome === 'failed' ? `${who.split(',')[0]}'s idea comes to nothing` : `${who.split(',')[0]}'s idea does damage`, text: `The outsider backed ${who}. ${plain(describe(e, context) ?? '')}` }); }
@@ -311,6 +359,18 @@ function dispatch(action: Action): void {
         const total = all.reduce((n, r) => n + Number(r.total), 0), same = Number(all.find((r) => r.outcome === mine)?.total ?? 0);
         if (total >= 20) { endingShare = `Of ${total.toLocaleString('en')} games on record, ${Math.round((100 * same) / total)} in 100 ended this way.`; render(); }
       }).catch(() => {});
+      // how rare this path is, and where this Feuria stands among all the others
+      const ref = e.kind === 'final' ? e.pathCode : `${e.param}:${e.side}`;
+      fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'end', ref, values: res.state.params }) }).then((r) => r.json()).then((g) => {
+        const rar = g.rarity?.rows?.[0], st = g.standing?.rows?.[0];
+        const parts: string[] = [];
+        if (rar && Number(rar.total) >= 20 && e.kind === 'final') { const n = Number(rar.same); parts.push(n === 0 ? `No game on record took your path (${ref}) before.` : `Your path (${ref}) was taken by ${n.toLocaleString('en')} of ${Number(rar.total).toLocaleString('en')} games: 1 in ${Math.max(1, Math.round(Number(rar.total) / n)).toLocaleString('en')}.`); }
+        if (st && Number(st.total) >= 20) {
+          const ranked = (['roots', 'orbs', 'aether', 'unity', 'people', 'independence', 'ambio'] as Param[]).map((p) => [p, Number(st[`below_${p}`])] as [Param, number]).sort((x, y) => Math.abs(y[1] - 50) - Math.abs(x[1] - 50)).slice(0, 2);
+          parts.push(ranked.map(([p, below]) => (below >= 50 ? `more ${P[p]} than ${below} in 100 games` : `less ${P[p]} than ${100 - below} in 100 games`)).join(', and ').replace(/^/, `Your ${names.world} ended with `) + '.');
+        }
+        if (parts.length) { endingCompare = parts.join(' '); render(); }
+      }).catch(() => {});
     }
   }
   const decided = res.events.find((e) => e.type === 'turningPoint');
@@ -320,15 +380,32 @@ function dispatch(action: Action): void {
     fetch('/api/monument', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision: tp.title, text: tp.text, chosen: opt.label, chosenText: opt.text, result: RESULT[decided.label].join('. ') }) })
       .then((r) => r.json()).then((g) => { if (g.svg && !monuments.some((m) => m.year === year)) { monuments.push({ year, svg: g.svg, name: g.name || 'A new landmark' }); chapter(year).result += ` It left ${names.world} with ${g.name || 'a new landmark'}.`; render(); } }).catch(() => {});
   }
-  if (action.type === 'answer' && last) {
-    const t = state.tasks.find((x) => x.id === action.taskId)!;
+  tryPlant(res.state);
+  if (answered && !useSamples) {
+    // Every decision seems sensible on the day; the bill arrives later. Now and then an answer leaves something behind.
+    const t = state.tasks.find((x) => x.id === answered.taskId)!;
+    const waiting = res.state.seeds.filter((x) => x.status === 'waiting').length + plantQueue.length;
+    const seasonsLeft = 16 - ((state.year - 1) * 4 + state.quarter);
+    if (t.source.kind !== 'crisis' && waiting < config.seeds.maxWaiting && seasonsLeft > config.seeds.minAfter + 1 && Math.random() < (action.type === 'ownAnswer' ? 0.9 : 0.5)) {
+      const ambitious = new Set([...state.ambitions.map((a) => a.content.person.split(',')[0])]);
+      const writers = [...new Set(state.tasks.map((x) => x.content.from ?? '').filter((f) => f && !ambitious.has(f.split(',')[0])))].slice(0, 10);
+      const game = gameId;
+      fetch('/api/consequence', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        letter: { from: t.content.from ?? `a ${names.inhabitant}`, title: t.content.title, text: t.content.text }, answer: answerOf(t).label,
+        when: `Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}`, writers, state: worldInWords().filter((w) => !w.endsWith('in balance.')), story: storyLines(),
+      }) }).then((r) => r.json()).then((g) => { if (g.event && game === gameId) { plantQueue.push({ event: g.event, after: g.after }); tryPlant(state); } }).catch(() => {});
+    }
+  }
+  if (answered && last) {
+    const t = state.tasks.find((x) => x.id === answered.taskId)!;
     const tw = res.events.find((e) => e.type === 'twist');
     const twist = tw?.type === 'twist' ? tw.kind : null;
     const moved = res.events.filter((e) => e.type === 'param' && e.reason === 'answer') as Extract<GameEvent, { type: 'param' }>[];
     const amount = (d: number) => (Math.abs(d) >= config.effectSizes.large ? 'sharply' : Math.abs(d) >= config.effectSizes.medium ? 'clearly' : 'a little');
     const MEANS: Record<string, string> = { roots: 'the land and its nature', orbs: 'the orbs in the chests (prosperity)', aether: `${names.world}'s own aether craft`, unity: `how well the ${names.zones} hold together`, people: `how ${names.inhabitants} feel about their lives`, independence: `how little ${names.world} leans on ${names.rivals.ameron} and ${names.rivals.qinara}` };
-    const chosen = t.content.answers.find((x) => x.id === action.answer)!;
-    const other = t.content.answers.find((x) => x.id !== action.answer)!;
+    const chosen = answerOf(t);
+    const other = { label: t.content.answers.filter((x) => !(action.type === 'answer' && x.id === action.answer)).map((x) => x.label).join(' / ') };
+    const mine = action.type === 'answer' ? action.answer : 'own';
     const plainStory = twist === 'lucky' ? 'It went better than anyone had reckoned.' : twist === 'setback' ? 'It did not go as planned, and it cost more than anyone had reckoned.' : '';
     if (twist) last.twist = twist;
     {
@@ -336,8 +413,8 @@ function dispatch(action: Action): void {
       const forLast = last, ref = `${t.source.kind}:${t.content.id}`;
       fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'choice', ref }) }).then((r) => r.json()).then((g) => {
         const all = (g.rows ?? []) as { choice: string; total: string | number }[];
-        const total = all.reduce((n, r) => n + Number(r.total), 0), same = Number(all.find((r) => r.choice === action.answer)?.total ?? 0);
-        if (total >= 10) { forLast.others = `Of ${total.toLocaleString('en')} earlier answers to this letter, ${Math.round((100 * same) / total)} in 100 chose the same.`; if (last === forLast) render(); }
+        const total = all.reduce((n, r) => n + Number(r.total), 0), same = Number(all.find((r) => r.choice === mine)?.total ?? 0);
+        if (total >= 10) { forLast.others = mine === 'own' ? `Of ${total.toLocaleString('en')} earlier answers to this letter, ${Math.round((100 * same) / total)} in 100 were written in the outsider's own words, like yours.` : `Of ${total.toLocaleString('en')} earlier answers to this letter, ${Math.round((100 * same) / total)} in 100 chose the same.`; if (last === forLast) render(); }
       }).catch(() => {});
     }
     const fact = seasonFacts[seasonFacts.length - 1];
@@ -380,7 +457,7 @@ function playFor(action: Action, events: GameEvent[], was: GameState, now: GameS
   if (ended) return ended.ending.kind === 'lost' ? sfx.lost() : sfx.ending();
   const twisted = has('twist');
   if (twisted) setTimeout(() => (twisted.kind === 'lucky' ? sfx.good() : sfx.missed()), 150);
-  if (action.type === 'answer') { sfx.stamp(); if (events.some((e) => e.type === 'param' && e.param === 'orbs')) sfx.coin(0.12); }
+  if (action.type === 'answer' || action.type === 'ownAnswer') { sfx.stamp(); if (events.some((e) => e.type === 'param' && e.param === 'orbs')) sfx.coin(0.12); }
   if (action.type === 'askAround') sfx.ask();
   const backed = has('backed');
   if (backed) { sfx.coin(0); setTimeout(() => (backed.outcome === 'success' ? sfx.success() : backed.outcome === 'failed' ? sfx.fail() : sfx.reckless()), 260); }
@@ -391,7 +468,7 @@ function playFor(action: Action, events: GameEvent[], was: GameState, now: GameS
   if (has('crisisStarted')) { sfx.alarm(); shake(); }
   else if (action.type === 'endQuarter' && now.crises.some((c) => c.status === 'active')) sfx.dread();
   const happened = has('eventHappened');
-  if (happened) (now.content?.events?.find((e) => e.id === happened.eventId)?.opportunity ? sfx.chance() : sfx.knock());
+  if (happened) (E.eventById(now, happened.eventId)?.opportunity ? sfx.chance() : sfx.knock());
   const tw = E.tide(was), tn = E.tide(now);
   if (was.year === now.year && tn.orbs < tw.orbs) setTimeout(() => sfx.tide(), 500);
   if (has('eventIgnored')) sfx.missed();
@@ -459,7 +536,7 @@ function rewriteLetters(): void {
   for (const t of due) rewriting.add(t.id);
   const about = (t: TaskState) => t.source.kind === 'main' ? c.mainTasks[t.source.index].title
     : t.source.kind === 'crisis' ? (() => { const id = (t.source as { crisisId: string }).crisisId; const x = state.crises.find((k) => k.id === id); return x ? `a crisis: ${c.crises[`${x.param}:${x.side}`].title}` : 'a crisis'; })()
-    : t.source.kind === 'event' ? `something that just happened: ${c.events?.find((e) => t.source.kind === 'event' && e.id === t.source.eventId)?.title ?? ''}`
+    : t.source.kind === 'event' ? `something that just happened: ${E.eventById(state, t.source.eventId)?.title ?? ''}`
     : c.sideQuests.find((q) => t.source.kind === 'side' && q.id === t.source.questId)?.title ?? '';
   const does = (t: TaskState, i: number) => {
     const ans = t.content.answers[i];
@@ -559,7 +636,7 @@ function makeOpening(): void {
 
 function start(): void {
   state = E.createGame(config, seed);
-  gameId = `play-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; rowSeq = 0; endingShare = '';
+  gameId = `play-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; rowSeq = 0; endingShare = ''; endingCompare = ''; ownDraft = ''; ownBusy = false; ownRefusal = ''; plantQueue = [];
   editionCount = 0;
   monuments = [];
   storyLog = []; rewritten.clear();
@@ -654,7 +731,7 @@ function happenedBody(): string {
   const others = last.others ? `<p class="small muted others">${esc(last.others)}</p>` : '';
   return `${changes ? `<div class="chips">${changes}</div>` : ''}${twistLine}${story}${rest}${others}` || '<div class="muted">Nothing else changed.</div>';
 }
-const isChance = (t: TaskState) => t.source.kind === 'event' && !!state.content?.events?.find((e) => t.source.kind === 'event' && e.id === t.source.eventId)?.opportunity;
+const isChance = (t: TaskState) => t.source.kind === 'event' && !!E.eventById(state, t.source.eventId)?.opportunity;
 function belongs(t: TaskState): string {
   if (t.source.kind === 'main') return state.content!.mainTasks[t.source.index].terrazones.join(', ');
   if (t.source.kind === 'crisis') return 'Crisis';
@@ -868,7 +945,7 @@ function sceneCard(): string {
     const id = t.source.crisisId; const x = state.crises.find((k) => k.id === id);
     if (x) { art = `crisis-${x.param}-${x.side}`; cap = `Crisis: ${state.content!.crises[`${x.param}:${x.side}`].title}`; kind = 'crisis'; who = t.content.from ?? ''; back = [`state-${x.param}-${x.side}`]; }
   } else if (t?.source.kind === 'event') {
-    const id = t.source.eventId; const ev = state.content!.events?.find((e) => e.id === id);
+    const id = t.source.eventId; const ev = E.eventById(state, id);
     art = `event-${id}`; cap = ev?.title ?? ''; kind = ev?.opportunity ? 'chance' : 'event'; who = t.content.from ?? '';
     back = ev?.weak ? [`state-${ev.weak}-low`] : ['place-square'];
   }
@@ -904,7 +981,10 @@ function letterPanel(): string {
       const prog = progressNote(t, ans.progress).replace(/<[^>]+>/g, '');
       return `<div><b>${i === 0 ? 'First' : 'Second'} answer:</b> ${parts.join(' ') || '<i class="muted">no change</i>'}${prog ? ` <span class="muted">· ${esc(prog)}</span>` : ''}</div>`;
     }).join('');
-    const hints = `<div class="choicefx">${fx}</div>`;
+    const canWrite = !useSamples && state.clock.used < state.clock.budget && !timeUp;
+    const own = !canWrite ? '' : `<div class="own"><input data-own type="text" maxlength="240" placeholder="Or answer in your own words…" value="${esc(ownDraft)}" ${ownBusy ? 'disabled' : ''}><button class="ownsend" data-ownsend ${ownBusy ? 'disabled' : ''}>${ownBusy ? 'The clerk is reading…' : 'Send'}</button></div>
+      ${ownRefusal ? `<p class="small down">${esc(ownRefusal)}</p>` : `<p class="small muted ownnote">The Council's clerk reads what your order would cost. Nothing is free.</p>`}`;
+    const hints = `<div class="choicefx">${fx}</div>${own}`;
     return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3><blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
       ${t.source.kind === 'crisis' ? `<p class="small down">This letter belongs to a crisis. It has to be answered in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance, and it comes because ${names.world} dares. It will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">This cannot wait. Unanswered at the end of ${SEASON[state.quarter].toLowerCase()}, it will cost more than either answer.</p>` : ''}${t.growth ? '<p class="small down">This letter was left unanswered before, and its price has gone up.</p>' : ''}${hints}`;
   }
@@ -1043,13 +1123,15 @@ function moodNow(): 'calm' | 'tense' {
   return state.crises.some((c) => c.status === 'active') || E.redZones(state).length > 0 || E.nearRed(state).length >= 3 ? 'tense' : 'calm';
 }
 // The narrator speaks twice: the briefing, and the headline of each newspaper as it is opened. Nothing else, to keep the cost down.
-const BRIEFING_WORDS = briefing.paragraphs.join(' ');
+const BRIEFING_WORDS = briefing.paragraphs.join('\n\n'); // a blank line between paragraphs: the narrator pauses there
 let briefingTold: 'no' | 'trying' | 'yes' = 'no';
+// A browser only lets sound start after a click. So the game opens on its title with one button: that click lets the narrator begin.
+let entered = false;
 let headlineSaid = '';
 function tellBriefing(): void {
   if (briefingTold !== 'no' || screen !== 'briefing') return;
   briefingTold = 'trying';
-  void narrator.say(BRIEFING_WORDS, 'briefing').then((ok) => { briefingTold = ok ? 'yes' : 'no'; if (screen === 'briefing') render(); else if (!headlineSaid) narrator.stop(); }); // the player has moved on: the telling stops
+  void narrator.say(BRIEFING_WORDS, 'briefing').then((ok) => { briefingTold = ok ? 'yes' : 'no'; if (ok) entered = true; if (screen === 'briefing') render(); else if (!headlineSaid) narrator.stop(); }); // the player has moved on: the telling stops
 }
 function narrate(): void {
   if (screen !== 'briefing' && briefingTold !== 'no' && !headlineSaid && narrator.speaking()) { narrator.stop(); } // the story goes on: the briefing stops
@@ -1085,13 +1167,15 @@ function render(): void {
         <section class="editorial wisefarewell"><h3>${esc(wiseFarewell.title)}</h3>${img('paper-reveal', 'reveal')}${ps(wiseFarewell.paragraphs)}</section>`;
     const type = e?.kind === 'final' ? e.type : lost ? `lost, ${e.param} too ${e.side}` : '';
     app.innerHTML = `<div class="page"><article class="paper">${mast}${body}</article>
-      <div class="after"><button class="primary" data-start>Play again</button>${endingShare ? `<span class="small">${esc(endingShare)}</span> ` : ''}<span class="muted small">For testing: ending type “${type}”, path ${E.pathCode(state) || 'none'}, paper: ${esc(paperNote)}.</span></div>
+      <div class="after"><button class="primary" data-start>Play again</button>${endingShare || endingCompare ? `<span class="small record">${esc([endingShare, endingCompare].filter(Boolean).join(' '))}</span> ` : ''}<span class="muted small">For testing: ending type “${type}”, path ${E.pathCode(state) || 'none'}, paper: ${esc(paperNote)}.</span></div>
       <details class="after"><summary>Everything that happened</summary><div class="log">${log.join('')}</div></details></div>`;
     return;
   }
   let scroll = '';
-  if (screen === 'briefing') scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
-      <div class="actions">${briefingTold === 'yes' ? '' : `<button class="link" data-tell title="Hear the briefing told">▶ Hear it told</button> `}<button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
+  if (screen === 'briefing' && !entered) scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}<p class="enterline">A story of four years, told with sound.</p>
+      <div class="actions"><button class="primary" data-enter>Enter ${esc(names.world)} →</button></div>`;
+  else if (screen === 'briefing') scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+      <div class="actions">${briefingTold !== 'no' || isMuted() ? '' : `<button class="link" data-tell title="Hear the briefing told">▶ Hear it told</button> `}<button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
   else if (screen === 'loading') scroll = `<h1>The year turns…</h1><p class="muted">The story of this year is being written from everything that happened before it. Time stands still while you wait.</p>`;
   else if (screen === 'scene') {
     const intro = state.content!.intro ?? { title: `Year ${state.year}`, paragraphs: ['A new year begins.'] };
@@ -1108,6 +1192,7 @@ function render(): void {
   const speaking = playing && (currentTask() || currentAmbition());
   const framed = hasArt('ui-frame');
   const skin = ['ui-button', 'ui-button-hover', 'ui-button-pressed', 'ui-button-locked'].filter(hasArt).map((n) => `--${n}:url(/art/${n}.svg)`).join(';');
+  redrawing = true;
   app.innerHTML = `<div id="stage" class="${framed ? 'framed' : 'plain'}" style="${skin}">
     <div class="map" style="${at(4, 20, 320, 180)}">${playing ? worldView() : img('world-base')}${playing && speaking ? sceneCard() : ''}</div>
     <div class="portrait ${speaking ? '' : 'empty'}" style="${at(4, 205, 64, 64)}">${speaking ? portraitWindow() : img('thing-letter', 'waiting') || '<span class="face">…</span>'}</div>
@@ -1119,13 +1204,28 @@ function render(): void {
     ${scroll ? (scroll.includes('class="paper edition"')
       ? `<div class="scroll newsstand" style="${at(40, 4, 400, 262)}">${scroll}</div>`
       : `<div class="scroll ${hasArt('ui-scroll') ? 'drawn' : ''}" style="${at(40, 15, 400, 240)}">${img('ui-scroll', 'scrollbg')}<div class="scrolltext">${scroll}</div></div>`) : ''}</div>`;
+  redrawing = false;
+  keepTyping();
 }
 
+// Typing an answer: the page is redrawn often, so what is typed is kept here and put back, with the cursor, after each redraw.
+document.addEventListener('input', (ev) => { const el = ev.target as HTMLInputElement; if (el?.dataset?.own !== undefined) { ownDraft = el.value; if (ownRefusal) ownRefusal = ''; } });
+document.addEventListener('keydown', (ev) => { const el = ev.target as HTMLInputElement; if (el?.dataset?.own !== undefined && (ev as KeyboardEvent).key === 'Enter') { ev.preventDefault(); submitOwn(); } });
+document.addEventListener('focusin', (ev) => { if ((ev.target as HTMLElement)?.dataset?.own !== undefined) ownFocus = true; });
+document.addEventListener('focusout', (ev) => { if ((ev.target as HTMLElement)?.dataset?.own !== undefined && !redrawing) ownFocus = false; });
+let redrawing = false;
+function keepTyping(): void {
+  if (!ownFocus || typeof document.querySelector !== 'function') return;
+  const el = document.querySelector('[data-own]') as HTMLInputElement | null;
+  if (el && !el.disabled) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+}
 document.addEventListener('click', (ev) => {
-  const el = (ev.target as HTMLElement).closest('[data-lore],[data-mute],[data-start],[data-go],[data-act],[data-select],[data-overlay]') as HTMLButtonElement | null;
+  const el = (ev.target as HTMLElement).closest('[data-lore],[data-mute],[data-start],[data-go],[data-act],[data-select],[data-overlay],[data-tell],[data-enter],[data-ownsend]') as HTMLButtonElement | null;
   if (!el || el.disabled) return;
   if (el.hasAttribute('data-mute')) { toggleMuted(); return render(); }
+  if (el.hasAttribute('data-ownsend')) return submitOwn();
   if (el.hasAttribute('data-tell')) { briefingTold = 'no'; tellBriefing(); return; }
+  if (el.hasAttribute('data-enter')) { entered = true; sfx.click(); tellBriefing(); return render(); }
   if (el.dataset.lore) { loreKey = el.dataset.lore; overlay = 'lore'; sfx.paper(); return render(); }
   if (el.hasAttribute('data-start')) { sfx.click(); start(); }
   else if (el.hasAttribute('data-go')) { sfx.click(); screen = 'play'; render(); }
@@ -1160,7 +1260,8 @@ fit();
 void requestYear(state); // start writing year 1 while the player reads the briefing
 narrator.prepare(BRIEFING_WORDS, 'briefing'); // and have the narrator's recording ready
 // A browser lets sound start only after a click: the first click anywhere on the briefing starts the telling.
-document.addEventListener('pointerdown', () => { if (screen === 'briefing') tellBriefing(); }, { once: false });
+document.addEventListener('pointerdown', () => { if (screen === 'briefing' && entered) tellBriefing(); }, { once: false });
+tellBriefing(); // some browsers allow it straight away; then the title is skipped
 // The list of pictures comes first, so the first thing drawn is already the real art and not its stand-ins.
 let drawn = false;
 const first = () => { if (!drawn) { drawn = true; render(); } };

@@ -75,6 +75,11 @@ export const queries = {
   choice: (ref: string) => select(`SELECT choice, sum(n) AS total, sumIf(n, source = 'play') AS people FROM ${env().db}.answer_counts WHERE ref = {ref:String} GROUP BY choice ORDER BY choice`, { ref }),
   /** How all recorded games ended. */
   endings: () => select(`SELECT outcome, sum(n) AS total, sumIf(n, source = 'play') AS people FROM ${env().db}.ending_counts GROUP BY outcome ORDER BY total DESC`),
+  /** How many recorded games took exactly this path, and how many ended at all. */
+  rarity: (ref: string) => select(`SELECT countIf(ref = {ref:String}) AS same, count() AS total FROM ${T()} WHERE type = 'ended'`, { ref }),
+  /** Where one game's final numbers stand among all recorded endings: the share of games that ended lower, per parameter. */
+  standing: (v: Record<string, number>) => select(`SELECT ${['roots', 'orbs', 'aether', 'unity', 'people', 'independence', 'ambio'].map((p) => `round(100 * countIf(${p} < {${p}:UInt16}) / count()) AS below_${p}`).join(', ')}, count() AS total FROM ${T()} WHERE type = 'ended'`,
+    Object.fromEntries(['roots', 'orbs', 'aether', 'unity', 'people', 'independence', 'ambio'].map((p) => [p, String(Math.max(0, Math.min(65000, Math.round(Number(v[p]) || 0))))]))),
   /** What is in the table. */
   overview: () => select(`SELECT count() AS total_rows, uniqExact(game_id) AS games, uniqExactIf(game_id, source = 'play') AS played, uniqExactIf(game_id, source = 'sim') AS simulated, countIf(type = 'answer') AS answers, min(ts) AS first_ts, max(ts) AS last_ts FROM ${T()}`),
   /** Endings by way of playing. */

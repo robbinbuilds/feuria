@@ -43,6 +43,14 @@ export function rowsFor(meta: Meta, seq: number, before: GameState, action: Acti
       add('action', 'answer', ref, action.answer, t?.content.answers.find((a) => a.id === action.answer)?.label ?? '', twist?.type === 'twist' ? twist.kind : '');
       break;
     }
+    case 'ownAnswer': {
+      const t = before.tasks.find((x) => x.id === action.taskId);
+      // the same letter as its written answers, with the choice "own": what was read from the player's words goes in the outcome
+      add('action', 'answer', t ? `${t.source.kind}:${t.content.id}` : action.taskId, 'own', action.own.label, [twist?.type === 'twist' ? twist.kind : '', ...action.own.effects.map((e) => `${e.param}${e.dir === 'up' ? '+' : '-'}${e.size[0]}`)].filter(Boolean).join(' '));
+      break;
+    }
+    case 'plant': add('action', 'plant', '', String(action.after), action.event.title);
+      break;
     case 'askAround': { const a = before.ambitions.find((x) => x.id === action.ambitionId); add('action', 'askAround', a?.content.id ?? '', '', '', events.some((e) => e.type === 'asked' && e.reckless) ? 'reckless' : 'sound'); break; }
     case 'back': { const a = before.ambitions.find((x) => x.id === action.ambitionId); add('action', 'back', a?.content.id ?? '', a?.known ? 'asked' : 'blind', '', backed?.type === 'backed' ? backed.outcome : ''); break; }
     case 'turnAway': { const a = before.ambitions.find((x) => x.id === action.ambitionId); add('action', 'turnAway', a?.content.id ?? '', a?.known ? 'asked' : 'blind'); break; }
@@ -53,7 +61,7 @@ export function rowsFor(meta: Meta, seq: number, before: GameState, action: Acti
     if (e.type === 'crisisStarted') add('event', 'crisisStarted', `${e.param}:${e.side}`);
     if (e.type === 'crisisCompleted') add('event', 'crisisCompleted', e.param);
     if (e.type === 'mainResolved') add('event', 'mainResolved', before.mains[e.index]?.id ?? '', '', '', e.success ? 'solved' : 'failed');
-    if (e.type === 'eventHappened') add('event', 'eventHappened', e.eventId);
+    if (e.type === 'eventHappened') add('event', 'eventHappened', e.eventId.startsWith('seed') ? 'consequence' : e.eventId);
     if (e.type === 'eventIgnored') add('event', 'eventIgnored', e.eventId);
     if (e.type === 'ended') add('event', 'ended', e.ending.kind === 'lost' ? `${e.ending.param}:${e.ending.side}` : e.ending.pathCode, '', '', e.ending.kind === 'final' ? e.ending.type : e.ending.collapse ? 'collapse' : 'lost');
   }

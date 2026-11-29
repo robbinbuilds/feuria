@@ -50,6 +50,7 @@ function generator(): Plugin {
             }
             if (input.kind === 'choice') return res.end(JSON.stringify(await ch.queries.choice(String(input.ref ?? ''))));
             if (input.kind === 'endings') return res.end(JSON.stringify(await ch.queries.endings()));
+            if (input.kind === 'end') { const [rarity, standing] = await Promise.all([ch.queries.rarity(String(input.ref ?? '')), ch.queries.standing(input.values ?? {})]); return res.end(JSON.stringify({ rarity, standing })); }
             const names = ['overview', 'byStyle', 'asking', 'tide', 'deadliest', 'luckiest', 'crises'] as const;
             const answers = await Promise.all(names.map((n) => ch.queries[n]().then((a) => ({ ...a, error: '' })).catch((err) => ({ rows: [], ms: 0, read: 0, error: (err as Error).message }))));
             return res.end(JSON.stringify({ database: ch.database(), answers: Object.fromEntries(names.map((n, i) => [n, answers[i]])) }));
@@ -80,7 +81,7 @@ function generator(): Plugin {
             return res.end(JSON.stringify({ svg: null, errors: [(err as Error).message] }));
           }
         }
-        if (req.method !== 'POST' || !['/api/year', '/api/ending', '/api/edition', '/api/outcome', '/api/letters'].includes(req.url ?? '')) return next();
+        if (req.method !== 'POST' || !['/api/year', '/api/ending', '/api/edition', '/api/outcome', '/api/letters', '/api/reading', '/api/consequence'].includes(req.url ?? '')) return next();
         let body = '';
         for await (const chunk of req) body += chunk;
         const key = req.url + body;
@@ -88,7 +89,7 @@ function generator(): Plugin {
           if (!cache.has(key)) {
             const gen = await import('../gen/scenario.ts');
             const input = JSON.parse(body);
-            const out = req.url === '/api/letters' ? await gen.generateLetters(input) : req.url === '/api/year' ? await gen.generateYear(input) : req.url === '/api/ending' ? await gen.generateEnding(input) : req.url === '/api/outcome' ? await gen.generateOutcome(input) : await gen.generateEdition(input);
+            const out = req.url === '/api/reading' ? await gen.generateReading(input) : req.url === '/api/consequence' ? await gen.generateConsequence(input) : req.url === '/api/letters' ? await gen.generateLetters(input) : req.url === '/api/year' ? await gen.generateYear(input) : req.url === '/api/ending' ? await gen.generateEnding(input) : req.url === '/api/outcome' ? await gen.generateOutcome(input) : await gen.generateEdition(input);
             if ((out as { source: string }).source === 'generated') cache.set(key, out);
             else { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(out)); }
           }

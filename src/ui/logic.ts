@@ -176,6 +176,26 @@ one urgent letter, this season only
 unanswered → its own cost, larger than either answer
 Ambio ≥ ${c.events.opportunityAmbio} → ${pct(c.events.opportunityShare, 1)}% are chances (gains, no cost if missed)</pre>
   </div></div>
+  <div class="cols"><div>
+  <h3>An answer in the player's own words</h3>
+  <pre>the player writes anything; a referee reads it as
+  up to ${c.ownAnswer.maxEffects} effects: parameter, up or down, small / medium / large
+the engine then checks it, and refuses it if:
+  it costs nothing            (nothing is free)
+  gives &gt; costs               small 1, medium 2, large 3
+  it touches Ambio, or a parameter twice
+accepted = applied like a written answer:
+  same sizes, same twist, one conversation</pre>
+  </div><div>
+  <h3>A consequence that arrives later</h3>
+  <pre>written when an answer is given, with its own letter,
+  two answers and a cost if ignored
+planted   = arrives ${c.seeds.minAfter} to ${c.seeds.maxAfter} seasons later, no conversation spent
+at most   = ${c.seeds.maxWaiting} on their way at once
+arrives   = before any chance event of that season,
+            as an urgent letter that names the old decision
+checked   = by the same validator as every event: no numbers</pre>
+  </div></div>
   <h3>Order at the end of a season</h3>
   ${flow(box('1', 'troubles at their deadline are decided'), arrow(), box('2', 'after season 3: open letters close, unanswered ideas leave'), arrow(), box('3', 'unanswered events take their cost'), arrow(), box('4', 'open letters: People down, costs grow'), arrow(), box('5', 'effects of red zones, then the tide'), arrow(), box('6', `${c.crisis.collapseAt} red → lost; late crisis → lost; new red → crisis`), arrow(), box('7', 'next season: new letters, maybe an event, maybe an idea'))}` });
 
@@ -284,6 +304,12 @@ frames.push({ id: 'gemini', title: '7 · Gemini: what it writes, and how it is k
   <h3>Rewriting each season's letters from the story</h3>
   ${flow(box('Engine', 'has already fixed who writes, about what, and what each answer does', 'key'), arrow('first drafts + what each answer does'), box('Story log', 'what the outsider did so far', 'dash'), arrow(), box('Gemini', 'rewrites the words only: same writer, same trouble, same two answers', 'grey'), arrow('checked one by one'), box('Letters that remember', 'a letter that fails its checks keeps its first draft'))}
   <p class="note">This is the second place where the split pays off: because effects are fixed before any text exists, the words of a letter can be rewritten mid-game without the rules noticing.</p>
+  <h3>The referee: free text in, fixed table out</h3>
+  ${flow(box('Player', 'types any answer to a letter', 'dash'), arrow(), box('Gemini as clerk', 'says what the order would raise and lower, measured against the two written answers. Told: nothing is free', 'grey'), arrow('labels only'), box('Engine rule', 'costs at least what it gives? at most three parameters? no Ambio?', 'key'), arrow('fails: once more, with the reason'), box('Accepted or refused', 'accepted: applied like any answer. Refused: one sentence from the clerk, no conversation spent'))}
+  <p class="note">Tried live: "make everyone rich and happy for free" was read as Orbs down a little, People up a little. The model cannot hand out a free win, because the rule that judges its reading is in the engine and not in the prompt.</p>
+  <h3>Consequences: written now, arriving later</h3>
+  ${flow(box('An answer is given', 'written or the player\'s own'), arrow('about half the time'), box('Gemini', 'writes what this decision brings back in 2 to 4 seasons: a letter, two answers, a cost if ignored', 'grey'), arrow('validated'), box('Engine', 'plants it; nothing is shown', 'key'), arrow('seasons later'), box('Urgent letter', '"What you decided comes back", naming the old decision'))}
+  <p class="note">This is the game's message as a mechanism: each decision seems sensible on the day, and the bill arrives later. No two games get the same bills.</p>
   <h3>The schema is the safeguard</h3>
   <p>An answer in the schema has two lists, <code>costs</code> and <code>helps</code>. Gemini can only name a parameter and a size in each. Direction comes from which list it is in, the number comes from the engine. The model has no field in which it could write a number.</p>
   <pre>"answers": [ { "label": "Build one leyline through all terrazones",
@@ -305,6 +331,8 @@ frames.push({ id: 'gemini', title: '7 · Gemini: what it writes, and how it is k
     ['Year', 'years 2 to 4, while the player reads the scene before it. Year 1 starts at once from the hand-written year', 'path code, world facts, red zones, problems of that year, the story log', 'scene, 2 troubles with letters, side story, ideas', 'about 8 to 10 s; 30 s limit', 'sample year'],
     ['Letters', 'at the start of each season', 'the first drafts, what each answer does, the story log', 'the same letters, reworded to continue the story', '25 s limit', 'the first drafts'],
     ['Outcome', 'after every answer', 'the letter, the answer, what the engine changed, the twist', '2 or 3 sentences that make the changes make sense', '1.1 to 2.6 s (3 calls)', 'a plain sentence'],
+    ['Reading', 'when the player sends an answer of their own', 'the letter, the two written answers and what they do, the player\'s words', 'a short restatement, what it costs, what it helps', '1.1 to 9.4 s (5 calls)', 'a refusal from the clerk'],
+    ['Consequence', 'after about half of the answers, while fewer than ' + c.seeds.maxWaiting + ' are waiting', 'the letter, the answer, who may write later, the story log', 'a later event with its letter and answers', '2.6 s (1 call)', 'no consequence'],
     ['Newspaper', 'end of every season', 'what happened, state in words', 'front page: headline, article, briefs, a voice, a notice, what to draw', 'shown when done, 12 s limit', 'template edition'],
     ['Monument', 'after the decision of the year', 'the decision, the choice, the result', 'one object to draw and its name', 'under 12 s limit', 'no monument'],
     ['Final edition', 'the end', 'the whole chronicle, the ending', 'the last newspaper', 'not timed here', 'plain edition'],
@@ -399,7 +427,7 @@ frames.push({ id: 'clickhouse', title: '10 · ClickHouse: every game written dow
   <h3>What it is used for</h3>
   ${table(['Use', 'Question asked', 'Where it shows'], [
     ['Other players', 'how did earlier games answer this same letter?', 'under the outcome of an answer: "Of N earlier answers, P in 100 chose the same"'],
-    ['The ending in context', 'how did all recorded games end?', 'under the final newspaper'],
+    ['The ending in context', 'how did all recorded games end? how many took exactly this path? where do this game\'s seven numbers stand among all others?', 'under the final newspaper: "Your path was taken by 1 in N games", "more Orbs than 87 in 100 games"'],
     ['Balance', 'endings, losses and the tide by way of playing, over every game ever simulated', 'this frame, and the tuning of the config'],
     ['Which choices matter', 'each answer joined to how its game ended: after which answers are most games lost, or won?', 'this frame'],
     ['Does asking pay', 'ideas backed after asking around against ideas backed blind', 'this frame'],
@@ -409,10 +437,20 @@ frames.push({ id: 'clickhouse', title: '10 · ClickHouse: every game written dow
   <h3>Live from the data base <span class="note" id="chnote" style="text-transform:none;letter-spacing:0;font-weight:400">: asking…</span></h3>
   <div id="chlive"><p class="note">asking…</p></div>` });
 
-frames.push({ id: 'proof', title: '11 · How we know it holds', sub: 'tests, automatic players, real play', wide: true, html: `
+frames.push({ id: 'sound', title: '11 · Sound: a narrator, two tracks, and effects made in the browser', sub: 'Gradium for the voice', html: `
+  ${flow(box('Briefing text', 'fixed, about 1,160 characters'), arrow('once'), box('Gradium', 'text to speech, one voice for the whole game', 'grey'), arrow('samples at 24 kHz'), box('Cache', 'kept by its text: the same words are paid for once'), arrow(), box('Page', 'plays after the first click; the music steps back while it speaks'))}
+  ${table(['Sound', 'Made by', 'When', 'Cost'], [
+    ['Narrator: the briefing', 'Gradium, recorded once', 'when the player enters', 'about 1,160 credits, once'],
+    ['Narrator: the headline of each newspaper', 'Gradium, from the headline Gemini wrote that season', 'as the paper opens; the paper is held up to 5 s for it', 'one credit per character, about 50 a headline'],
+    ['Music: "optimistic times" and "tense times"', 'two recorded tracks', 'tense while a crisis runs or something is red; one fades into the other', 'none'],
+    ['Effects: seal, coin, bell, alarm, knock, tide…', 'waves and noise built in the browser, no files', 'on each action and event', 'none'],
+  ])}
+  <p class="note">Nothing else is spoken, on purpose: a voice for every letter would cost a few hundred credits a season.</p>` });
+
+frames.push({ id: 'proof', title: '12 · How we know it holds', sub: 'tests, automatic players, real play', wide: true, html: `
   <div class="cols3"><div>
   <h3>Engine tests</h3>
-  <p>24 tests on the rules alone, from a neutral world, so they hold whatever the numbers in the config are: the tide, Ambio, twists, events, crises, collapse, the decision, the path code.</p>
+  <p>26 tests on the rules alone, from a neutral world, so they hold whatever the numbers in the config are: the tide, Ambio, twists, events, crises, collapse, the decision, the path code.</p>
   </div><div>
   <h3>Automatic players</h3>
   <p>Five ways of playing run thousands of games against the engine. They only use what a player could know: whether an idea is reckless is read only after asking around. The table under the map in frame 6 is made by them, in this page, now; frame 10 shows the same question asked of 10,000 games in ClickHouse.</p>
