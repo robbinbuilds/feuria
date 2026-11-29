@@ -160,7 +160,7 @@ export function year1(): YearContent {
     intro: {
       title: `Year one: the stables of ${Z.hartmark}`,
       paragraphs: [
-        `You arrive in ${Z.hartmark} with the first frost. For three hundred years its villages have lived from breeding ${N.things.drakes}. Now the ${N.things.hollows} have come: made fast and cheap, they never tire and cost almost nothing. Stable after stable stands empty.`,
+        `You arrive in ${Z.hartmark} with the first frost. For three hundred years its villages have lived from breeding ${N.things.drakes}. Now the ${N.things.hollows} have come, shipped in from ${N.rivals.qinara}: made fast and cheap in its workshops, they never tire and cost almost nothing. Stable after stable stands empty.`,
         `Further south, in the ${N.places.academy}, the young who could build something new are packing for ${N.rivals.ameron}.`,
         `${N.inhabitants} will come to you with what troubles them. Each of them is one piece of something larger. You cannot hear everyone: a quarter is short. And before the year ends, a decision waits that all of ${N.world} will have to live with.`,
       ],

@@ -35,6 +35,7 @@ let rowSeq = 0;
 let endingShare = '';
 let endingCompare = '';
 // An answer in the player's own words: what is being typed, whether the clerk is reading it, and what the clerk said if it was refused.
+let hasGenerator = true; // whether the server has a key for the text generator: without one, nothing that needs it is offered
 let ownDraft = '';
 let ownBusy = false;
 let ownRefusal = '';
@@ -384,7 +385,7 @@ function dispatch(action: Action): void {
       .then((r) => r.json()).then((g) => { if (g.svg && !monuments.some((m) => m.year === year)) { monuments.push({ year, svg: g.svg, name: g.name || 'A new landmark' }); chapter(year).result += ` It left ${names.world} with ${g.name || 'a new landmark'}.`; render(); } }).catch(() => {});
   }
   tryPlant(res.state);
-  if (answered && !useSamples) {
+  if (answered && !useSamples && hasGenerator) {
     // Every decision seems sensible on the day; the bill arrives later. Now and then an answer leaves something behind.
     const t = state.tasks.find((x) => x.id === answered.taskId)!;
     const waiting = res.state.seeds.filter((x) => x.status === 'waiting').length + plantQueue.length;
@@ -1045,7 +1046,7 @@ function commandPanel(): string {
   let wells = '';
   const arrows = (d: 'up' | 'down', size: string) => (d === 'up' ? '▲' : '▼').repeat(size === 'large' ? 3 : size === 'medium' ? 2 : 1);
   // With live generation there is a third way to answer: in the player's own words, in a row of its own under the two answers.
-  const write = !!t && canTalk && !useSamples;
+  const write = !!t && canTalk && !useSamples && hasGenerator;
   const tall = write ? 24 : 30;
   if (t && canTalk) wells = t.content.answers.map((ans, i) => {
     const refused = E.answerRefused(state, t, ans);
@@ -1336,4 +1337,4 @@ tellBriefing(); // some browsers allow it straight away; then the title is skipp
 let drawn = false;
 const first = () => { if (!drawn) { drawn = true; render(); } };
 setTimeout(first, 1500);
-fetch('/api/art').then((r) => r.json()).then((r) => { artNames = new Set((r.checked ?? []).map((c: { name: string }) => c.name)); if (drawn) render(); else first(); }).catch(first);
+fetch('/api/art').then((r) => r.json()).then((r) => { if (r.on) hasGenerator = !!r.on.generator; artNames = new Set((r.checked ?? []).map((c: { name: string }) => c.name)); if (drawn) render(); else first(); }).catch(first);

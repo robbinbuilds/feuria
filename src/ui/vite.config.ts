@@ -14,7 +14,9 @@ function generator(): Plugin {
         if (req.method === 'GET' && req.url === '/api/art') {
           const { checkAll } = await import('../art/check.ts');
           res.setHeader('Content-Type', 'application/json');
-          return res.end(JSON.stringify(checkAll()));
+          // also: which outside services have a key here, so the page only offers what can work (a yes or no each, never the key)
+          const on = { generator: !!process.env.GEMINI_API_KEY, drawing: !!process.env.ESPRESSO_API_KEY, voice: !!process.env.GRADIUM_API_KEY, record: !!process.env.CLICKHOUSE_URL };
+          return res.end(JSON.stringify({ ...checkAll(), on }));
         }
         if (req.method === 'POST' && req.url === '/api/voice') {
           // Gradium: the briefing and the headlines, spoken. The recording is sent as sound; an error as a short text with status 503.
