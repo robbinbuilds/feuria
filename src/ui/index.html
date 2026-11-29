@@ -11,7 +11,7 @@
 :root { --label:"PT Sans Caption", "PT Sans", system-ui, sans-serif; --serif:"Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif; --s:2.5; --bg:#16130f; --wood:#5c4330; --wood2:#2e2419; --stone:#8d8676; --parch:#eee2c4; --parch2:#e0cfa8; --ink:#24211b; --mute:#6d6658; --line:#b9a67e; --good:#2f7a53; --bad:#b23a25; --acc:#7a5a1e; --amb:#c2582b; --redbg:#f0c4b8; }
 * { box-sizing:border-box; }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:calc(var(--s)*5px)/1.35 var(--serif); }
-#app { min-height:100%; display:flex; align-items:center; justify-content:center; }
+#app { min-height:100%; display:flex; align-items:safe center; justify-content:safe center; }
 #stage { position:relative; width:calc(var(--s)*480px); height:calc(var(--s)*270px); background:var(--wood2); overflow:hidden; }
 #stage > div, #stage > .frame { position:absolute; }
 .px { image-rendering:pixelated; display:block; }
@@ -362,6 +362,12 @@ body.shake #stage { animation:shake .9s linear; } @keyframes shake { 10%,50%,90%
 @keyframes showroll { to { opacity:1; } }
 /* the map: names of waiting Feurians only on hover or when chosen, so the figures can be told apart */
 .pins .pin .pinname { opacity:0; transition:opacity .15s; } .pins .pin:hover .pinname, .pins .pin.selected .pinname, .pins .pin.decision .pinname { opacity:1; }
+.stageglow { position:absolute; width:calc(var(--s)*54px); height:calc(var(--s)*44px); transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:5; opacity:0;
+  mix-blend-mode:screen; animation:stageglow 2.6s ease-in-out forwards; }
+.stageglow.worse { background:radial-gradient(closest-side, rgba(255,190,90,.55), rgba(255,150,60,.18) 60%, transparent); }
+.stageglow.better { background:radial-gradient(closest-side, rgba(170,235,160,.5), rgba(120,210,140,.16) 60%, transparent); }
+@keyframes stageglow { 0% { opacity:0; } 20% { opacity:.9; } 45% { opacity:.35; } 65% { opacity:.8; } 100% { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .stageglow { animation-duration:1.2s; } }
 .choicefx { margin-top:calc(var(--s)*2px); font-size:calc(var(--s)*4.2px); line-height:1.35; border-top:1px dashed rgba(60,40,20,.3); padding-top:calc(var(--s)*1.5px); }
 .choicefx i { font-style:normal; margin-right:calc(var(--s)*2px); white-space:nowrap; }
 .choicefx i.up { color:#2f7a3a; } .choicefx i.down { color:#a3322a; }
@@ -373,7 +379,74 @@ body.shake #stage { animation:shake .9s linear; } @keyframes shake { 10%,50%,90%
 .letterpanel .ownnote { margin:calc(var(--gap)*.5) 0 0; font-size:.68em; } .record { display:block; margin:.4em 0; }
 /* the own-answer row sits in the command panel, under the two answers */
 .own { margin:0; gap:calc(var(--s)*1px); align-items:stretch; } .own input { font-size:.62em; padding:0 calc(var(--s)*2px); height:100%; border-radius:2px; } .ownsend { font-size:.8em; padding:0; width:calc(var(--s)*14px); flex:none; border-radius:2px; }
-.cmd.slim.two { font-size:.5em; line-height:1.1; }
+
+
+/* ---- UI pass, 29 November: the screen readable at a glance. This block comes last on purpose: it wins. ---- */
+/* the resource bar: the socket's icon names the parameter; the plate shows the number large, the change beside it, the gauge below */
+.res:not(.date) { display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr auto; align-items:center; column-gap:calc(var(--s)*1px); overflow:visible; padding:calc(var(--s)*1px) calc(var(--s)*2px) calc(var(--s)*1.8px); }
+.res:not(.date) .rrow { display:contents; }
+.res:not(.date) .rname { display:none; }
+.res:not(.date) .rrow b { grid-row:1; grid-column:1; font:700 calc(var(--s)*8px)/1 var(--label); align-self:center; text-align:left; }
+.res:not(.date) .rrow .chg { grid-row:1; grid-column:2; font:700 calc(var(--s)*4.4px)/1 var(--label); justify-self:end; }
+.res:not(.date) .gauge, .res:not(.date) .pips { grid-row:2; grid-column:1 / span 2; height:calc(var(--s)*2.2px); }
+/* the letter: larger text, nothing squeezed under it */
+.letterpanel:not(.idle) { font-size:calc(var(--s)*5.6px); line-height:1.25; }
+.letterpanel:not(.idle) h3 { font-size:1.15em; } .letterpanel:not(.idle) .small { font-size:calc(var(--s)*4.4px); }
+/* the two answers fill the command panel: the action on top, what it moves below */
+.cmd.tall { flex-direction:column; justify-content:center; align-items:center; gap:calc(var(--s)*.8px); padding:0 calc(var(--s)*1px); background:none;
+  border-style:solid; border-width:calc(var(--s)*3px); border-image:var(--ui-button) 3 fill stretch; image-rendering:pixelated; text-align:center; }
+.cmd.tall:hover:not(:disabled) { background:none; border-image-source:var(--ui-button-hover, var(--ui-button)); }
+.cmd.tall:active:not(:disabled) { background:none; border-image-source:var(--ui-button-pressed, var(--ui-button)); }
+.cmd.tall.locked { background:none; border-image-source:var(--ui-button-locked, var(--ui-button)); padding-left:calc(var(--s)*9px); }
+.cmd.tall > span:first-child { font:700 calc(var(--s)*5px)/1.1 var(--label); -webkit-line-clamp:3; }
+.cmd.tall .fx { display:flex; flex-wrap:wrap; justify-content:center; gap:0 calc(var(--s)*2px); font:700 calc(var(--s)*4.2px)/1.15 var(--label); }
+.cmd.tall .fx i { margin:0; white-space:nowrap; } .cmd.tall .fx i.up { color:#1f6a3a; } .cmd.tall .fx i.down { color:#9a2a20; }
+
+/* ---- figures and names on the map, in the game's own style (29 November) ---- */
+.pin.walker .pinbody { width:calc(var(--s)*16px); height:calc(var(--s)*16px); }
+/* nametags: a small parchment plate with a dark wood edge, like the plates in the hall; always shown */
+.pins .pin .pinname, .pins .pin.walker .pinname { opacity:1; margin-top:calc(var(--s)*-.5px); padding:calc(var(--s)*.3px) calc(var(--s)*1.6px) calc(var(--s)*.2px);
+  font:700 calc(var(--s)*3.6px)/1.05 var(--serif); letter-spacing:.02em; color:#2b2118; background:#eee2c4; border-radius:0;
+  border:calc(var(--s)*.5px) solid #2e2419; box-shadow:inset 0 calc(var(--s)*.4px) 0 #fff6dc, 0 calc(var(--s)*.5px) 0 rgba(0,0,0,.45); text-shadow:none; }
+.pins .pin.walker.crisis .pinname { background:#f3cdbf; border-color:#8e2a1b; color:#6d1f12; }
+.pins .pin.walker.event .pinname { background:#f4ddb0; border-color:#8a5a12; }
+.pins .pin.walker.chance .pinname { background:#d9ecc8; border-color:#2f6a3a; }
+.pins .pin.walker.ambitious .pinname { background:#f6dcb4; border-color:#a2461d; }
+.pins .pin.walker.ambitious .pinname::before { content:"\2726"; color:#d9641f; margin-right:calc(var(--s)*.8px); font-size:.9em; }
+.pins .pin.selected .pinname { background:#fff1c8; border-color:#7a5a1e; box-shadow:0 0 0 calc(var(--s)*.6px) #ffd76a, 0 calc(var(--s)*.5px) 0 rgba(0,0,0,.45); }
+.pins .pin.decision .pinname { background:#2e2419; color:#eee2c4; border-color:#eee2c4; }
+.pins.focus .pin:not(.selected) { opacity:.75; }
+/* the names of the lands: engraved serif capitals, parchment with a dark outline */
+.mapname { font:700 calc(var(--s)*5.2px)/1 var(--serif) !important; letter-spacing:.22em !important; color:#f3e6c4 !important;
+  text-shadow:-1px 0 #2e2419, 1px 0 #2e2419, 0 -1px #2e2419, 0 1px #2e2419, 0 calc(var(--s)*.8px) calc(var(--s)*1.2px) rgba(0,0,0,.55) !important; }
+.mapname.far { font-size:calc(var(--s)*4.4px) !important; color:#e7d3ad !important; opacity:.95; }
+button.mapname:hover { background:rgba(46,36,25,.55); text-decoration:none; }
+
+/* ---- the season's paper, readable at any window size (29 November) ---- */
+/* it sits inside the scaled stage, so it keeps its own layout instead of following the window's width */
+.paper.edition { font-size:max(11px, calc(var(--s)*5.4px)); line-height:1.4; }
+.edition .article { columns:2 !important; column-gap:calc(var(--s)*6px); }
+.edition .article .engraving { margin:0 0 .6em; }
+.edition .article { text-align:left; hyphens:auto; } /* narrow columns: ragged right reads better than wide gaps */
+.edition .article .engraving img { aspect-ratio:4/3; }
+.edition .headline { font-size:2.4em !important; } .edition .subhead { font-size:1.1em; }
+.edition .mast h1 { font-size:3.4em; }
+.edition .prices, .edition .tk { font-size:1em; } .edition .prices td { padding:.12em 0; }
+.edition .side h3, .edition .briefs h3 { font-size:1.05em; }
+
+/* the note from the Wise: the seal at its side, compact, so the whole note shows above the button */
+.wise { display:grid; grid-template-columns:auto 1fr; column-gap:calc(var(--s)*4px); align-items:start; font-size:.84em; line-height:1.3; padding:calc(var(--s)*2.5px) calc(var(--s)*4px); }
+.wise .wiseseal { float:none; grid-row:1 / span 3; width:calc(var(--s)*18px); height:calc(var(--s)*18px); }
+.wise b, .wise p { grid-column:2; } .wise p { margin:0 0 .25em; }
+
+/* the logo: every frame stacked in one box; each is shown for its 110 ms slot of the loop, then hidden */
+.logo { position:relative; width:52%; aspect-ratio:232 / 112; margin:0 auto .3em; }
+.logo img { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; visibility:hidden;
+  animation:logoframe calc(var(--n) * 110ms) steps(1) infinite; animation-delay:calc((var(--k) - var(--n)) * 110ms); }
+@keyframes logoframe { 0% { visibility:visible; } 12.5% { visibility:hidden; } 100% { visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .logo img { animation:none; } .logo img:first-child { visibility:visible; } }
+/* with the own-answer row under them, the two answers are a little lower: their words a size smaller so what they move still fits */
+.cmd.tall.three { gap:0; } .cmd.tall.three > span:first-child { font-size:calc(var(--s)*4.3px); line-height:1.05; -webkit-line-clamp:2; } .cmd.tall.three .fx { font-size:calc(var(--s)*3.8px); line-height:1.1; }
 </style>
 </head>
 <body>

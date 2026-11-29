@@ -58,11 +58,11 @@ let reportImages: string[] = []; // pictures that belong to what just happened
 interface Edition { id: string; no: number; year: number; quarter: number; headline: string; kicker: string; article: string[]; briefs: { headline: string; text: string }[]; voice: { who: string; quote: string }; beyond: string; notice: string; exchange: [Param, number, number][]; council: string[]; images: string[]; written: string; printing: boolean; picture?: string; drawn?: string; drawing?: boolean }
 // What each decision of the year left standing on the map: drawn while the game is played.
 let monuments: { year: number; svg: string; name: string }[] = [];
-const MONUMENT_SPOT: [number, number][] = [[262, 106], [222, 120], [128, 112], [306, 72]];
+const MONUMENT_SPOT: [number, number][] = [[214, 42], [116, 70], [220, 146], [134, 60]]; // free ground, outside the six stages
 const asImage = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 let edition: Edition | null = null;
 let seasonStart: GameState['params'] | null = null; // the parameters when the season began
-let seasonFacts: { rank: number; headline: string; text: string }[] = []; // what happened this season, most important first by rank
+let seasonFacts: { rank: number; headline: string; text: string; long?: string }[] = []; // long: the fuller telling, for the story log only // what happened this season, most important first by rank
 let unread = false; // an edition the player has not opened yet
 let freshEdition = false; // the paper was laid down by the end of a season, not picked up by the player
 let yearTurns = false; // the year is over: the next one begins when the paper is put down
@@ -176,7 +176,8 @@ function plainPaper(): Paper {
   ].filter(Boolean);
   return {
     headline, subhead: lost ? `The outsider's time in ${names.world} ends early.` : `Four years after the outsider arrived, ${names.world} takes stock.`,
-    lead: [text, E.redZones(state).map((r) => state.content!.crises[`${r.param}:${r.side}`]).map((c) => `${c.title}. ${c.text}`).join(' ') || `Every part of ${names.world} is in balance.`, people.join(' ')].filter(Boolean),
+    // the crisis that ended it is already told in the first paragraph: the second tells only what else is in the red
+    lead: [text, E.redZones(state).filter((r) => !(lost && e.param === r.param && e.side === r.side)).map((r) => state.content!.crises[`${r.param}:${r.side}`]).map((c) => `${c.title}. ${c.text}`).join(' ') || (lost ? '' : `Every part of ${names.world} is in balance.`), people.join(' ')].filter(Boolean),
     years: chronicle.map((c) => `Year ${c.year}: ${[...c.troubles, c.decision && `In autumn: “${c.decision}”.`, c.result].filter(Boolean).join(' ')}`),
     voices: [], beyond: '', editorial: [], notice: '',
   };
@@ -299,7 +300,9 @@ function dispatch(action: Action): void {
     if (note) lines.push(note);
   }
   const context = state.content ? state : res.state;
-  if (answered) { const t = state.tasks.find((x) => x.id === answered.taskId)!; seasonFacts.push({ rank: 1, headline: t.content.title, text: `${t.content.from ?? 'A Feurian'} wrote to the outsider about "${t.content.title}": "${t.content.text}" The outsider answered${action.type === 'ownAnswer' ? ', in their own words' : ''}: "${answerOf(t).label}" (and did not choose: ${t.content.answers.filter((x) => !(action.type === 'answer' && x.id === action.answer)).map((x) => `"${x.label}"`).join(' or ')}).` }); }
+  if (answered) { const t = state.tasks.find((x) => x.id === answered.taskId)!; const chosen = answerOf(t).label, other = t.content.answers.filter((x) => !(action.type === 'answer' && x.id === action.answer)).map((x) => `"${x.label}"`).join(' or '), how = action.type === 'ownAnswer' ? ', in their own words' : '';
+    seasonFacts.push({ rank: 1, headline: t.content.title, text: `The outsider told ${t.content.from ?? 'a Feurian'}, about "${t.content.title}"${how}: "${chosen}".`,
+      long: `${t.content.from ?? 'A Feurian'} wrote to the outsider about "${t.content.title}": "${t.content.text}" The outsider answered${how}: "${chosen}" (and did not choose: ${other}).` }); }
   if (action.type === 'askAround') { const a = res.state.ambitions.find((x) => x.id === action.ambitionId)!; storyLog.push({ when: `Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}`, fact: { text: `${a.content.person} came with a bold idea: "${a.content.idea}" The outsider asked around first, and heard it was ${a.reckless ? 'reckless' : 'sound'}.` } }); }
   for (const e of res.events) {
     const cc = context.content!;
@@ -422,7 +425,7 @@ function dispatch(action: Action): void {
     else {
       last.story = null;
       const mine = ++storyCount, forLast = last;
-      const done = (text: string) => { forLast.story = text; if (text && fact) fact.text += ` What followed: ${text}`; if (mine === storyCount && last === forLast) render(); };
+      const done = (text: string) => { forLast.story = text; if (text && fact) { fact.text += ` What followed: ${text}`; if (fact.long) fact.long += ` What followed: ${text}`; } if (mine === storyCount && last === forLast) render(); };
       const timer = setTimeout(() => { if (forLast.story === null) done(plainStory); }, 9000);
       fetch('/api/outcome', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         letter: { from: t.content.from ?? `a ${names.inhabitant}`, title: t.content.title, text: t.content.text }, answer: chosen.label, other: other.label,
@@ -523,8 +526,8 @@ function councilNotes(now: GameState): string[] {
 }
 let editionCount = 0;
 /** Everything that happened, in order and in words. Every request to the generator carries it, so the story holds together. */
-let storyLog: { when: string; fact: { text: string } }[] = [];
-const storyLines = () => storyLog.slice(-60).map((e) => `${e.when}: ${e.fact.text}`.slice(0, 600));
+let storyLog: { when: string; fact: { text: string; long?: string } }[] = [];
+const storyLines = () => storyLog.slice(-60).map((e) => `${e.when}: ${e.fact.long ?? e.fact.text}`.slice(0, 600));
 /** The letters already rewritten from the story, and those being rewritten now. */
 const rewritten = new Set<string>(), rewriting = new Set<string>();
 /** At the start of a season, Gemini rewrites its letters from the story: same writer, same trouble, same answers, new words. */
@@ -639,7 +642,7 @@ function start(): void {
   gameId = `play-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; rowSeq = 0; endingShare = ''; endingCompare = ''; ownDraft = ''; ownBusy = false; ownRefusal = ''; plantQueue = [];
   editionCount = 0;
   monuments = [];
-  storyLog = []; rewritten.clear();
+  storyLog = []; rewritten.clear(); lastStage = null; pendingGlow.clear(); activeGlow.clear();
   log = []; last = null; before = null; paper = null; chronicle = []; selected = null; overlay = null; edition = null; unread = false; freshEdition = false; seasonFacts = []; seasonStart = null; yearTurns = false;
   void beginYear();
 }
@@ -827,6 +830,34 @@ function regionOf(text: string, id: string): string {
   return keys[h % keys.length];
 }
 
+/**
+ * A quiet cue when a place on the map changes: a soft halo behind it pulses twice and fades. Warm when things get worse,
+ * green when they recover. It starts only once the map can be seen, so a change made behind the paper is not missed.
+ */
+let lastStage: Partial<Record<WorldParam, string>> | null = null;
+const pendingGlow = new Map<WorldParam, 'worse' | 'better'>();
+const activeGlow = new Map<WorldParam, { kind: 'worse' | 'better'; at: number }>();
+const GLOW_MS = 2600;
+function stageGlows(mapVisible: boolean): string {
+  const level = (p: WorldParam) => (E.zone(state, p) ? 2 : E.nearRed(state).some((n) => n.param === p) ? 1 : 0);
+  const now: Partial<Record<WorldParam, string>> = {};
+  for (const p of E.WORLD_PARAMS) now[p] = `${level(p)}:${E.zone(state, p) ?? E.nearRed(state).find((n) => n.param === p)?.side ?? ''}`;
+  if (lastStage) for (const p of E.WORLD_PARAMS) if (now[p] !== lastStage[p]) pendingGlow.set(p, Number(now[p]!.split(':')[0]) >= Number(lastStage[p]!.split(':')[0]) ? 'worse' : 'better');
+  lastStage = now;
+  const t = Date.now();
+  if (mapVisible) for (const [p, kind] of pendingGlow) { activeGlow.set(p, { kind, at: t }); pendingGlow.delete(p); }
+  const out: string[] = [];
+  for (const [p, g] of activeGlow) {
+    const age = t - g.at;
+    if (age > GLOW_MS) { activeGlow.delete(p); continue; }
+    const m = STATE_SPOT[p];
+    // negative delay: a redraw in the middle of the pulse carries on from where it was, instead of starting over
+    out.push(`<span class="stageglow ${g.kind}" style="${mapPos(m.x, m.y - 17)};animation-delay:-${age}ms"></span>`);
+  }
+  if (activeGlow.size) setTimeout(() => { if (activeGlow.size && [...activeGlow.values()].every((g) => Date.now() - g.at > GLOW_MS)) render(); }, GLOW_MS + 50);
+  return out.join('');
+}
+
 function worldView(): string {
   const season = SEASON[state.quarter].toLowerCase();
   const pos = mapPos;
@@ -856,11 +887,21 @@ function worldView(): string {
   }
 
   // The Feurians who want to talk stand on the map, in their own terrazone.
-  const used: Record<string, number> = {};
+  // Each Feurian stands on a free spot of their own terrazone; when those are taken, on a free spot elsewhere;
+  // only when every spot is taken do two stand side by side.
+  const taken = new Set<string>();
+  const allSpots = Object.values(REGIONS).flat();
+  const spotFor = (region: string): [number, number] => {
+    const free = (list: [number, number][]) => list.find(([x, y]) => !taken.has(`${x},${y}`));
+    const s = free(REGIONS[region]) ?? free(allSpots);
+    if (s) { taken.add(`${s[0]},${s[1]}`); return s; }
+    const [x, y] = REGIONS[region][taken.size % REGIONS[region].length];
+    taken.add(`${x},${y},${taken.size}`);
+    return [x + 9 * ((taken.size % 3) - 1), y + 2];
+  };
   const pin = (cls: string, attr: string, face: string, label: string, text: string, id: string, who = '') => {
     const region = regionOf(text, id);
-    const spots = REGIONS[region];
-    const [x, y] = spots[(used[region] = (used[region] ?? -1) + 1) % spots.length];
+    const [x, y] = spotFor(region);
     const figure = body(who);
     return figure ? `<button class="pin walker ${cls}" style="${pos(x, y)};--d:-${((x * 7 + y * 3) % 10) / 10}s" ${attr} title="${esc(label)}"><span class="pinbody">${figure}</span><span class="pinname">${esc(label.split(' ')[0])}</span></button>`
       : `<button class="pin ${cls}" style="${pos(x, y)}" ${attr} title="${esc(label)}"><span class="pinface">${face}</span><span class="pinname">${esc(label.split(' ')[0])}</span></button>`;
@@ -868,17 +909,17 @@ function worldView(): string {
   const c = state.content!;
   const pins = [
     ...E.offeredAmbitions(state).map((a) => pin(`ambitious ${selected?.id === a.id ? 'selected' : ''}`, `data-select="amb:${a.id}"`, portrait(a.content.person), a.content.person.split(',')[0], a.content.person + a.content.idea, a.id, a.content.person)),
-    // Ordinary letters wait in the hall; only those with a moment of their own stand on the map, so it stays readable.
-    ...E.openTasks(state).filter((t) => t.source.kind === 'crisis' || t.source.kind === 'event' || selected?.id === t.id).map((t) => pin(`${t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : ''} ${selected?.id === t.id ? 'selected' : ''}`, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? names.inhabitant).split(',')[0].replace(/^Captain /, ''),
+    // Everyone who is waiting stands on the map; crisis and urgent letters choose their spot first.
+    ...E.openTasks(state).sort((a, b) => Number(b.source.kind === 'crisis' || b.source.kind === 'event') - Number(a.source.kind === 'crisis' || a.source.kind === 'event')).map((t) => pin(`${t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : ''} ${selected?.id === t.id ? 'selected' : ''}`, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? names.inhabitant).split(',')[0].replace(/^Captain /, ''),
       (t.source.kind === 'main' ? c.mainTasks[t.source.index].terrazones.join(' ') : '') + (t.content.from ?? '') + t.content.title, t.id, t.content.from ?? '')),
   ].join('');
-  const decision = state.quarter === 4 && !state.turningPointChosen ? `<button class="pin decision" style="${pos(212, 100)}" data-overlay="decision"><span class="pinface">!</span><span class="pinname">The decision</span></button>` : '';
+  const decision = state.quarter === 4 && !state.turningPointChosen ? `<button class="pin decision" style="${pos(226, 58)}" data-overlay="decision"><span class="pinface">!</span><span class="pinname">The decision</span></button>` : '';
   const active = state.crises.filter((x) => x.status === 'active');
   const glow = active.length ? '<div class="crisisglow"></div>' : '';
   const banner = active.length ? `<div class="banner" title="Answer the crisis letters in time, or ${names.world} is lost">${img('ui-crisis-banner')}${img('icon-crisis', 'bell')}<span>Crisis: ${active.map((x) => esc(c.crises[`${x.param}:${x.side}`].title)).join(' · ')}. Answer before the end of ${when(Math.min(...active.map((x) => x.deadline)))}.</span></div>` : '';
   const folded = edition ? `<button class="paperbtn ${unread ? 'unread' : ''} ${banner ? 'lower' : ''}" data-overlay="paper" title="${esc(`${names.paper}: ${edition.headline}`)}">${img('icon-paper') || '<span class="sheet"><i></i><i></i><i></i></span>'}<span class="paperlabel">${unread ? 'New edition' : esc(names.paper)}</span></button>` : '';
   const mute = `<button class="mutebtn ${banner ? 'lower' : ''}" data-mute title="${isMuted() ? 'Sound is off: turn it on' : 'Sound is on: turn it off'}">${isMuted() ? 'Sound off' : 'Sound on'}</button>`;
-  return `${layers.join('')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${conversations()}`;
+  return `${layers.join('')}${stageGlows(!overlay && screen === 'play')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${conversations()}`;
 }
 
 function clockText(): string {
@@ -975,17 +1016,10 @@ function letterPanel(): string {
   const t = currentTask(), a = currentAmbition();
   if (t) {
     const tag = belongs(t);
-    const arrows = (d: 'up' | 'down', size: string) => (d === 'up' ? '▲' : '▼').repeat(size === 'large' ? 3 : size === 'medium' ? 2 : 1);
-    const fx = t.content.answers.map((ans, i) => {
-      const parts = E.effectiveEffects(t, ans).map((e) => `<i class="${e.dir === 'up' ? 'up' : 'down'}">${arrows(e.dir, e.size)} ${P[e.param]}</i>`);
-      const prog = progressNote(t, ans.progress).replace(/<[^>]+>/g, '');
-      return `<div><b>${i === 0 ? 'First' : 'Second'} answer:</b> ${parts.join(' ') || '<i class="muted">no change</i>'}${prog ? ` <span class="muted">· ${esc(prog)}</span>` : ''}</div>`;
-    }).join('');
-    const canWrite = !useSamples && state.clock.used < state.clock.budget && !timeUp;
-    const own = !canWrite ? '' : ownRefusal ? `<p class="small down">${esc(ownRefusal)}</p>` : ownBusy ? `<p class="small muted ownnote">The Council's clerk is reading your order…</p>` : '';
-    const hints = `<div class="choicefx">${fx}</div>${own}`;
-    return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3><blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
-      ${t.source.kind === 'crisis' ? `<p class="small down">This letter belongs to a crisis. It has to be answered in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance, and it comes because ${names.world} dares. It will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">This cannot wait. Unanswered at the end of ${SEASON[state.quarter].toLowerCase()}, it will cost more than either answer.</p>` : ''}${t.growth ? '<p class="small down">This letter was left unanswered before, and its price has gone up.</p>' : ''}${hints}`;
+    const own = useSamples ? '' : ownRefusal ? `<p class="small down">${esc(ownRefusal)}</p>` : ownBusy ? `<p class="small muted ownnote">The Council's clerk is reading your order…</p>` : '';
+    const noTime = state.clock.used >= state.clock.budget || timeUp ? `<p class="small warnc"><b>No time left this ${SEASON[state.quarter].toLowerCase()}.</b> End it to hear more.</p>` : '';
+    return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3>${noTime}${own}<blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
+      ${t.source.kind === 'crisis' ? `<p class="small down">A crisis letter: answer it in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance: it will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">Urgent: unanswered, it costs more than either answer.</p>` : ''}${t.growth ? '<p class="small down">Left unanswered before: its price has gone up.</p>' : ''}`;
   }
   if (a) {
     const canTalk = state.clock.used < state.clock.budget && !timeUp;
@@ -994,7 +1028,7 @@ function letterPanel(): string {
     const heard = a.known ? `<p class="heard ${a.reckless ? 'down' : 'up'}"><b>What you heard:</b> ${esc((a.reckless ? a.content.ifReckless : a.content.ifSound) ?? (a.reckless ? 'The idea is reckless.' : 'The idea is sound.'))}</p>`
       : `<p class="small muted">You do not know yet whether the idea is sound or reckless. Asking around tells you. ${left > needed ? 'It uses a conversation; you have one to spare.' : 'It uses a conversation: one more letter goes unanswered.'}</p>`;
     return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(a.content.person)} has a bold${a.highRisk ? ', high-risk' : ''} idea</h3><blockquote>${esc(a.content.idea.replace(/^[^:“"]{0,45} says:\s*/i, '').replace(/^[“"]|[”"]$/g, ''))}</blockquote>${heard}
-      <p class="small muted">Backing costs ${P.orbs.toLowerCase()}. A sound idea works about ${Math.round(E.rollOdds(state, a) * 100)} times in 100 and raises ${P.ambio}, and ${P.ambio} holds back the tide. A reckless one does damage and costs ${P.ambio}.${state.params.ambio >= 3 ? ` ${names.world} dares more now, and the ideas are getting wilder.` : ''}</p>`;
+      <p class="small muted">If it works, ${P.ambio} rises, and ${P.ambio} holds back the tide.</p>`;
   }
   // Nobody is speaking: what just happened on the left, what is at stake this year on the right.
   const happened = last ? `<div class="happened"><h3>${esc(last.title)}</h3>${happenedBody()}</div>`
@@ -1006,24 +1040,32 @@ function commandPanel(): string {
   const canTalk = state.clock.used < state.clock.budget && !timeUp;
   const t = currentTask(), a = currentAmbition();
   const tp = state.quarter === 4 && !state.turningPointChosen;
-  const well = (y: number, action: Action | null, label: string, off = false, note = '', h = 18, cls = '') =>
-    `<button class="cmd ${cls} ${off && action ? 'locked' : ''}" style="${inside(2, y, 112, h)}" ${action ? act(action) : ''} ${off || !action ? 'disabled' : ''} title="${esc(note || label)}"><span>${esc(label)}</span></button>`;
+  const well = (y: number, action: Action | null, label: string, off = false, note = '', h = 18, cls = '', sub = '') =>
+    `<button class="cmd ${cls} ${off && action ? 'locked' : ''}" style="${inside(2, y, 112, h)}" ${action ? act(action) : ''} ${off || !action ? 'disabled' : ''} title="${esc(note || label)}"><span>${esc(label)}</span>${sub}</button>`;
   let wells = '';
-  if (t) {
-    // With live generation there is a third way to answer: in the player's own words, in a row of its own under the two answers.
-    const write = !useSamples && canTalk;
-    const h = write ? 13 : 18, step = write ? 14 : 20, top = write ? 1 : 2;
-    wells = t.content.answers.map((ans, i) => { const refused = E.answerRefused(state, t, ans); return well(top + i * step, { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : '', h, write ? 'slim two' : ''); }).join('');
-    if (write) wells += `<div class="own" style="${inside(2, 29, 112, 13)}"><input data-own type="text" maxlength="240" placeholder="Or answer in your own words…" title="The Council's clerk reads what your order would cost. Nothing is free." value="${esc(ownDraft)}" ${ownBusy ? 'disabled' : ''}><button class="ownsend" data-ownsend ${ownBusy ? 'disabled' : ''} title="Send your own answer">${ownBusy ? '…' : '→'}</button></div>`;
-  }
-  else if (a) {
+  const arrows = (d: 'up' | 'down', size: string) => (d === 'up' ? '▲' : '▼').repeat(size === 'large' ? 3 : size === 'medium' ? 2 : 1);
+  // With live generation there is a third way to answer: in the player's own words, in a row of its own under the two answers.
+  const write = !!t && canTalk && !useSamples;
+  const tall = write ? 24 : 30;
+  if (t && canTalk) wells = t.content.answers.map((ans, i) => {
+    const refused = E.answerRefused(state, t, ans);
+    const fx = E.effectiveEffects(t, ans).map((e) => `<i class="${e.dir}">${arrows(e.dir, e.size)}${P[e.param]}</i>`).join('');
+    const prog = t.source.kind === 'main' && ans.progress === 'adds' ? '<i class="up">helps the trouble</i>' : t.source.kind === 'main' && ans.progress === 'takes' ? '<i class="down">trouble worse</i>' : '';
+    return well(2 + i * (tall + 1), { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : '', tall, write ? 'tall three' : 'tall', `<span class="fx">${fx || '<i>no change</i>'}${prog}</span>`);
+  }).join('') + (write ? `<div class="own" style="${inside(2, 52, 112, 12)}"><input data-own type="text" maxlength="240" placeholder="Or answer in your own words…" title="The Council's clerk reads what your order would cost. Nothing is free." value="${esc(ownDraft)}" ${ownBusy ? 'disabled' : ''}><button class="ownsend" data-ownsend ${ownBusy ? 'disabled' : ''} title="Send your own answer">${ownBusy ? '…' : '→'}</button></div>` : '');
+  else if (a && canTalk) {
     const backNote = `Costs ${P.orbs.toLowerCase()}. If it works, ${names.world} gains ${P.ambio}, and ${P.ambio} holds back the tide.`;
     const awayNote = a.known && a.reckless ? 'You know the idea is reckless' : 'They may take the idea elsewhere';
     // Until the player has asked around, asking is a choice of its own, beside backing and turning away.
     const pct = Math.round(E.rollOdds(state, a) * 100);
-    wells = a.known ? well(2, { type: 'back', ambitionId: a.id }, a.reckless ? 'Back it anyway' : `Back the idea · ${pct}%`, !canTalk, backNote) + well(22, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote)
-      : well(1, { type: 'askAround', ambitionId: a.id }, 'Ask around first', !canTalk, 'You hear whether the idea is sound or reckless. Uses a conversation.', 13, 'slim ask')
-        + well(15, { type: 'back', ambitionId: a.id }, `Back it blind · ~${Math.round(pct * (1 - config.odds.recklessShare))}%`, !canTalk, backNote, 13, 'slim') + well(29, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 13, 'slim');
+    const sub = (t: string, cls = '') => `<span class="fx"><i class="${cls}">${t}</i></span>`;
+    wells = a.known
+      ? well(2, { type: 'back', ambitionId: a.id }, a.reckless ? 'Back it anyway' : 'Back the idea', !canTalk, backNote, 30, 'tall', sub(a.reckless ? 'it will do damage' : `works ${pct} in 100 · ▼${P.orbs}`, a.reckless ? 'down' : 'up'))
+        + well(33, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 30, 'tall', sub(a.reckless ? 'costs nothing' : `they leave · ▼${P.independence}`, a.reckless ? 'up' : 'down'))
+      : well(2, { type: 'askAround', ambitionId: a.id }, 'Ask around first', !canTalk, 'You hear whether the idea is sound or reckless. Uses a conversation.', 20, 'tall', sub('uses a conversation'))
+        + well(23, { type: 'back', ambitionId: a.id }, 'Back it blind', !canTalk, backNote, 20, 'tall', sub(`about ${Math.round(pct * (1 - config.odds.recklessShare))} in 100 · ▼${P.orbs}`))
+        + well(44, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 20, 'tall', sub(`they leave · ▼${P.independence}`, 'down'));
+    return wells;
   }
   else wells = '';
   const sockets = [1, 2, 3, 4].map((q, i) => `<span class="socket ${q === state.quarter ? 'now' : q < state.quarter ? 'past' : ''}" style="${inside(2 + 16 * i, 45, 16, 16)}" title="${SEASON[q]}${q === state.quarter ? ' (now)' : ''}">${img(q === state.quarter ? 'ui-season-now' : 'ui-season-socket') || SEASON[q][0]}</span>`).join('');
@@ -1031,6 +1073,7 @@ function commandPanel(): string {
   const left = state.clock.budget - state.clock.used;
   const note = tp ? 'Answer the decision of the year first' : open ? `${open} will go unanswered: ${P.people} ${num(-config.effectSizes[config.openTask.peoplePerQuarter])} each, and their price goes up` : 'Everyone has been heard';
   const ready = !tp && (left <= 0 || open + E.offeredAmbitions(state).length === 0);
+  if (t && canTalk) return wells; // reading a letter: the answers take the whole panel; "Later" in the letter goes back
   return `${wells}${sockets}<button class="cmd end ${ready ? 'ready' : ''}" style="${inside(68, 44, 46, 18)}" ${act({ type: 'endQuarter' })} ${tp ? 'disabled' : ''} title="${esc(note)}"><span>End ${SEASON[state.quarter].toLowerCase()} →</span></button>`;
 }
 /** A position inside a panel, in the pixels of the frame. */
@@ -1116,9 +1159,16 @@ const LORE_ART: Record<string, string[]> = {
   ameron: ['thing-banner-ameron', 'place-port-ameron', 'unit-ship-ameron'],
   qinara: ['thing-banner-qinara', 'place-port-qinara', 'unit-ship-qinara'],
 };
+/**
+ * The whole screen is 480 x 270 frame pixels, scaled by --s. It always fits the window: in quarter steps while there is
+ * room (pixels stay even), and below 1.5 exactly as much as fits, so the frame is never cut off at any window shape.
+ */
 function fit(): void {
-  const s = Math.max(1.5, Math.floor(Math.min(window.innerWidth / 480, window.innerHeight / 270) * 4) / 4);
-  document.documentElement.style.setProperty('--s', String(s));
+  const w = document.documentElement.clientWidth || window.innerWidth, h = document.documentElement.clientHeight || window.innerHeight;
+  if (!w || !h) return; // a hidden page: keep the last scale
+  const exact = Math.min(w / 480, h / 270);
+  const s = exact >= 1.5 ? Math.floor(exact * 4) / 4 : Math.max(0.6, Math.floor(exact * 100) / 100);
+  if (getComputedStyle(document.documentElement).getPropertyValue('--s').trim() !== String(s)) document.documentElement.style.setProperty('--s', String(s));
 }
 
 /** Which music fits what is on screen: tense while something is in the red or a crisis runs, and when Feuria is lost. */
@@ -1144,9 +1194,18 @@ function narrate(): void {
   const open = overlay === 'paper' && edition && !edition.printing ? `e:${edition.id}:${edition.headline}` : screen === 'ended' && paper ? `p:${paper.headline}` : '';
   if (open && open !== headlineSaid) { headlineSaid = open; void narrator.say(open.startsWith('e:') ? edition!.headline : paper!.headline, 'headline'); }
 }
+/** The logo on the start screen: Teo's eight frames stacked, each shown for 110 ms in turn (CSS only, see .logo). */
+const LOGO_FRAMES = ['ui-title-orbs', ...[2, 3, 4, 5, 6, 7, 8].map((f) => `ui-title-orbs-frame${f}`)];
+function logo(): string {
+  if (!hasArt(LOGO_FRAMES[0])) return '';
+  const frames = LOGO_FRAMES.filter(hasArt);
+  return `<div class="logo" role="img" aria-label="${esc(names.world)}" style="--n:${frames.length}">${frames.map((f, k) => `<img class="px" src="/art/${f}.svg" alt="" style="--k:${k}">`).join('')}</div>`;
+}
+
 function render(): void {
   music.set(moodNow());
   narrate();
+  fit();
   const app = document.getElementById('app')!;
   if (screen === 'ended' || screen === 'yearDone') {
     const e = state.ended;
@@ -1177,9 +1236,10 @@ function render(): void {
     return;
   }
   let scroll = '';
-  if (screen === 'briefing' && !entered) scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}<p class="enterline">A story of four years, told with sound.</p>
+  const mast = `${logo() || img('ui-title', 'title')}${hasArt('ui-title-orbs') || hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}`;
+  if (screen === 'briefing' && !entered) scroll = `${mast}<p class="enterline">A story of four years, told with sound.</p>
       <div class="actions"><button class="primary" data-enter>Enter ${esc(names.world)} →</button></div>`;
-  else if (screen === 'briefing') scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+  else if (screen === 'briefing') scroll = `${mast}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
       <div class="actions">${briefingTold !== 'no' || isMuted() ? '' : `<button class="link" data-tell title="Hear the briefing told">▶ Hear it told</button> `}<button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
   else if (screen === 'loading') scroll = `<h1>The year turns…</h1><p class="muted">The story of this year is being written from everything that happened before it. Time stands still while you wait.</p>`;
   else if (screen === 'scene') {
@@ -1235,7 +1295,7 @@ document.addEventListener('click', (ev) => {
   if (el.hasAttribute('data-start')) { sfx.click(); start(); }
   else if (el.hasAttribute('data-go')) { sfx.click(); screen = 'play'; render(); }
   else if (el.dataset.act) dispatch(JSON.parse(el.dataset.act));
-  else if (el.dataset.select !== undefined) { const [kind, ...id] = el.dataset.select.split(':'); selected = kind ? { kind: kind as 'task' | 'amb', id: id.join(':') } : null; overlay = null; (selected ? sfx.select : sfx.back)(); render(); }
+  else if (el.dataset.select !== undefined) { const [kind, ...id] = el.dataset.select.split(':'); selected = kind && selected?.id !== id.join(':') ? { kind: kind as 'task' | 'amb', id: id.join(':') } : null; overlay = null; (selected ? sfx.select : sfx.back)(); render(); }
   else if (el.dataset.overlay !== undefined) {
     const wasPaper = overlay === 'paper';
     overlay = (el.dataset.overlay || null) as typeof overlay;
@@ -1247,6 +1307,11 @@ document.addEventListener('click', (ev) => {
   }
 });
 window.addEventListener?.('resize', fit);
+// Escape closes a letter, or the scroll laid over the map.
+window.addEventListener?.('keydown', (ev) => { if (ev.key !== 'Escape') return; if (overlay && overlay !== 'paper') { overlay = null; render(); } else if (selected) { selected = null; render(); } });
+// The window event does not fire for every change of size (a side pane opening, a zoom): watch the page itself too.
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(document.documentElement);
+window.visualViewport?.addEventListener('resize', fit);
 
 // Optional real-time clock (?clock). When it runs out, the season ends by itself.
 setInterval(() => {

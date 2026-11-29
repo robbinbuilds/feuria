@@ -23,12 +23,13 @@ export function mapPos(x: number, y: number): string {
 }
 /** REGIONS: where the Feurians of a terrazone stand when they want to talk. Chosen on open ground, clear of the towns. */
 export const REGIONS: Record<string, [number, number][]> = {
-  franiona: [[124, 122], [170, 110], [146, 96], [142, 140], [120, 134]],
-  hartmark: [[174, 76], [210, 70], [216, 94], [188, 106], [202, 60]],
-  lowmere: [[250, 38], [286, 60], [272, 84], [250, 118], [133, 70], [304, 100]],
+  // Free spots on each terrazone's land, clear of the six stages, the beacons and the names, spread apart (29 November layout).
+  franiona: [[113, 135], [173, 110], [145, 144]],
+  hartmark: [[184, 111], [207, 110]],
+  lowmere: [[281, 41], [293, 51], [135, 80]],
 };
 /** Where the names of the lands are written. */
-export const LABELS: Record<string, [number, number]> = { franiona: [130, 153], hartmark: [190, 56], lowmere: [284, 118], ameron: [60, 98], qinara: [346, 120] };
+export const LABELS: Record<string, [number, number]> = { franiona: [128, 154], hartmark: [190, 56], lowmere: [292, 122], ameron: [60, 98], qinara: [346, 120] };
 export const SEASONS = ['winter', 'spring', 'summer', 'autumn'] as const;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 
@@ -232,6 +233,9 @@ export const assets: Asset[] = [
   { name: 'ui-slot-crisis', list: 'I', group: 'Interface', w: 144, h: 32 },
   { name: 'ui-slot-selected', list: 'I', group: 'Interface', w: 144, h: 32 },
   { name: 'ui-title', list: 'I', group: 'Interface', w: 240, h: 64 },
+  // The logo of 29 November: eight frames, 110 ms each, shown in turn on the start screen.
+  { name: 'ui-title-orbs', list: 'I', group: 'Interface', w: 232, h: 112 },
+  ...[2, 3, 4, 5, 6, 7, 8].map((f) => ({ name: `ui-title-orbs-frame${f}`, list: 'I', group: 'Interface', w: 232, h: 112 })),
 ];
 // Requested on 29 November with the logic changes (docs/art-requests.md and docs/art-requests-2.md).
 for (const p of WORLD_PARAMS) for (const side of ['low', 'high']) assets.push({ name: `state-${p}-${side}-near`, list: 'B', group: 'Map: in-between states', w: 48, h: 40 });
