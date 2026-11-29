@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 18" width="448" height="72" shape-rendering="crispEdges">
+<g id="button-body">
+<path fill="#312819" d="M2 16h108v1h-108z"/>
+<path fill="#867032" d="M110 3h1v12h-1zM1 15h110v1h-110z"/>
+<path fill="#f5d26b" d="M1 3h1v12h-1z"/>
+</g>
+<g id="button-face">
+<path fill="#c7ab80" d="M109 4h1v10h-1zM2 14h108v1h-108z"/>
+<path fill="#e0cfa8" d="M2 4h107v10h-107z"/>
+</g>
+<g id="button-outline">
+<path fill="#222020" d="M1 0h110v1h-110zM1 17h110v1h-110zM0 1h2v1h-2zM0 16h2v1h-2zM110 1h2v1h-2zM110 16h2v1h-2zM0 2h1v14h-1zM111 2h1v14h-1z"/>
+</g>
+<g id="state-hover-light">
+<path fill="#f5d26b" d="M1 2h1v1h-1zM110 2h1v1h-1z"/>
+<path fill="#f7eabb" d="M2 3h108v1h-108z"/>
+<path fill="#fff1b0" d="M2 1h108v2h-108z"/>
+</g>
+</svg>

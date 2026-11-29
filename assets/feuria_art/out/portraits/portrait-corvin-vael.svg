@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="portrait-corvin-vael">
+  <g id="portrait-corvin-vael_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M28 3h8v1h-8zM26 4h2v1h-2zM36 4h1v1h-1zM36 38h1v1h-1zM25 5h1v1h-1zM25 45h1v1h-1zM37 5h1v1h-1zM37 39h1v1h-1zM23 6h2v1h-2zM38 6h3v1h-3zM22 7h1v1h-1zM22 30h1v6h-1zM22 42h1v1h-1zM41 7h1v1h-1zM21 8h1v1h-1zM21 28h1v2h-1zM21 36h1v3h-1zM42 8h1v1h-1zM42 28h1v4h-1zM20 9h1v1h-1zM20 26h1v2h-1zM20 39h1v1h-1zM43 9h1v1h-1zM43 11h1v1h-1zM43 20h1v1h-1zM43 22h1v6h-1zM43 32h1v3h-1zM19 10h1v2h-1zM19 23h1v3h-1zM44 10h1v1h-1zM44 12h1v8h-1zM44 21h1v1h-1zM44 35h1v3h-1zM18 12h1v2h-1zM18 20h1v3h-1zM26 12h1v1h-1zM26 35h1v1h-1zM26 49h1v1h-1zM17 14h1v6h-1zM23 15h1v1h-1zM23 25h1v1h-1zM28 22h1v1h-1zM35 27h1v1h-1zM24 32h1v1h-1zM40 37h1v1h-1zM45 38h1v1h-1zM46 39h1v1h-1zM18 40h2v1h-2zM47 40h3v1h-3zM16 41h2v1h-2zM50 41h2v1h-2zM14 42h2v1h-2zM52 42h2v1h-2zM11 43h3v1h-3zM54 43h2v1h-2zM9 44h2v1h-2zM56 44h3v1h-3zM7 45h2v1h-2zM59 45h1v1h-1zM6 46h1v1h-1zM60 46h2v1h-2zM4 47h2v1h-2zM62 47h1v12h-1zM3 48h1v3h-1zM2 51h1v4h-1zM1 55h1v3h-1zM56 57h1v1h-1zM0 58h1v1h-1zM1 59h61v1h-61z"/>
+  </g>
+  <g id="portrait-corvin-vael_beard" data-part="beard">
+    <path data-tone="base" fill="#6e4630" d="M24 28h1v1h-1zM40 28h1v2h-1zM24 29h2v1h-2zM25 30h2v1h-2zM39 30h2v2h-2zM25 31h4v2h-4zM33 32h2v2h-2zM38 32h2v1h-2zM26 33h4v1h-4zM37 33h3v1h-3zM27 34h12v2h-12zM29 36h9v1h-9zM30 37h6v1h-6z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M32 28h5v1h-5zM30 29h2v1h-2zM37 29h1v1h-1zM29 30h1v1h-1zM38 30h1v2h-1z"/>
+    <path data-tone="shadow" fill="#553625" d="M24 26h1v2h-1zM24 30h1v1h-1zM41 26h1v6h-1zM25 28h1v1h-1zM25 33h1v1h-1zM26 29h1v1h-1zM26 34h1v1h-1zM27 30h1v1h-1zM35 32h1v2h-1zM40 32h1v2h-1zM30 33h1v1h-1zM39 34h1v2h-1zM27 36h2v1h-2zM38 36h1v1h-1zM29 37h1v1h-1zM36 37h2v1h-2zM30 38h6v1h-6z"/>
+    <path data-tone="shadow" fill="#603c21" d="M37 28h1v1h-1zM37 30h1v1h-1zM32 29h5v1h-5zM38 29h1v1h-1zM30 30h2v1h-2zM29 31h1v2h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_coat" data-part="coat">
+    <path data-tone="base" fill="#353985" d="M22 36h1v1h-1zM22 37h2v1h-2zM22 38h3v1h-3zM21 39h5v1h-5zM20 40h8v1h-8zM44 40h2v1h-2zM18 41h4v1h-4zM23 41h6v2h-6zM44 41h5v1h-5zM16 42h5v1h-5zM43 42h8v1h-8zM14 43h15v1h-15zM42 43h11v1h-11zM11 44h14v1h-14zM27 44h2v1h-2zM41 44h14v1h-14zM9 45h15v1h-15zM27 45h1v1h-1zM39 45h19v1h-19zM7 46h20v1h-20zM38 46h21v1h-21zM6 47h21v1h-21zM28 47h8v1h-8zM38 47h23v6h-23zM4 48h22v1h-22zM30 48h5v1h-5zM4 49h21v1h-21zM30 49h4v1h-4zM4 50h32v1h-32zM3 51h33v3h-33zM37 53h24v3h-24zM3 54h32v1h-32zM2 55h23v1h-23zM26 55h9v1h-9zM2 56h22v2h-22zM28 56h7v2h-7zM37 56h19v1h-19zM57 56h4v2h-4zM37 57h18v1h-18z"/>
+    <path data-tone="base" fill="#e9b28c" d="M26 39h1v1h-1z"/>
+    <path data-tone="shadow" fill="#252a63" d="M45 39h1v1h-1zM46 40h1v1h-1zM22 41h1v1h-1zM49 41h1v1h-1zM21 42h1v1h-1zM51 42h1v1h-1zM53 43h1v1h-1zM25 44h2v1h-2zM55 44h1v1h-1zM55 57h1v1h-1zM24 45h1v1h-1zM24 56h1v2h-1zM28 45h1v1h-1zM58 45h1v1h-1zM27 46h1v2h-1zM59 46h1v1h-1zM36 47h1v1h-1zM36 50h1v4h-1zM61 47h1v11h-1zM26 48h1v1h-1zM28 48h2v1h-2zM35 48h2v1h-2zM25 49h1v1h-1zM25 55h1v1h-1zM34 49h1v1h-1zM35 54h1v4h-1zM26 56h2v1h-2zM56 56h1v1h-1zM1 58h24v1h-24zM26 58h10v1h-10zM37 58h25v1h-25z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M23 36h1v1h-1zM24 37h1v1h-1zM25 38h1v1h-1zM27 39h1v1h-1zM28 40h1v1h-1zM29 41h1v4h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_collar" data-part="collar">
+    <path data-tone="base" fill="#252a63" d="M41 32h1v2h-1zM23 34h1v1h-1zM40 34h2v2h-2z"/>
+    <path data-tone="base" fill="#353985" d="M42 36h1v2h-1zM41 38h3v1h-3zM39 39h5v1h-5zM37 40h6v2h-6zM37 42h5v1h-5zM36 43h5v1h-5zM36 44h3v1h-3z"/>
+    <path data-tone="base" fill="#e9b28c" d="M23 33h1v1h-1zM42 35h1v1h-1zM41 36h1v2h-1zM39 38h2v1h-2zM38 39h1v1h-1zM36 40h1v3h-1zM35 44h1v1h-1z"/>
+    <path data-tone="shadow" fill="#1d214d" d="M24 33h1v4h-1zM40 36h1v1h-1z"/>
+    <path data-tone="shadow" fill="#252a63" d="M43 35h1v3h-1zM43 40h1v2h-1zM44 38h1v2h-1zM42 42h1v1h-1zM41 43h1v1h-1zM39 44h2v1h-2zM36 45h3v1h-3z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M42 32h1v3h-1zM23 35h1v1h-1zM35 45h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_doll-pin" data-part="doll pin">
+    <path data-tone="base" fill="#353985" d="M25 57h1v1h-1z"/>
+    <path data-tone="shadow" fill="#252a63" d="M26 57h2v1h-2z"/>
+    <path data-tone="shadow" fill="#353985" d="M25 56h1v1h-1zM25 58h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_ear" data-part="ear">
+    <path data-tone="base" fill="#f5c29f" d="M42 20h1v1h-1zM42 26h1v2h-1zM42 21h2v1h-2zM20 22h2v1h-2zM41 22h2v4h-2zM20 23h3v3h-3zM21 26h3v2h-3zM22 28h2v1h-2z"/>
+  </g>
+  <g id="portrait-corvin-vael_eye" data-part="eye">
+    <path data-tone="base" fill="#593826" d="M29 21h2v2h-2zM37 21h2v1h-2z"/>
+    <path data-tone="base" fill="#c9c7c0" d="M28 21h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M36 21h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_eyebrow" data-part="eyebrow">
+    <path data-tone="base" fill="#593826" d="M38 18h2v1h-2zM27 19h4v1h-4zM36 19h5v1h-5zM26 20h7v1h-7zM35 20h3v1h-3z"/>
+  </g>
+  <g id="portrait-corvin-vael_forehead" data-part="forehead">
+    <path data-tone="base" fill="#f5c29f" d="M27 12h11v1h-11zM26 13h13v1h-13zM25 14h14v3h-14zM25 17h13v1h-13zM25 18h2v1h-2zM31 18h5v1h-5zM25 19h1v1h-1zM33 19h2v1h-2zM24 20h1v1h-1zM33 20h1v1h-1zM39 20h1v2h-1zM24 21h3v2h-3zM31 21h4v1h-4zM31 22h9v1h-9zM24 23h16v2h-16zM25 25h15v1h-15zM25 26h10v1h-10zM36 26h4v1h-4zM26 27h6v1h-6zM38 27h2v1h-2zM27 28h3v1h-3zM28 29h1v1h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M38 12h1v1h-1zM38 20h1v1h-1zM39 13h1v4h-1zM39 29h1v1h-1zM38 17h2v1h-2zM38 28h2v1h-2zM27 18h4v1h-4zM36 18h2v1h-2zM36 27h2v1h-2zM40 18h1v1h-1zM40 20h1v8h-1zM26 19h1v1h-1zM26 28h1v1h-1zM31 19h2v1h-2zM35 19h1v1h-1zM35 21h1v1h-1zM35 26h1v1h-1zM25 20h1v1h-1zM25 27h1v1h-1zM34 20h1v1h-1zM27 21h1v2h-1zM27 29h1v1h-1zM24 25h1v1h-1zM32 27h3v1h-3zM30 28h2v1h-2zM29 29h1v1h-1zM28 30h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_gold-trim" data-part="gold trim">
+    <path data-tone="base" fill="#353985" d="M30 45h1v1h-1z"/>
+    <path data-tone="base" fill="#e9b28c" d="M29 45h1v1h-1z"/>
+    <path data-tone="shadow" fill="#1c204d" d="M28 49h2v1h-2zM35 49h2v1h-2z"/>
+    <path data-tone="shadow" fill="#292c67" d="M31 45h1v1h-1zM34 45h1v1h-1z"/>
+    <path data-tone="shadow" fill="#cba94b" d="M26 45h1v1h-1zM28 46h10v1h-10zM37 47h1v6h-1zM27 48h1v2h-1zM36 54h1v5h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_hair" data-part="hair">
+    <path data-tone="base" fill="#2e2c2e" d="M18 16h6v3h-6zM19 19h5v1h-5zM19 20h4v1h-4zM19 21h1v1h-1zM22 21h1v1h-1z"/>
+    <path data-tone="base" fill="#312819" d="M40 12h3v5h-3zM24 13h1v1h-1zM41 17h2v2h-2zM41 19h1v1h-1z"/>
+    <path data-tone="base" fill="#6e4630" d="M28 4h7v1h-7zM26 5h10v1h-10zM25 6h12v1h-12zM23 7h17v1h-17zM22 8h19v1h-19zM21 9h21v1h-21zM20 10h23v1h-23zM20 11h6v1h-6zM39 11h3v1h-3zM19 12h6v1h-6zM19 13h5v1h-5zM18 14h5v1h-5zM18 15h4v1h-4z"/>
+    <path data-tone="shadow" fill="#232223" d="M24 15h1v5h-1zM18 19h1v1h-1zM23 20h1v2h-1zM23 23h1v2h-1zM20 21h2v1h-2zM19 22h1v1h-1zM22 22h2v1h-2z"/>
+    <path data-tone="shadow" fill="#261f13" d="M26 11h2v1h-2zM25 12h1v2h-1zM39 12h1v1h-1zM43 12h1v7h-1zM24 14h1v1h-1zM40 17h1v1h-1zM42 19h2v1h-2zM41 20h1v2h-1z"/>
+    <path data-tone="shadow" fill="#553625" d="M35 4h1v1h-1zM36 5h1v1h-1zM37 6h1v1h-1zM40 7h1v1h-1zM41 8h1v1h-1zM42 9h1v1h-1zM42 11h1v1h-1zM43 10h1v1h-1zM28 11h11v1h-11zM23 14h1v1h-1zM22 15h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_lip" data-part="lip">
+    <path data-tone="base" fill="#f5c29f" d="M30 31h2v1h-2zM36 31h2v2h-2zM30 32h3v1h-3zM31 33h2v1h-2zM36 33h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_mouth" data-part="mouth">
+    <path data-tone="base" fill="#c99470" d="M32 30h1v1h-1zM36 30h1v1h-1zM32 31h4v1h-4z"/>
+    <path data-tone="base" fill="#e9b28c" d="M33 30h3v1h-3z"/>
+  </g>
+  <g id="portrait-corvin-vael_neck" data-part="neck">
+    <path data-tone="base" fill="#f5c29f" d="M25 36h1v1h-1zM26 37h2v1h-2zM38 37h1v1h-1zM28 38h1v1h-1zM29 39h7v1h-7zM30 40h5v4h-5zM32 44h2v1h-2z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M25 34h1v2h-1zM25 37h1v1h-1zM26 36h1v1h-1zM39 36h1v2h-1zM28 37h1v1h-1zM28 39h1v1h-1zM26 38h2v1h-2zM29 38h1v1h-1zM29 40h1v1h-1zM37 38h2v1h-2zM36 39h1v1h-1zM35 40h1v4h-1zM30 44h2v1h-2zM34 44h1v1h-1zM32 45h2v1h-2z"/>
+  </g>
+  <g id="portrait-corvin-vael_nose" data-part="nose">
+    <path data-tone="base" fill="#2e2c2e" d="M22 29h2v1h-2zM23 30h1v1h-1zM23 31h2v1h-2z"/>
+    <path data-tone="base" fill="#e9b28c" d="M23 32h1v1h-1z"/>
+  </g>
+  <g id="portrait-corvin-vael_hollow-pin" data-part="hollow pin">
+    <path data-tone="base" fill="#222020" d="M15 45h3v1h-3zM14 46h1v2h-1zM14 50h1v2h-1zM18 46h1v2h-1zM18 50h1v2h-1zM13 48h1v2h-1zM19 48h1v2h-1zM16 51h1v1h-1zM15 52h1v1h-1zM17 52h1v1h-1z"/>
+    <path data-tone="base" fill="#8c6a45" d="M15 51h1v1h-1zM17 51h1v1h-1z"/>
+    <path data-tone="base" fill="#8f8f92" d="M17 47h1v1h-1zM17 50h1v1h-1zM18 49h1v1h-1z"/>
+    <path data-tone="base" fill="#a2a2a4" d="M14 48h5v1h-5zM14 49h2v1h-2zM17 49h1v1h-1zM15 50h2v1h-2z"/>
+    <path data-tone="base" fill="#bfe8ff" d="M16 49h1v1h-1z"/>
+    <path data-tone="base" fill="#c9c7c0" d="M15 46h3v1h-3zM15 47h2v1h-2z"/>
+  </g>
+</g>
+</svg>

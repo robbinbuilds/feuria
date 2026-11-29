@@ -1,0 +1,987 @@
+// The game page, laid out like a strategy game: a resource bar on top, the world view in the middle,
+// the Feurians who are waiting on the right, and a command panel along the bottom.
+// It reads the engine state and sends actions. It never changes a parameter itself.
+// Pictures come from src/ui/public/art by name (see src/art/manifest.ts). Where one is missing, a plain box stands in.
+import { defaultConfig } from '../config.ts';
+import { briefing, yearContent } from '../content/index.ts';
+import { lore } from '../content/lore.ts';
+import * as E from '../engine/index.ts';
+import type { Action, AmbitionState, FinalType, GameEvent, GameState, Param, ResultLabel, TaskState, WorldParam } from '../engine/index.ts';
+import { LABELS, REGIONS, mapPos, sizeOf } from '../art/manifest.ts';
+import { STATE_SPOT } from '../art/scene.ts';
+import { drawMap } from './mapview.ts';
+import { names } from '../names.ts';
+import { isMuted, sfx, toggleMuted } from './sound.ts';
+
+const YEARS_PLAYABLE = 4;
+
+const query = new URLSearchParams(location.search);
+const seed = Number(query.get('seed') ?? Math.floor(Math.random() * 1e9));
+const realClock = query.has('clock'); // the real-time clock is off unless asked for: conversations are the limit
+const config = defaultConfig;
+const P = names.params;
+
+type Screen = 'briefing' | 'loading' | 'scene' | 'play' | 'yearDone' | 'ended';
+const useSamples = query.has('samples'); // ?samples plays the hand-written years, without generating anything
+let source = ''; // where the content of the current year came from, shown in the testing panel
+interface Paper { headline: string; subhead: string; lead: string[]; years: string[]; voices: { who: string; quote: string }[]; beyond: string; editorial: string[]; notice: string }
+let paper: Paper | null = null; // the last edition, once it is written
+let paperNote = '';
+// What happened in each year, in words: the last edition of the paper is written from it.
+let chronicle: { year: number; troubles: string[]; decision: string; result: string }[] = [];
+const chapter = (year: number) => chronicle.find((c) => c.year === year) ?? chronicle[chronicle.push({ year, troubles: [], decision: '', result: '' }) - 1];
+let state: GameState = E.createGame(config, seed);
+let screen: Screen = 'briefing';
+let log: string[] = [];
+let last: { title: string; lines: string[]; story?: string | null; twist?: 'lucky' | 'setback' } | null = null; // story: what followed, in words (null while it is being written)
+let storyCount = 0; // what the last action did
+let before: GameState['params'] | null = null; // parameters before the last action, to show the change
+let selected: { kind: 'task' | 'amb'; id: string } | null = null; // who the player is talking to
+let overlay: 'decision' | 'stakes' | 'report' | 'paper' | 'lore' | null = null;
+let loreKey = ''; // the land the player asked about // the scroll laid over the map
+let reportImages: string[] = []; // pictures that belong to what just happened
+// The paper that appears when a season ends: facts from the game, wording from a template until the generator answers.
+interface Edition { id: string; no: number; year: number; quarter: number; headline: string; kicker: string; article: string[]; briefs: { headline: string; text: string }[]; voice: { who: string; quote: string }; beyond: string; notice: string; exchange: [Param, number, number][]; council: string[]; images: string[]; written: string; printing: boolean; picture?: string; drawn?: string; drawing?: boolean }
+// What each decision of the year left standing on the map: drawn while the game is played.
+let monuments: { year: number; svg: string; name: string }[] = [];
+const MONUMENT_SPOT: [number, number][] = [[262, 106], [222, 120], [128, 112], [306, 72]];
+const asImage = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
+let edition: Edition | null = null;
+let seasonStart: GameState['params'] | null = null; // the parameters when the season began
+let seasonFacts: { rank: number; headline: string; text: string }[] = []; // what happened this season, most important first by rank
+let unread = false; // an edition the player has not opened yet
+let freshEdition = false; // the paper was laid down by the end of a season, not picked up by the player
+let yearTurns = false; // the year is over: the next one begins when the paper is put down
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const firstSentence = (t: string) => (t.match(/^[^.!?]+/)?.[0] ?? t).trim();
+let secondsLeft = 0;
+let timeUp = false;
+
+const SEASON = ['', 'Winter', 'Spring', 'Summer', 'Autumn'];
+const ABOUT: Record<Param, string> = {
+  roots: 'The land, its resources and its nature.',
+  orbs: 'Prosperity. The tide takes some every season.',
+  aether: 'Innovation. Costly now, pays back later. The others move faster: the tide takes some every season.',
+  unity: `How well the ${names.zones} hold together.`,
+  people: `Wellbeing: do ${names.inhabitants} feel heard?`,
+  independence: `How little ${names.world} relies on ${names.rivals.ameron} and ${names.rivals.qinara}. The tide takes some every season.`,
+  ambio: `Collective ambition: what ${names.world} dares. It holds back the tide, draws ${names.inhabitants} with ideas and opens chances. It also makes the ideas wilder. Earned by backing ideas and by solving a trouble at its root.`,
+};
+const RESULT: Record<ResultLabel, [string, string]> = {
+  groundReady: ['The ground is ready', 'Both of the year\'s great troubles were handled, so the bold step lands on solid ground.'],
+  boldHalf: ['Bold on half the ground', 'One of the year\'s great troubles was left unsolved. The bold step holds, but not everyone can follow it.'],
+  overreach: ['Overreach', 'Neither of the year\'s great troubles was solved. The ground was not ready, and the bold step costs dearly.'],
+  soundConsolidation: ['Sound consolidation', 'Both of the year\'s great troubles were handled, and the careful choice keeps what was won.'],
+  holdingOn: ['Holding on', `One of the year's great troubles was left unsolved. ${names.world} holds on, no more.`],
+  decline: ['Decline', `Neither of the year's great troubles was solved, and nothing new was dared. ${names.world} slides.`],
+};
+const FINAL: Record<FinalType, [string, string]> = {
+  balanceThroughAmbition: [`${names.world} in balance, on its own terms`, `The land is healthy, the homes are warm and the ${names.zones} hold together. None of it came from standing still: ${names.world} dared, and it had the ground to dare on.`],
+  stoodStill: [`${names.world} stood still`, `Nothing is broken. But ${names.world} never once dared, and every year it was worth a little less to have been careful. ${names.rivals.ameron} and ${names.rivals.qinara} did not wait.`],
+  spent: [`${names.world} dared, and has nothing left to dare with`, `${names.world} is in balance today. But its ${P.ambio.toLowerCase()} is spent, and nobody is left with a bold idea for tomorrow.`],
+  overreached: [`${names.world} reached too far`, `${names.world} dared again and again before the ground was ready. It still stands, but it has paid for every step.`],
+  heldForNow: [`${names.world} holds, for now`, `${names.world} is in balance today, and it dared to get there. But the tide still pulls, a little harder every year, and what was dared was not enough to turn it. ${names.world} has bought time. It has not bought a future.`],
+  outOfBalance: [`${names.world} ends out of balance`, `The four years are over, and ${names.world} is not in balance.`],
+};
+const STANDING: Record<string, string> = {
+  'orbs:low': `Homes go cold: ${P.people} falls every quarter.`,
+  'orbs:high': `Comfort: fewer ambitious ${names.inhabitants} appear.`,
+  'roots:low': `The land is exhausted: ${P.people} falls and ${names.inhabitants} leave.`,
+  'roots:high': `An untouched reserve: nothing can be built, so ${P.aether} cannot rise.`,
+  'aether:low': `Reliance on outside tools: ${P.independence} slips faster.`,
+  'aether:high': `Change too fast: ${P.roots} erode.`,
+  'unity:low': `The ${names.zones} act alone: the bold option at the turning point is locked.`,
+  'unity:high': 'Rigid consensus: fewer conversations fit in a quarter.',
+  'people:low': 'Protests: letters left unanswered get worse twice as fast.',
+  'people:high': 'High expectations: the costliest answers are refused.',
+  'independence:low': 'Outsiders set the terms.',
+  'independence:high': `Isolation: ${P.orbs} fall.`,
+};
+const REASON: Record<string, string> = {
+  listened: 'someone was heard',
+  turnedAway: `they took the idea to ${names.rivals.ameron}`,
+  slip: 'the tide', tideTurned: 'the tide has turned', ideaTried: 'an idea was tried', troubleSolved: 'a trouble solved at its root', openTask: 'a letter left unanswered', backing: 'backing the idea',
+  recklessIdea: 'the idea was reckless', boldOption: 'the bold decision', ideaWorked: 'the idea worked',
+  eventIgnored: 'an urgent letter went unanswered',
+  crisisCompleted: 'the crisis is over', aetherReturn: `${P.aether} pays back`,
+};
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const num = (n: number) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
+const chip = (param: Param, delta: number) => `<i class="${delta > 0 ? 'up' : 'down'}">${P[param]} ${num(delta)}</i>`;
+const when = (abs: number) => `${SEASON[((abs - 1) % 4) + 1].toLowerCase()} of year ${Math.ceil(abs / 4)}`;
+const act = (a: Action) => `data-act='${esc(JSON.stringify(a))}'`;
+
+// The content of a year is generated on the server from everything that happened before it.
+// While it loads nothing runs. If generation is unavailable or fails its checks, the hand-written sample year is used.
+const pending = new Map<string, Promise<{ content: E.YearContent; note: string }>>();
+function requestYear(s: GameState): Promise<{ content: E.YearContent; note: string }> {
+  const ctx = E.scenarioContext(s);
+  const key = JSON.stringify(ctx);
+  if (!pending.has(key)) pending.set(key, (async () => {
+    if (!useSamples) try {
+      const r = await fetch('/api/year', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key });
+      const g = await r.json();
+      if (g.content && E.validateYear(g.content).length === 0)
+        return { content: g.content, note: g.source === 'generated' ? `generated by ${g.model} in ${(g.ms / 1000).toFixed(1)}s, attempt ${g.attempts}` : `hand-written sample (generation failed: ${(g.errors ?? []).slice(0, 3).join('; ')})` };
+    } catch { /* no server: fall through to the sample */ }
+    return { content: yearContent(ctx), note: 'hand-written sample' };
+  })());
+  return pending.get(key)!;
+}
+async function beginYear(): Promise<void> {
+  screen = 'loading';
+  render();
+  const { content, note } = await requestYear(state);
+  source = note;
+  dispatch({ type: 'beginYear', content });
+  if (state.year === 1 && editionCount === 0) makeOpening();
+  screen = 'scene';
+  render();
+}
+function worldInWords(): string[] {
+  return E.WORLD_PARAMS.map((p) => { const side = E.zone(state, p); return side ? `${P[p]} is too ${side}. ${STANDING[`${p}:${side}`]}` : `${P[p]} is in balance.`; });
+}
+/** The last edition when nothing could be generated: plain, from what is known. */
+function plainPaper(): Paper {
+  const e = state.ended!;
+  const lost = e.kind === 'lost';
+  const cr = lost ? state.content!.crises[`${e.param}:${e.side}`] : null;
+  const fell = e.kind === 'lost' && e.collapse ? e.collapse.map((x) => `${P[x.param]} too ${x.side}`).join(', ') : '';
+  const [headline, text] = lost ? (fell ? [`${names.world} comes apart`, `Too much gave way at once: ${fell}. No Council can answer so much in one season. One by one the ${names.zones} look to themselves, and to whoever across the sea will have them.`] : [`${names.world} is lost`, `${cr!.title}. ${cr!.text} The crisis was not answered in time.`]) : FINAL[e.type];
+  const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '');
+  const named = (outcome: string) => state.facts.filter((f) => f.kind === 'ambition' && f.outcome === outcome).map((f) => (f.kind === 'ambition' ? f.person.split(',')[0] : ''));
+  const stayed = named('backed'), left = named('turnedAway');
+  const tideNow = E.tide(state);
+  const people = [
+    stayed.length ? `${list(stayed)} ${stayed.length === 1 ? 'was' : 'were'} backed, and built ${stayed.length === 1 ? 'an idea' : 'their ideas'} in ${names.world}.` : `Not one ${names.inhabitant} with an idea was backed.`,
+    left.length ? `${list(left)} ${left.length === 1 ? 'was' : 'were'} turned away, and took ${left.length === 1 ? 'the idea' : 'their ideas'} across the sea.` : '',
+    tideNow.orbs > 0 ? `By the end the tide took ${tideNow.orbs} from the chests every season${E.heldBack(state) ? '' : ', and nothing held it back'}.` : `By the end the tide had turned: the chests no longer emptied by themselves.`,
+  ].filter(Boolean);
+  return {
+    headline, subhead: lost ? `The outsider's time in ${names.world} ends early.` : `Four years after the outsider arrived, ${names.world} takes stock.`,
+    lead: [text, E.redZones(state).map((r) => state.content!.crises[`${r.param}:${r.side}`]).map((c) => `${c.title}. ${c.text}`).join(' ') || `Every part of ${names.world} is in balance.`, people.join(' ')].filter(Boolean),
+    years: chronicle.map((c) => `Year ${c.year}: ${[...c.troubles, c.decision && `In autumn: “${c.decision}”.`, c.result].filter(Boolean).join(' ')}`),
+    voices: [], beyond: '', editorial: [], notice: '',
+  };
+}
+function requestEnding(): void {
+  const e = state.ended;
+  if (!e) return;
+  paper = null; paperNote = 'the presses are running';
+  if (useSamples) { paper = plainPaper(); paperNote = 'plain edition, nothing generated'; return; }
+  const type = e.kind === 'final' ? e.type : `${e.param} too ${e.side}`;
+  const meaning = e.kind === 'final' ? FINAL[e.type].join('. ') : `${names.world} is lost in year ${e.year}: ${e.collapse ? `too much was in the red at once (${e.collapse.map((x) => `${P[x.param]} too ${x.side}`).join(', ')}).` : 'a crisis was not answered in time.'} ${state.content!.crises[`${e.param}:${e.side}`].title}. ${STANDING[`${e.param}:${e.side}`]}`;
+  fetch('/api/ending', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: e.kind, type, meaning, context: E.scenarioContext(state), state: worldInWords(), years: chronicle }) })
+    .then((r) => r.json())
+    .then((g) => { paper = g.paper ?? plainPaper(); paperNote = g.paper ? 'written by the generator' : `plain edition (generation failed: ${(g.errors ?? []).slice(0, 2).join('; ')})`; render(); })
+    .catch(() => { paper = plainPaper(); paperNote = 'plain edition, no generator'; render(); });
+}
+
+function reason(r: string): string {
+  if (r.startsWith('standing:')) return STANDING[r.slice(9)] ?? r;
+  return REASON[r] ?? '';
+}
+function describe(e: GameEvent, s: GameState): string | null {
+  const c = s.content!;
+  switch (e.type) {
+    case 'param': { const why = reason(e.reason); return `${chip(e.param, e.delta)}${why ? ` <span class="muted">${esc(why)}</span>` : ''}`; }
+    case 'blocked': return `${P[e.param]} could not rise. ${esc(STANDING[e.reason] ?? '')}`;
+    case 'quarterStarted': return null;
+    case 'ambitionAppeared': return `<b>An ambitious ${names.inhabitant} has come to see you</b>${e.highRisk ? ', with a high-risk idea' : ''}.`;
+    case 'asked': return null;
+    case 'backed': {
+      const a = s.ambitions.find((x) => x.id === e.ambitionId);
+      const blind = a && !a.known ? ' <span class="muted">You backed it without asking around first.</span>' : '';
+      if (e.outcome === 'success') return `<b>The idea was sound, and it worked.</b> ${esc(a?.content.worked ?? '')} ${names.world} dares a little more.`;
+      if (e.outcome === 'failed') return `<b>The idea was sound, but it did not work out.</b> ${esc(a?.content.failed ?? '')} Even a good idea works only about ${a ? Math.round(E.rollOdds(s, a) * 100) : 65} times in 100. The orbs are spent.`;
+      return `<b>The idea was reckless.</b> ${esc(a?.content.wentWrong ?? a?.content.ifReckless ?? '')}${blind}`;
+    }
+    case 'turnedAway': return e.cost ? `They pack their things and leave for ${names.rivals.ameron}.` : 'The idea was reckless. Nothing is lost by saying no.';
+    case 'mainRevealed': return `<b>You now see the larger problem</b> behind these letters: ${esc(c.mainTasks[e.index].title)}.`;
+    case 'mainResolved': { const m = c.mainTasks[e.index]; return `<b>${esc(m.title)}: ${e.success ? 'it turned out well' : 'it went wrong'}.</b> ${esc((e.success ? m.succeeded : m.failed) ?? '')} <span class="muted">(${e.progress} in its favour, ${e.line} needed)</span>`; }
+    case 'eventHappened': { const x = c.events?.find((k) => k.id === e.eventId); return !x ? null : x.opportunity ? `<b class="up">A chance: ${esc(x.title)}.</b> ${esc(x.text)} It comes because ${names.world} dares. It will not be offered twice.` : `<b class="warnc">Word has come: ${esc(x.title)}.</b> ${esc(x.text)} An urgent letter is waiting. It will not wait beyond this season.`; }
+    case 'eventIgnored': { const x = c.events?.find((k) => k.id === e.eventId); return !x ? null : `<b class="${x.opportunity ? 'muted' : 'down'}">${esc(x.title)}: nobody answered.</b> ${esc(x.ignoredText ?? '')}`; }
+    case 'twist': return null; // told with the story of the answer
+    case 'crisisStarted': { const cr = c.crises[`${e.param}:${e.side}`]; return `<b class="down">Crisis: ${esc(cr.title)}.</b> ${esc(cr.text)} Answer its letters before the end of ${when(e.deadline)}, or ${names.world} is lost.`; }
+    case 'crisisCompleted': return `<b class="up">The crisis is over.</b> ${P[e.param]} is back in balance.`;
+    case 'turningPoint': return `<b>${RESULT[e.label][0]}.</b> ${RESULT[e.label][1]} ${P.orbs} and ${P.independence} will slip ${e.choice === 'B' ? 'more slowly' : 'faster'} from now on.`;
+    case 'yearEnded': return null;
+    case 'ended': return e.ending.kind === 'lost' ? `<b class="down">${names.world} is lost.</b>` : '<b>The journey ends.</b>';
+  }
+}
+
+function titleOf(s: GameState, a: Action): string {
+  switch (a.type) {
+    case 'answer': { const t = s.tasks.find((x) => x.id === a.taskId)!; return `You answered ${t.content.from?.split(',')[0] ?? 'them'}`; }
+    case 'askAround': { const am = s.ambitions.find((x) => x.id === a.ambitionId)!; return `You asked around about ${am.content.person.split(',')[0]}`; }
+    case 'back': return `You backed ${s.ambitions.find((x) => x.id === a.ambitionId)!.content.person.split(',')[0]}`;
+    case 'turnAway': return `You turned ${s.ambitions.find((x) => x.id === a.ambitionId)!.content.person.split(',')[0]} away`;
+    case 'turningPoint': { const tp = s.content!.turningPoint; return `You chose: “${a.choice === 'bold' ? tp.bold.label : tp.safe.find((v) => v.id === a.choice)!.label}”`; }
+    case 'endQuarter': return `${SEASON[s.quarter]} is over`;
+    case 'beginYear': return '';
+  }
+}
+
+function dispatch(action: Action): void {
+  let res;
+  try { res = E.apply(state, action); } catch (err) { last = { title: 'That is not possible', lines: [esc((err as Error).message)] }; return render(); }
+  const title = titleOf(state, action);
+  const lines: string[] = [];
+  reportImages = [];
+  selected = null;
+  if (action.type === 'askAround') {
+    const a = res.state.ambitions.find((x) => x.id === action.ambitionId)!;
+    lines.push(esc((a.reckless ? a.content.ifReckless : a.content.ifSound) ?? (a.reckless ? 'They say the idea is reckless.' : 'They say the idea is sound.')));
+  }
+  if (action.type === 'answer') {
+    const t = state.tasks.find((x) => x.id === action.taskId)!;
+    const given = t.content.answers.find((x) => x.id === action.answer)!;
+    lines.push(`<em>“${esc(given.label)}”</em>`);
+    const note = progressNote(t, given.progress);
+    if (note) lines.push(note);
+  }
+  const context = state.content ? state : res.state;
+  if (action.type === 'answer') { const t = state.tasks.find((x) => x.id === action.taskId)!; seasonFacts.push({ rank: 1, headline: t.content.title, text: `The outsider told ${t.content.from ?? 'a Feurian'}, about "${t.content.title}": "${t.content.answers.find((x) => x.id === action.answer)!.label}".` }); }
+  for (const e of res.events) {
+    const cc = context.content!;
+    if (e.type === 'mainResolved') { const m = cc.mainTasks[e.index]; const told = (e.success ? m.succeeded : m.failed) ?? ''; seasonFacts.push({ rank: 5, headline: firstSentence(told) || m.title, text: `${m.title}: ${e.success ? 'it turned out well' : 'it went wrong'}. ${told}` }); }
+    if (e.type === 'eventHappened') { const x = cc.events?.find((k) => k.id === e.eventId); if (x) seasonFacts.push({ rank: 4, headline: x.title, text: `It happened this season: ${x.title}. ${x.text}` }); }
+    if (e.type === 'eventIgnored') { const x = cc.events?.find((k) => k.id === e.eventId); if (x) seasonFacts.push({ rank: 4, headline: x.title, text: `${x.title}. The Council gave no answer. ${x.ignoredText ?? ''}` }); }
+    if (e.type === 'crisisStarted') { const cr = cc.crises[`${e.param}:${e.side}`]; seasonFacts.push({ rank: 4, headline: cr.title, text: `A crisis has begun: ${cr.title}. ${cr.text}` }); }
+    if (e.type === 'crisisCompleted') seasonFacts.push({ rank: 3, headline: 'A crisis passes', text: `A crisis was answered in time. ${plain(describe(e, context) ?? '')}` });
+    if (e.type === 'backed') { const who = state.ambitions.find((x) => x.id === e.ambitionId)!.content.person; seasonFacts.push({ rank: 3, headline: e.outcome === 'success' ? `${who.split(',')[0]}'s idea works` : e.outcome === 'failed' ? `${who.split(',')[0]}'s idea comes to nothing` : `${who.split(',')[0]}'s idea does damage`, text: `The outsider backed ${who}. ${plain(describe(e, context) ?? '')}` }); }
+    if (e.type === 'turnedAway' && e.cost) { const who = state.ambitions.find((x) => x.id === e.ambitionId)!.content.person; seasonFacts.push({ rank: 2, headline: `${who.split(',')[0]} leaves ${names.world}`, text: `${who} was turned away and left ${names.world}.` }); }
+    if (e.type === 'turningPoint') seasonFacts.push({ rank: 6, headline: title.replace(/^You chose: /, '').replace(/[“”]/g, ''), text: `The decision of the year: ${title.replace(/^You chose: /, '')}. ${RESULT[e.label].join('. ')}` });
+    if (e.type === 'mainResolved') { const m = context.content!.mainTasks[e.index]; chapter(state.year).troubles.push(`${m.title}: ${e.success ? 'it turned out well' : 'it went wrong'}. ${(e.success ? m.succeeded : m.failed) ?? ''}`); }
+    if (e.type === 'mainResolved') reportImages.push(`trouble-${context.content!.mainTasks[e.index].problemId ?? ''}-${e.success ? 'good' : 'bad'}`);
+    if (e.type === 'crisisStarted') reportImages.push(`crisis-${e.param}-${e.side}`);
+    if (e.type === 'turningPoint') reportImages.push(`tp${state.year}-${action.type === 'turningPoint' ? action.choice : ''}`);
+    if (e.type === 'turningPoint') { const c = chapter(state.year); c.decision = title.replace(/^You chose: /, '').replace(/[“”]/g, ''); c.result = RESULT[e.label].join('. '); }
+    if (e.type === 'quarterStarted') {
+      secondsLeft = e.budget * config.clock.secondsPerConversation;
+      timeUp = false;
+      continue;
+    }
+    const t = describe(e, context);
+    if (t) lines.push(t);
+  }
+  {
+    const tw = E.tide(state), tn = E.tide(res.state);
+    if (res.state.phase !== 'ended' && tn.orbs !== tw.orbs) {
+      const eased = tn.orbs < tw.orbs;
+      const turned = tn.orbs <= 0 && tn.independence <= 0;
+      const text = turned && eased ? `<b class="up">The tide has turned.</b> ${names.world} dares enough to hold its own: ${P.orbs} ${tn.orbs === 0 ? 'no longer fall' : `now rise by ${-tn.orbs} a season`}.`
+        : eased ? `<b class="up">The tide eases.</b> ${names.world} dares more: ${P.orbs} now ${num(-tn.orbs)} a season, where it was ${num(-tw.orbs)}.`
+        : `<b class="down">The tide pulls harder.</b> ${P.orbs} now ${num(-tn.orbs)} a season, where it was ${num(-tw.orbs)}.`;
+      lines.push(text);
+      seasonFacts.push({ rank: turned && eased ? 6 : 3, headline: turned && eased ? 'The tide turns' : eased ? 'The tide eases' : 'The tide pulls harder', text: plain(text) });
+    }
+  }
+  if (action.type !== 'beginYear') {
+    before = state.params;
+    last = { title, lines };
+    overlay = action.type === 'endQuarter' || action.type === 'turningPoint' ? 'report' : null;
+    log = [`<div class="head">Year ${state.year}, ${SEASON[state.quarter].toLowerCase()}: ${esc(title)}</div>`, ...lines.map((l) => `<div>${l}</div>`), ...log];
+  }
+  const decided = res.events.find((e) => e.type === 'turningPoint');
+  if (decided?.type === 'turningPoint' && action.type === 'turningPoint' && !useSamples) {
+    const tp = state.content!.turningPoint, year = state.year;
+    const opt = action.choice === 'bold' ? tp.bold : tp.safe.find((x) => x.id === action.choice)!;
+    fetch('/api/monument', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision: tp.title, text: tp.text, chosen: opt.label, chosenText: opt.text, result: RESULT[decided.label].join('. ') }) })
+      .then((r) => r.json()).then((g) => { if (g.svg && !monuments.some((m) => m.year === year)) { monuments.push({ year, svg: g.svg, name: g.name || 'A new landmark' }); chapter(year).result += ` It left ${names.world} with ${g.name || 'a new landmark'}.`; render(); } }).catch(() => {});
+  }
+  if (action.type === 'answer' && last) {
+    const t = state.tasks.find((x) => x.id === action.taskId)!;
+    const tw = res.events.find((e) => e.type === 'twist');
+    const twist = tw?.type === 'twist' ? tw.kind : null;
+    const moved = res.events.filter((e) => e.type === 'param' && e.reason === 'answer') as Extract<GameEvent, { type: 'param' }>[];
+    const amount = (d: number) => (Math.abs(d) >= config.effectSizes.large ? 'sharply' : Math.abs(d) >= config.effectSizes.medium ? 'clearly' : 'a little');
+    const MEANS: Record<string, string> = { roots: 'the land and its nature', orbs: 'the orbs in the chests (prosperity)', aether: `${names.world}'s own aether craft`, unity: `how well the ${names.zones} hold together`, people: `how ${names.inhabitants} feel about their lives`, independence: `how little ${names.world} leans on ${names.rivals.ameron} and ${names.rivals.qinara}` };
+    const chosen = t.content.answers.find((x) => x.id === action.answer)!;
+    const other = t.content.answers.find((x) => x.id !== action.answer)!;
+    const plainStory = twist === 'lucky' ? 'It went better than anyone had reckoned.' : twist === 'setback' ? 'It did not go as planned, and it cost more than anyone had reckoned.' : '';
+    if (twist) last.twist = twist;
+    const fact = seasonFacts[seasonFacts.length - 1];
+    if (useSamples) last.story = plainStory;
+    else {
+      last.story = null;
+      const mine = ++storyCount, forLast = last;
+      const done = (text: string) => { forLast.story = text; if (text && fact) fact.text += ` What followed: ${text}`; if (mine === storyCount && last === forLast) render(); };
+      const timer = setTimeout(() => { if (forLast.story === null) done(plainStory); }, 9000);
+      fetch('/api/outcome', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        letter: { from: t.content.from ?? `a ${names.inhabitant}`, title: t.content.title, text: t.content.text }, answer: chosen.label, other: other.label,
+        changes: moved.map((m) => `${MEANS[m.param] ?? m.param} ${m.delta > 0 ? 'rose' : 'fell'} ${amount(m.delta)}`), twist, state: worldInWords().filter((w) => !w.endsWith('in balance.')),
+      }) }).then((r) => r.json()).then((g) => { clearTimeout(timer); if (forLast.story === null) done(g.text ?? plainStory); }).catch(() => { clearTimeout(timer); if (forLast.story === null) done(plainStory); });
+    }
+  }
+  playFor(action, res.events, state, res.state);
+  if (action.type === 'endQuarter' && res.state.phase !== 'ended') { makeEdition(state, res.state); overlay = 'paper'; unread = false; freshEdition = true; }
+  if (action.type === 'beginYear' || action.type === 'endQuarter') { seasonStart = { ...res.state.params }; seasonFacts = []; }
+  state = res.state;
+  if (action.type === 'turningPoint' && state.year < YEARS_PLAYABLE) {
+    // The path is known now: start writing next year while the player finishes this one.
+    try { const next = E.apply(state, { type: 'endQuarter' }).state; if (next.phase === 'awaitingYear') void requestYear(next); } catch { /* not yet */ }
+  }
+  if (state.phase === 'ended') { screen = 'ended'; requestEnding(); }
+  else if (state.phase === 'awaitingYear' && action.type !== 'beginYear') {
+    if (state.year > YEARS_PLAYABLE) screen = 'yearDone';
+    else yearTurns = true; // the paper first; the new year begins when it is put down
+  }
+  render();
+}
+
+/** The sound of what just happened. */
+function playFor(action: Action, events: GameEvent[], was: GameState, now: GameState): void {
+  const has = <T extends GameEvent['type']>(type: T) => events.find((e) => e.type === type) as Extract<GameEvent, { type: T }> | undefined;
+  const ended = has('ended');
+  if (ended) return ended.ending.kind === 'lost' ? sfx.lost() : sfx.ending();
+  const twisted = has('twist');
+  if (twisted) setTimeout(() => (twisted.kind === 'lucky' ? sfx.good() : sfx.missed()), 150);
+  if (action.type === 'answer') { sfx.stamp(); if (events.some((e) => e.type === 'param' && e.param === 'orbs')) sfx.coin(0.12); }
+  if (action.type === 'askAround') sfx.ask();
+  const backed = has('backed');
+  if (backed) { sfx.coin(0); setTimeout(() => (backed.outcome === 'success' ? sfx.success() : backed.outcome === 'failed' ? sfx.fail() : sfx.reckless()), 260); }
+  if (action.type === 'turnAway') sfx.leave();
+  if (action.type === 'turningPoint') sfx.decision();
+  if (action.type === 'endQuarter') { sfx.bell(); const m = has('mainResolved'); if (m) (m.success ? sfx.good() : sfx.bad()); setTimeout(() => sfx.paper(), 700); }
+  if (has('crisisCompleted')) sfx.relief();
+  if (has('crisisStarted')) { sfx.alarm(); shake(); }
+  else if (action.type === 'endQuarter' && now.crises.some((c) => c.status === 'active')) sfx.dread();
+  const happened = has('eventHappened');
+  if (happened) (now.content?.events?.find((e) => e.id === happened.eventId)?.opportunity ? sfx.chance() : sfx.knock());
+  const tw = E.tide(was), tn = E.tide(now);
+  if (was.year === now.year && tn.orbs < tw.orbs) setTimeout(() => sfx.tide(), 500);
+  if (has('eventIgnored')) sfx.missed();
+  if (action.type === 'endQuarter' && !has('crisisStarted') && E.nearRed(now).length > E.nearRed(was).length) sfx.warn();
+}
+
+/** What the Council faces next, told the way a paper would. */
+/** What a parameter close to the red looks like, in a few words: shown on the map and whispered in the paper. */
+const NEAR: Record<string, string> = {
+  'roots:low': 'The land is tiring', 'roots:high': 'Nothing may be built',
+  'orbs:low': 'The chests are running low', 'orbs:high': 'Comfort is setting in',
+  'aether:low': `${P.aether} craft is fading`, 'aether:high': `${P.aether} works everywhere`,
+  'unity:low': `The ${names.zones} are drifting apart`, 'unity:high': 'Nobody dares disagree',
+  'people:low': 'Tempers are rising', 'people:high': 'Nobody accepts a hard choice',
+  'independence:low': 'Outsiders gain a hold', 'independence:high': `${names.world} is closing itself off`,
+};
+const TIDAL: Param[] = ['orbs', 'independence', 'aether'];
+/** The tide in one line: what each season takes, and what Ambio holds back. */
+function tideLine(s: GameState): string {
+  const t = E.tide(s) as Record<string, number>;
+  const parts = TIDAL.map((p) => `<span class="${t[p] > 0 ? 'down' : t[p] < 0 ? 'up' : 'muted'}">${P[p]} ${t[p] === 0 ? '±0' : num(-t[p])}</span>`).join(' · ');
+  const held = E.heldBack(s);
+  const turned = t.orbs <= 0 && t.independence <= 0;
+  const next = config.ambio.holdsBack - (s.params.ambio % config.ambio.holdsBack);
+  return `<b>${turned ? 'The tide has turned.' : 'The tide, every season:'}</b> ${parts}. <span class="muted">${held ? `${P.ambio} holds back ${held} of each. ` : ''}${turned ? '' : `${next} more ${P.ambio} ${held ? 'eases it further' : 'would ease it'}.`}</span>`;
+}
+/** How many seasons until the tide alone carries a parameter into the red. Null when it does not. */
+function seasonsLeft(s: GameState, p: Param): number | null {
+  const t = (E.tide(s) as Record<string, number>)[p];
+  if (!t || t <= 0 || p === 'ambio') return null;
+  const room = s.params[p] - config.redZones[p as WorldParam].low;
+  return room < 0 ? null : Math.floor(room / t) + 1;
+}
+function shake(): void {
+  if (typeof document === 'undefined' || !document.body?.classList) return;
+  setTimeout(() => { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 900); }, 500);
+}
+function councilNotes(now: GameState): string[] {
+  if (now.phase !== 'quarter' || !now.content) return ['The year is over. The Council meets again with the first frost.'];
+  const c = now.content;
+  const out: string[] = [];
+  for (const x of now.crises.filter((k) => k.status === 'active')) out.push(`${c.crises[`${x.param}:${x.side}`].title}. The Council must answer before the end of ${when(x.deadline)}.`);
+  for (const n of E.nearRed(now)) out.push(`Rumour: ${NEAR[`${n.param}:${n.side}`].toLowerCase()}. If nothing changes, it becomes a crisis.`);
+  now.mains.forEach((m, i) => {
+    if (m.result !== null) return;
+    const mt = c.mainTasks[i];
+    const by = `by the end of ${SEASON[m.deadline].toLowerCase()}`;
+    out.push(m.revealed ? `${mt.title}. The matter will be settled ${by}.` : `Troubling word reaches the Council from ${mt.terrazones.join(' and ')}. More is expected ${by}.`);
+  });
+  if (!now.turningPointChosen) out.push(now.quarter === 4 ? `The decision of the year is before the Council: ${c.turningPoint.title.toLowerCase()}.` : `In autumn the Council must decide for all of ${names.world}.`);
+  return out;
+}
+let editionCount = 0;
+/** Builds the edition for the season that just ended, and asks the generator to write its front page. */
+function makeEdition(was: GameState, now: GameState): void {
+  const season = SEASON[was.quarter];
+  const facts = [...seasonFacts].sort((a, b) => b.rank - a.rank);
+  const top = facts[0];
+  const from = seasonStart ?? was.params;
+  const exchange = ([...E.WORLD_PARAMS, 'ambio'] as Param[]).map((p) => [p, now.params[p], now.params[p] - from[p]] as [Param, number, number]);
+  const dependent = now.params.independence < 35;
+  const id = `${was.year}-${was.quarter}-${Date.now()}`;
+  const quiet = `No great decisions fell this ${season.toLowerCase()}. The fields were worked, the ferries ran, and across the sea ${names.rivals.ameron} and ${names.rivals.qinara} kept building.`;
+  edition = {
+    id, no: ++editionCount, year: was.year, quarter: was.quarter, images: [...reportImages], written: 'template', printing: !useSamples, exchange, council: councilNotes(now),
+    headline: top?.headline ?? `A quiet ${season.toLowerCase()} in the ${names.zones}`,
+    kicker: facts[1]?.headline ? `Also this ${season.toLowerCase()}: ${facts[1].headline.replace(/\.$/, '')}.` : '',
+    article: top ? [top.text, ...facts.slice(1, 3).map((f) => f.text)] : [quiet],
+    briefs: facts.slice(3, 5).map((f) => ({ headline: f.headline, text: f.text })),
+    voice: { who: '', quote: '' },
+    beyond: dependent ? `${names.rivals.ameron}'s envoys and ${names.rivals.qinara}'s traders are seen in every harbour of ${names.world} this ${season.toLowerCase()}.` : `${names.rivals.ameron} and ${names.rivals.qinara} press on with their ${P.aether.toLowerCase()} works. ${names.world} watches from across the water.`,
+    notice: '',
+  };
+  writeEdition(id, now, { year: was.year, season, lead: top?.text ?? quiet, facts: facts.map((f) => f.text), changes: exchange.filter(([, , d]) => d !== 0).map(([p, , d]) => `${P[p]} ${d > 0 ? 'rose' : 'fell'}`) });
+}
+/** Asks the generator to write the edition. The facts stay as they are; only the wording is replaced when it arrives. */
+function writeEdition(id: string, now: GameState, body: { year: number; season: string; lead: string; facts: string[]; changes: string[] }): void {
+  if (useSamples) return;
+  const inWords = E.WORLD_PARAMS.map((p) => { const side = E.zoneOf(config, p, now.params[p]); return side ? `${P[p]} is too ${side}. ${STANDING[`${p}:${side}`]}` : `${P[p]} is in balance.`; });
+  // The paper is shown once, finished: the written edition when it arrives, or the plain one if it does not come in time.
+  const done = (text?: object) => {
+    if (edition?.id !== id || !edition.printing) return;
+    edition = { ...edition, ...(text ?? {}), written: text ? 'generator' : 'template', printing: false };
+    // No picture of Teo's fits this edition: the engraver draws one for the lead story. It is added to the page when it is done.
+    const what = (text as { picture?: string } | undefined)?.picture;
+    if (what && !edition.images.some((n) => hasArt(n))) {
+      edition.drawing = true;
+      const finish = (svg?: string) => { if (edition?.id !== id) return; edition = { ...edition, drawing: false, drawn: svg }; if (overlay === 'paper') render(); };
+      fetch('/api/draw', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: what, w: 96, h: 64, ink: true }) })
+        .then((r) => r.json()).then((g) => finish(g.svg || undefined)).catch(() => finish());
+    }
+    if (overlay === 'paper') render();
+  };
+  setTimeout(() => done(), 12000);
+  fetch('/api/edition', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, state: inWords }) })
+    .then((r) => r.json()).then((g) => done(g.text || undefined)).catch(() => done());
+}
+/** The first edition: the paper on the day the outsider arrives. It lies folded by the map until the player picks it up. */
+function makeOpening(): void {
+  const id = `opening-${Date.now()}`;
+  const a = P.aether.toLowerCase();
+  const arrival = `A stranger came ashore this week, sent for by ${names.wise}. The Council has asked the outsider to hear the ${names.zones} for four years, and to decide where the Council cannot.`;
+  const season = `The outsider arrives in a hard season. ${P.orbs} are running low, ${names.terrazones.franiona} is already short of them, and ${names.rivals.ameron} and ${names.rivals.qinara} pull further ahead in ${a} craft with every season that passes.`;
+  const hope = `What the Council hopes for is balance: land that stays healthy, homes that stay warm, ${names.zones} that hold together, and a ${names.world} that does not lean on others. Whether a stranger can bring it is the talk of every market.`;
+  edition = {
+    id, no: ++editionCount, year: 1, quarter: 1, images: [], written: 'template', printing: !useSamples, council: councilNotes(state),
+    exchange: ([...E.WORLD_PARAMS, 'ambio'] as Param[]).map((p) => [p, state.params[p], 0] as [Param, number, number]),
+    headline: `An outsider arrives in ${names.world}`, kicker: `Sent by ${names.wise}, and asked by the Council to stay four years.`,
+    article: [arrival, season, hope], briefs: [], voice: { who: '', quote: '' },
+    beyond: `${names.rivals.ameron} and ${names.rivals.qinara} press on with their ${a} works. Neither has said a word about the outsider.`,
+    notice: `Letters for the outsider may be handed in at any hall of the ${names.zones}.`,
+  };
+  unread = true;
+  const intro = state.content?.intro?.paragraphs ?? [];
+  writeEdition(id, state, { year: 1, season: 'Winter', lead: arrival, facts: [arrival, season, hope, ...intro.map((t) => `What the outsider finds on arrival (told to the outsider as "you"; write it about "the outsider"): ${t}`)], changes: [] });
+}
+
+function start(): void {
+  state = E.createGame(config, seed);
+  editionCount = 0;
+  monuments = [];
+  log = []; last = null; before = null; paper = null; chronicle = []; selected = null; overlay = null; edition = null; unread = false; freshEdition = false; seasonFacts = []; seasonStart = null; yearTurns = false;
+  void beginYear();
+}
+
+// ---------- drawing ----------
+
+function meters(): string {
+  const row = (p: Param, inner: string, cls = '') => {
+    const d = before ? state.params[p] - before[p] : 0;
+    return `<div class="param ${cls}"><div class="row"><span>${P[p]}</span><span>${d ? `<span class="chg ${d > 0 ? 'up' : 'down'}">${num(d)}</span> ` : ''}${state.params[p]}</span></div>${inner}</div>`;
+  };
+  const rows = E.WORLD_PARAMS.map((p: WorldParam) => {
+    const z = config.redZones[p];
+    const side = E.zone(state, p);
+    return row(p, `<div class="bar"><span class="zone" style="left:0;width:${z.low}%"></span><span class="zone" style="left:${z.high}%;right:0"></span><span class="fill" style="width:${state.params[p]}%"></span></div>
+      <div class="small ${side ? 'down' : 'muted'}">${side ? `Too ${side}. ${esc(STANDING[`${p}:${side}`])}` : esc(ABOUT[p])}</div>`, side ? 'red' : '');
+  }).join('');
+  return `<div class="panel"><h2>The state of ${names.world}</h2>
+    <p class="small muted">Balance is the goal. Keep each of the six out of the red, at both ends: a red one starts a crisis.</p>${rows}
+    <hr>${row('ambio', `<div class="small muted">${esc(ABOUT.ambio)} One option in the decision of the year takes ${config.ambio.boldCost}.</div>`)}</div>`;
+}
+
+function yearPanel(short = false): string {
+  const c = state.content!;
+  const mains = state.mains.map((m, i) => {
+    const mt = c.mainTasks[i];
+    const where = mt.terrazones.join(' and ');
+    const due = m.result === null ? `Decided at the end of ${SEASON[m.deadline].toLowerCase()}${m.deadline === state.quarter ? ' <b>(this quarter)</b>' : ''}.` : '';
+    if (m.result !== null) return `<li class="${m.result ? 'up' : 'down'}"><b>${esc(mt.title)}</b>: ${m.result ? 'turned out well' : 'went wrong'}.</li>`;
+    if (!m.revealed) return `<li title="Answer letters from there to understand it"><b>Something is wrong in ${esc(where)}.</b> ${due}</li>`;
+    const line = E.mainLine(state, i);
+    const standing = m.progress >= line ? `Enough of your answers went its way: ${m.progress}, and it needs ${line}.` : m.progress > 0 ? `${m.progress} of your answers went its way; it needs ${line} of ${m.symptomCount}.` : m.progress === 0 ? `None of your answers went its way yet; it needs ${line} of ${m.symptomCount}.` : `Your answers have set it back; it needs ${line} of ${m.symptomCount} in its favour.`;
+    if (short) return `<li><b>${esc(mt.title)}.</b> ${due} <span class="${m.progress >= line ? 'up' : 'down'}">${standing}</span></li>`;
+    return `<li><b>${esc(mt.title)}.</b> ${esc(mt.text)} ${due}<br><span class="${m.progress >= line ? 'up' : 'down'}">${standing}</span> <span class="muted">${esc(mt.ifItSucceeds)}</span></li>`;
+  }).join('');
+  const crises = state.crises.filter((x) => x.status === 'active').map((x) =>
+    `<li class="down"><b>Crisis: ${esc(c.crises[`${x.param}:${x.side}`].title)}.</b> Answer its letters before the end of ${when(x.deadline)}, or ${names.world} is lost.</li>`).join('');
+  const lock = E.boldLock(state);
+  const tp = state.turningPointChosen ? '' : `<li><b>${state.quarter === 4 ? 'The decision of the year is here.' : `In autumn, a decision for all of ${names.world}.`}</b>
+    <span class="muted">One option takes ${config.ambio.boldCost} ${P.ambio}${lock.includes('ambio') ? `; you have ${state.params.ambio}` : ''}${lock.includes('unity') ? `, and needs the ${names.zones} to hold together` : ''}.</span></li>`;
+  const seasons = [1, 2, 3, 4].map((q) => `<span class="season ${q === state.quarter ? 'now' : q < state.quarter ? 'past' : ''}">${SEASON[q]}</span>`).join('');
+  return `<div class="panel anchor"><div class="seasons">${seasons}</div><h3 class="sub">At stake in year ${state.year}</h3><p class="tide">${tideLine(state)}</p><ul>${doom()}${crises}${mains}${tp}</ul></div>`;
+}
+
+function doom(): string {
+  const red = E.redZones(state).length, at = config.crisis.collapseAt;
+  if (!at || red === 0) return '';
+  const left = at - red;
+  return `<li class="down"><b>${red} of the six ${red === 1 ? 'is' : 'are'} in the red.</b> ${left <= 1 ? `One more at the end of a season, and ${names.world} comes apart.` : `With ${at} at the end of a season, ${names.world} comes apart.`}</li>`;
+}
+/** The stakes of the year as a short list, shown while nobody is speaking. */
+function stakesList(): string {
+  // Plain words and no numbers: the numbers are in the bar, and everything else is behind a click on it.
+  const c = state.content!;
+  const t = E.tide(state);
+  const out: string[] = [];
+  out.push(t.orbs <= 0 && t.independence <= 0 ? `<li class="up"><b>The tide has turned.</b> ${names.world} holds its own.</li>`
+    : E.heldBack(state) ? `<li><b>${names.world} still slips every season</b>, but its ${P.ambio} is holding some of it back.</li>`
+    : `<li><b>${names.world} slips a little every season.</b> Only ${P.ambio} holds that back.</li>`);
+  const red = E.redZones(state);
+  if (red.length) {
+    const namesOf = red.map((r) => P[r.param]);
+    const list = namesOf.length > 1 ? `${namesOf.slice(0, -1).join(', ')} and ${namesOf[namesOf.length - 1]}` : namesOf[0];
+    const at = config.crisis.collapseAt;
+    out.push(`<li class="down"><b>${list} ${red.length === 1 ? 'is' : 'are'} in the red.</b> ${state.crises.some((x) => x.status === 'active') ? 'Answer the crisis letter this season.' : ''} ${at ? (red.length >= at - 1 ? `One more, and ${names.world} comes apart.` : `Three at once, and ${names.world} comes apart.`) : ''}</li>`);
+  }
+  const next = state.mains.map((m, i) => ({ m, i })).filter((x) => x.m.result === null).sort((a, b) => a.m.deadline - b.m.deadline)[0];
+  if (next) {
+    const mt = c.mainTasks[next.i];
+    const when = next.m.deadline === state.quarter ? 'at the end of this season' : `at the end of ${SEASON[next.m.deadline].toLowerCase()}`;
+    out.push(next.m.revealed
+      ? `<li><b>${esc(mt.title)}.</b> Decided ${when}. <span class="${next.m.progress >= E.mainLine(state, next.i) ? 'up' : 'down'}">${next.m.progress >= E.mainLine(state, next.i) ? 'It is going well.' : 'It is not going well yet.'}</span></li>`
+      : `<li><b>Something is wrong in ${esc(mt.terrazones.join(' and '))}.</b> Decided ${when}. Their letters tell you more.</li>`);
+  }
+  if (!state.turningPointChosen && state.quarter >= 3) out.push(state.quarter === 4 ? `<li><b>The decision of the year is here.</b></li>` : `<li><b>In autumn: a decision for all of ${names.world}.</b></li>`);
+  return `<div class="panel anchor"><h3 class="sub">This year</h3><ul>${out.join('')}</ul><p class="small muted more">Click the bar above for the full picture.</p></div>`;
+}
+
+/** What the last action did: the changes on one row, added up per parameter, then what followed in short lines. */
+function happenedBody(): string {
+  if (!last) return '';
+  const isChange = (l: string) => l.startsWith('<i class="');
+  const sums = new Map<string, number>();
+  for (const l of last.lines.filter(isChange)) { const m = l.match(/<i class="(?:up|down)">([^<]+?) ([+−])(\d+)<\/i>/); if (m) sums.set(m[1], (sums.get(m[1]) ?? 0) + (m[2] === '+' ? 1 : -1) * Number(m[3])); }
+  const twistLine = last.twist ? `<p class="story twist ${last.twist === 'lucky' ? 'up' : 'down'}"><b>${last.twist === 'lucky' ? 'A turn for the better.' : 'A setback.'}</b></p>` : '';
+  const story = last.story === null ? '<p class="story muted"><i>Word of what followed is on its way…</i></p>' : last.story ? `<p class="story">${esc(last.story)}</p>` : '';
+  const changes = [...sums].filter(([, d]) => d !== 0).map(([name, d]) => `<i class="${d > 0 ? 'up' : 'down'}">${name} ${num(d)}</i>`).join('');
+  const rest = last.lines.filter((l) => !isChange(l)).map((l) => `<div class="line">${l}</div>`).join('');
+  return `${changes ? `<div class="chips">${changes}</div>` : ''}${twistLine}${story}${rest}` || '<div class="muted">Nothing else changed.</div>';
+}
+const isChance = (t: TaskState) => t.source.kind === 'event' && !!state.content?.events?.find((e) => t.source.kind === 'event' && e.id === t.source.eventId)?.opportunity;
+function belongs(t: TaskState): string {
+  if (t.source.kind === 'main') return state.content!.mainTasks[t.source.index].terrazones.join(', ');
+  if (t.source.kind === 'crisis') return 'Crisis';
+  if (t.source.kind === 'event') return isChance(t) ? 'A chance' : 'Urgent';
+  return '';
+}
+function progressNote(t: TaskState, move?: string): string {
+  if (t.source.kind !== 'main' || !move || move === 'leaves') return '';
+  const m = state.mains[t.source.index];
+  const mt = state.content!.mainTasks[t.source.index];
+  const what = m.revealed ? `“${esc(mt.title)}”` : `the trouble in ${esc(mt.terrazones.join(', '))}`;
+  return move === 'adds' ? `<span class="up">This helps with ${what}.</span>` : `<span class="down">This makes ${what} worse.</span>`;
+}
+
+
+// ---------- pictures ----------
+let artNames = new Set<string>();
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const hasArt = (name: string) => artNames.has(name);
+const img = (name: string, cls = '') => (hasArt(name) ? `<img class="px ${cls}" src="/art/${name}.svg" alt="">` : '');
+const PEOPLE = Object.values(names.people).sort((a, b) => b.length - a.length);
+function portrait(who: string): string {
+  const known = PEOPLE.find((p) => who.includes(p));
+  const name = `portrait-${slug(known ?? who.split(',')[0])}`;
+  const initials = who.replace(/^Captain /, '').split(/[ ,]+/).slice(0, 2).map((w) => w[0]).join('');
+  return img(name) || `<span class="face">${esc(initials)}</span>`;
+}
+/** A position on the 480 x 270 screen of the art brief, scaled with the page. */
+const at = (x: number, y: number, w: number, h: number) => `left:calc(var(--s)*${x}px);top:calc(var(--s)*${y}px);width:calc(var(--s)*${w}px);height:calc(var(--s)*${h}px)`;
+
+// ---------- the parts of the screen ----------
+// The positions below are those of Teo's frame (ui-frame.svg): seven sockets and plates along the top,
+// five slots in the hall, a portrait window, a letter, and a command panel with two wells, four season sockets and one small well.
+function resourceBar(): string {
+  const unit = (p: Param, i: number) => {
+    const side = p === 'ambio' ? null : E.zone(state, p as WorldParam);
+    const d = before ? state.params[p] - before[p] : 0;
+    const near = E.nearRed(state).find((x) => x.param === p)?.side;
+    const pull = TIDAL.includes(p) ? (E.tide(state) as Record<string, number>)[p] : 0;
+    const trend = pull ? `<span class="chg trend ${pull > 0 ? 'down' : 'up'}">${pull > 0 ? '▼' : '▲'}${Math.abs(pull)}</span>` : '';
+    const left = seasonsLeft(state, p);
+    const tip = `${P[p]}: ${state.params[p]}. ${side ? `Too ${side}. ${STANDING[`${p}:${side}`]}` : near ? `Close to the red: almost too ${near}. A crisis is near. ` + ABOUT[p] : ABOUT[p]}${pull > 0 ? ` The tide takes ${pull} every season${left ? `: in the red in ${left} season${left === 1 ? '' : 's'} if nothing changes` : ''}.` : pull < 0 ? ` The tide has turned: it rises by ${-pull} every season.` : ''}${p === 'ambio' ? ` One option in the decision of the year takes ${config.ambio.boldCost}.` : ''}`;
+    let gauge: string;
+    if (p === 'ambio') {
+      const need = config.ambio.boldCost;
+      gauge = `<span class="pips">${Array.from({ length: need }, (_, k) => `<span class="pip ${k < state.params.ambio ? 'on' : ''}"></span>`).join('')}</span>`;
+    } else {
+      const z = config.redZones[p as WorldParam];
+      gauge = `<span class="gauge"><span class="zone" style="left:0;width:${z.low}%"></span><span class="zone" style="left:${z.high}%;right:0"></span><span class="mark" style="left:${state.params[p]}%"></span></span>`;
+    }
+    return `<button class="rsock" style="${at(2 + 52 * i, 0, 16, 16)}" title="${esc(tip)}" data-overlay="stakes">${img(`icon-${p}`) || `<span class="ico">${P[p][0]}</span>`}</button>
+      <button class="res ${side ? 'red' : near ? 'warn' : ''} ${p === 'ambio' ? 'ambio' : ''}" style="${at(20 + 52 * i, 1, 30, 14)}" title="${esc(tip)}" data-overlay="stakes">
+        <span class="rrow"><span class="rname">${P[p]}</span>${d ? `<span class="chg ${d > 0 ? 'up' : 'down'}">${num(d)}</span>` : trend}<b>${state.params[p]}</b></span>${gauge}</button>`;
+  };
+  const all: Param[] = [...E.WORLD_PARAMS, 'ambio'];
+  return `${all.map(unit).join('')}<button class="res date" style="${at(366, 1, 112, 14)}" data-overlay="stakes" title="What is at stake this year">${img(`icon-${SEASON[state.quarter].toLowerCase()}`, 'dateicon')}<b>Year ${state.year} of 4 · ${SEASON[state.quarter]}</b></button>`;
+}
+
+/** A plain map of Feuria seen from above, until the real one is drawn: an island, three terrazones, the sea. */
+const ISLAND = 'M60,40 C90,14 150,10 190,24 C232,16 272,40 282,76 C294,112 268,152 224,161 C190,173 140,169 104,158 C64,151 38,125 36,95 C34,70 42,52 60,40 Z';
+function plainMap(season: string): string {
+  const tint = ({ winter: '#e8eef0', spring: '#d9ecc4', summer: '#ffffff', autumn: '#f0d9b0' } as Record<string, string>)[season];
+  const dots = (list: [number, number][], fill: string, r: number) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`).join('');
+  return `<svg class="plainmap" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><clipPath id="isle"><path d="${ISLAND}"/></clipPath>
+      <pattern id="waves" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0,6 q6,-4 12,0 t12,0" fill="none" stroke="#7fd0e6" stroke-width="1" opacity=".55"/></pattern></defs>
+    <rect width="320" height="180" fill="#35a3c7"/><rect width="320" height="180" fill="url(#waves)"/>
+    <path d="${ISLAND}" fill="none" stroke="#8fd9ea" stroke-width="12" opacity=".5"/><path d="${ISLAND}" fill="#c9a36a" stroke="#a9834f" stroke-width="6"/>
+    <g clip-path="url(#isle)">
+      <polygon points="0,0 176,0 166,72 120,106 0,122" fill="#79ad56"/>
+      <polygon points="176,0 320,0 320,180 202,180 186,122 166,72" fill="#62b3a0"/>
+      <polygon points="0,122 120,106 166,72 186,122 202,180 0,180" fill="#cfc76a"/>
+      <path d="M176,0 L166,72 L120,106 L0,122 M166,72 L186,122 L202,180" fill="none" stroke="#f6f0d8" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>
+      ${dots([[70, 50], [80, 44], [92, 48], [76, 60], [90, 62], [100, 54], [66, 64], [104, 66], [58, 56], [112, 58]], '#3f7a3a', 5)}
+      ${dots([[72, 48], [86, 42], [96, 58], [80, 64]], '#58954a', 3.5)}
+      <path d="M70,138 h34 M66,144 h40 M70,150 h34 M150,140 h30 M146,146 h36" stroke="#b3a94a" stroke-width="2"/>
+      ${dots([[214, 60], [222, 56], [230, 62], [218, 68]], '#e9e2cf', 3)}
+      <path d="M96,70 C120,84 140,96 168,116 S214,130 262,104" fill="none" stroke="#e7d7a8" stroke-width="2.5"/>
+      <path d="M92,58 C110,80 150,100 176,122 S190,150 196,170" fill="none" stroke="#4fb6d6" stroke-width="3"/>
+      <rect width="320" height="180" fill="${tint}" opacity=".22"/>
+    </g>
+    <text x="78" y="96" class="zname">${names.terrazones.hartmark}</text><text x="118" y="150" class="zname">${names.terrazones.franiona}</text><text x="226" y="112" class="zname">${names.terrazones.lowmere}</text>
+  </svg>`;
+}
+
+/** Which terrazone someone speaks from: named in their letter, or else spread evenly. */
+function regionOf(text: string, id: string): string {
+  const keys = Object.keys(REGIONS);
+  const named = keys.find((k) => text.includes(names.terrazones[k as keyof typeof names.terrazones]));
+  if (named) return named;
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return keys[h % keys.length];
+}
+
+function worldView(): string {
+  const season = SEASON[state.quarter].toLowerCase();
+  const pos = mapPos;
+  const drawn = hasArt('world-base');
+  const label = (key: string, text: string, cls = '') => `<button class="mapname ${cls}" style="${pos(...LABELS[key])}" data-lore="${key}" title="What is told about ${esc(text)}">${esc(text)}</button>`;
+  const red: Partial<Record<WorldParam, 'low' | 'high'>> = {};
+  for (const p of E.WORLD_PARAMS) { const side = E.zone(state, p); if (side) red[p] = side; }
+  const level = state.params.ambio >= config.ambio.boldCost ? 'ready' : state.params.ambio > 0 ? 'some' : 'none';
+  // The picture of the world: Teo's map, its places, the season, and whatever is in the red.
+  const built = monuments.map((m) => { const [x, y] = MONUMENT_SPOT[(m.year - 1) % MONUMENT_SPOT.length]; return { src: asImage(m.svg), x, y, w: 24, h: 20, title: `${m.name}: what the decision of year ${m.year} left standing` }; });
+  const layers = [drawn ? drawMap({ season, red, ambio: level, presence: state.params.independence < 45 }, hasArt, built) : plainMap(season)];
+  if (drawn) layers.push(...Object.keys(REGIONS).map((k) => label(k, names.terrazones[k as keyof typeof names.terrazones])), label('ameron', names.rivals.ameron, 'far'), label('qinara', names.rivals.qinara, 'far'));
+  // A parameter in the red is named on the map, at the place where it shows.
+  for (const p of E.WORLD_PARAMS) {
+    const side = red[p];
+    if (!side) continue;
+    const m = STATE_SPOT[p];
+    layers.push(`<div class="place red ${hasArt(`state-${p}-${side}`) ? 'under' : ''}" style="${pos(m.x, m.y + (hasArt(`state-${p}-${side}`) ? 5 : -8))}" title="${esc(STANDING[`${p}:${side}`])}"><b>${P[p]} too ${side}</b></div>`);
+  }
+
+  for (const { param, side } of E.nearRed(state)) {
+    const m = STATE_SPOT[param];
+    layers.push(`<div class="place warn" style="${pos(m.x, m.y - 8)}" title="Close to the red. If it gets worse, a crisis begins."><b>${NEAR[`${param}:${side}`]}${side === 'low' && seasonsLeft(state, param) ? `: ${seasonsLeft(state, param) === 1 ? 'one season left' : `${seasonsLeft(state, param)} seasons left`}` : ''}</b></div>`);
+  }
+
+  // The Feurians who want to talk stand on the map, in their own terrazone.
+  const used: Record<string, number> = {};
+  const pin = (cls: string, attr: string, face: string, label: string, text: string, id: string, who = '') => {
+    const region = regionOf(text, id);
+    const spots = REGIONS[region];
+    const [x, y] = spots[(used[region] = (used[region] ?? -1) + 1) % spots.length];
+    const figure = body(who);
+    return figure ? `<button class="pin walker ${cls}" style="${pos(x, y)};--d:-${((x * 7 + y * 3) % 10) / 10}s" ${attr} title="${esc(label)}"><span class="pinbody">${figure}</span><span class="pinname">${esc(label.split(' ')[0])}</span></button>`
+      : `<button class="pin ${cls}" style="${pos(x, y)}" ${attr} title="${esc(label)}"><span class="pinface">${face}</span><span class="pinname">${esc(label.split(' ')[0])}</span></button>`;
+  };
+  const c = state.content!;
+  const pins = [
+    ...E.offeredAmbitions(state).map((a) => pin(`ambitious ${selected?.id === a.id ? 'selected' : ''}`, `data-select="amb:${a.id}"`, portrait(a.content.person), a.content.person.split(',')[0], a.content.person + a.content.idea, a.id, a.content.person)),
+    ...E.openTasks(state).map((t) => pin(`${t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : ''} ${selected?.id === t.id ? 'selected' : ''}`, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? names.inhabitant).split(',')[0].replace(/^Captain /, ''),
+      (t.source.kind === 'main' ? c.mainTasks[t.source.index].terrazones.join(' ') : '') + (t.content.from ?? '') + t.content.title, t.id, t.content.from ?? '')),
+  ].join('');
+  const decision = state.quarter === 4 && !state.turningPointChosen ? `<button class="pin decision" style="${pos(212, 100)}" data-overlay="decision"><span class="pinface">!</span><span class="pinname">The decision</span></button>` : '';
+  const active = state.crises.filter((x) => x.status === 'active');
+  const glow = active.length ? '<div class="crisisglow"></div>' : '';
+  const banner = active.length ? `<div class="banner" title="Answer the crisis letters in time, or ${names.world} is lost">${img('ui-crisis-banner')}${img('icon-crisis', 'bell')}<span>Crisis: ${active.map((x) => esc(c.crises[`${x.param}:${x.side}`].title)).join(' · ')}. Answer before the end of ${when(Math.min(...active.map((x) => x.deadline)))}.</span></div>` : '';
+  const folded = edition ? `<button class="paperbtn ${unread ? 'unread' : ''} ${banner ? 'lower' : ''}" data-overlay="paper" title="${esc(`${names.paper}: ${edition.headline}`)}">${img('icon-paper') || '<span class="sheet"><i></i><i></i><i></i></span>'}<span class="paperlabel">${unread ? 'New edition' : esc(names.paper)}</span></button>` : '';
+  const mute = `<button class="mutebtn ${banner ? 'lower' : ''}" data-mute title="${isMuted() ? 'Sound is off: turn it on' : 'Sound is on: turn it off'}">${isMuted() ? 'Sound off' : 'Sound on'}</button>`;
+  return `${layers.join('')}${glow}<div class="pins ${selected ? 'focus' : ''}">${pins}${decision}</div>${banner}${folded}${mute}${conversations()}`;
+}
+
+function clockText(): string {
+  const left = Math.max(0, state.clock.budget - state.clock.used);
+  const time = realClock ? ` · ${Math.floor(Math.max(0, secondsLeft) / 60)}:${String(Math.max(0, Math.ceil(secondsLeft)) % 60).padStart(2, '0')}` : '';
+  return `Time for <b>${left}</b> more conversation${left === 1 ? '' : 's'}${time}`;
+}
+
+function waitingHall(): string {
+  const urgency = (t: TaskState) => (t.source.kind === 'crisis' ? 2 : t.source.kind === 'event' ? 1 : 0);
+  const tasks = E.openTasks(state).sort((a, b) => urgency(b) - urgency(a));
+  const amb = E.offeredAmbitions(state);
+  const tp = state.quarter === 4 && !state.turningPointChosen;
+  const slot = (kind: string, on: boolean, attr: string, face: string, name: string, line: string) => {
+    const art = on ? 'ui-slot-selected' : kind === 'crisis' ? 'ui-slot-crisis' : kind === 'ambitious' ? 'ui-slot-ambitious' : 'ui-slot';
+    return `<button class="slot ${kind} ${on ? 'selected' : ''}" ${attr} title="${esc(`${name}: ${line}`)}">${img(art, 'slotbg')}<span class="thumb">${face}</span><span class="who"><b>${esc(name)}</b><span>${esc(line)}</span></span></button>`;
+  };
+  const slots = [
+    tp ? slot('decision', overlay === 'decision', 'data-overlay="decision"', '<span class="face">!</span>', 'The decision of the year', state.content!.turningPoint.title) : '',
+    ...amb.map((a) => slot('ambitious', selected?.id === a.id, `data-select="amb:${a.id}"`, portrait(a.content.person), a.content.person.split(',')[0], a.known ? (a.reckless ? 'You heard: reckless' : 'You heard: sound') : 'Has a bold idea')),
+    ...tasks.map((t) => slot(t.source.kind === 'crisis' ? 'crisis' : t.source.kind === 'event' ? (isChance(t) ? 'chance' : 'event') : '', selected?.id === t.id, `data-select="task:${t.id}"`, portrait(t.content.from ?? ''), (t.content.from ?? `A ${names.inhabitant}`).split(',')[0], (t.source.kind === 'event' ? (isChance(t) ? 'A chance: ' : 'Urgent: ') : '') + t.content.title)),
+  ].filter(Boolean);
+  return `<div class="slots ${slots.length > 5 ? 'more' : ''}">${slots.join('')}</div>${slots.length > 5 ? `<div class="moreslots">${slots.length - 5} more ↓</div>` : ''}`;
+}
+
+/** The limit of every season, shown on the map: how many conversations are left, and how many people are waiting. */
+function conversations(): string {
+  const waiting = E.openTasks(state).length + E.offeredAmbitions(state).length;
+  const left = Math.max(0, state.clock.budget - state.clock.used);
+  if (!waiting && !state.clock.budget) return '';
+  const tokens = Array.from({ length: state.clock.budget }, (_, i) => `<span class="token ${i < left ? 'on' : ''}">${img('icon-conversation')}</span>`).join('');
+  return `<div class="talks quiet" id="clock" data-left="${left}" title="${left} conversation${left === 1 ? '' : 's'} left this ${SEASON[state.quarter].toLowerCase()}. ${waiting} waiting."><div class="tokens">${tokens}</div></div>`;
+}
+
+function currentTask(): TaskState | undefined { return selected?.kind === 'task' ? E.openTasks(state).find((t) => t.id === selected!.id) : undefined; }
+function currentAmbition(): AmbitionState | undefined { return selected?.kind === 'amb' ? E.offeredAmbitions(state).find((a) => a.id === selected!.id) : undefined; }
+
+/** The walking figure of a character, for the map. Empty when there is none, so the round portrait is used. */
+function body(who: string): string {
+  const known = PEOPLE.find((p) => who.includes(p));
+  const name = `body-${slug(known ?? who.split(',')[0])}`;
+  if (!hasArt(name)) return '';
+  return hasArt(`${name}-frame2`) ? `<img class="px f1" src="/art/${name}.svg" alt=""><img class="px f2" src="/art/${name}-frame2.svg" alt="">` : img(name);
+}
+function portraitWindow(): string {
+  const t = currentTask(), a = currentAmbition();
+  return t ? portrait(t.content.from ?? '') : a ? portrait(a.content.person) : '';
+}
+
+function letterPanel(): string {
+  const t = currentTask(), a = currentAmbition();
+  if (t) {
+    const tag = belongs(t);
+    return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(t.content.title)}</h3><blockquote>${esc(t.content.text)}</blockquote><div class="sig">— ${esc(t.content.from ?? `a ${names.inhabitant}`)}</div>
+      ${t.source.kind === 'crisis' ? `<p class="small down">This letter belongs to a crisis. It has to be answered in time.</p>` : ''}${isChance(t) ? `<p class="small up">A chance, and it comes because ${names.world} dares. It will not be offered twice.</p>` : t.source.kind === 'event' ? `<p class="small warnc">This cannot wait. Unanswered at the end of ${SEASON[state.quarter].toLowerCase()}, it will cost more than either answer.</p>` : ''}${t.growth ? '<p class="small down">This letter was left unanswered before, and its price has gone up.</p>' : ''}`;
+  }
+  if (a) {
+    const canTalk = state.clock.used < state.clock.budget && !timeUp;
+    const left = state.clock.budget - state.clock.used;
+    const needed = E.openTasks(state).length + E.offeredAmbitions(state).length;
+    const heard = a.known ? `<p class="heard ${a.reckless ? 'down' : 'up'}"><b>What you heard:</b> ${esc((a.reckless ? a.content.ifReckless : a.content.ifSound) ?? (a.reckless ? 'The idea is reckless.' : 'The idea is sound.'))}</p>`
+      : `<p class="small muted">You do not know yet whether the idea is sound or reckless. Asking around tells you. ${left > needed ? 'It uses a conversation; you have one to spare.' : 'It uses a conversation: one more letter goes unanswered.'}</p>`;
+    return `<button class="later" data-select="" title="Leave this for later">Later ✕</button><h3>${esc(a.content.person)} has a bold${a.highRisk ? ', high-risk' : ''} idea</h3><blockquote>${esc(a.content.idea.replace(/^[^:“"]{0,45} says:\s*/i, '').replace(/^[“"]|[”"]$/g, ''))}</blockquote>${heard}
+      <p class="small muted">Backing costs ${P.orbs.toLowerCase()}. A sound idea works about ${Math.round(E.rollOdds(state, a) * 100)} times in 100 and raises ${P.ambio}, and ${P.ambio} holds back the tide. A reckless one does damage and costs ${P.ambio}.${state.params.ambio >= 3 ? ` ${names.world} dares more now, and the ideas are getting wilder.` : ''}</p>`;
+  }
+  // Nobody is speaking: what just happened on the left, what is at stake this year on the right.
+  const happened = last ? `<div class="happened"><h3>${esc(last.title)}</h3>${happenedBody()}</div>`
+    : `<div class="happened"><p class="call">Who will you hear first?</p><p class="callsub">Choose someone on the map or in the hall.</p></div>`;
+  return `${happened}<div class="stakes">${stakesList()}</div>`;
+}
+
+function commandPanel(): string {
+  const canTalk = state.clock.used < state.clock.budget && !timeUp;
+  const t = currentTask(), a = currentAmbition();
+  const tp = state.quarter === 4 && !state.turningPointChosen;
+  const well = (y: number, action: Action | null, label: string, off = false, note = '', h = 18, cls = '') =>
+    `<button class="cmd ${cls} ${off && action ? 'locked' : ''}" style="${inside(2, y, 112, h)}" ${action ? act(action) : ''} ${off || !action ? 'disabled' : ''} title="${esc(note || label)}"><span>${esc(label)}</span></button>`;
+  let wells = '';
+  if (t) wells = t.content.answers.map((ans, i) => { const refused = E.answerRefused(state, t, ans); return well(2 + i * 20, { type: 'answer', taskId: t.id, answer: ans.id }, ans.label, !canTalk || refused, refused ? `Refused: ${names.inhabitants} expect better than this` : !canTalk ? 'No time left this season' : ''); }).join('');
+  else if (a) {
+    const backNote = `Costs ${P.orbs.toLowerCase()}. If it works, ${names.world} gains ${P.ambio}, and ${P.ambio} holds back the tide.`;
+    const awayNote = a.known && a.reckless ? 'You know the idea is reckless' : 'They may take the idea elsewhere';
+    // Until the player has asked around, asking is a choice of its own, beside backing and turning away.
+    wells = a.known ? well(2, { type: 'back', ambitionId: a.id }, 'Back the idea', !canTalk, backNote) + well(22, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote)
+      : well(1, { type: 'askAround', ambitionId: a.id }, 'Ask around first', !canTalk, 'You hear whether the idea is sound or reckless. Uses a conversation.', 13, 'slim ask')
+        + well(15, { type: 'back', ambitionId: a.id }, 'Back the idea', !canTalk, backNote, 13, 'slim') + well(29, { type: 'turnAway', ambitionId: a.id }, 'Turn them away', !canTalk, awayNote, 13, 'slim');
+  }
+  else wells = '';
+  const sockets = [1, 2, 3, 4].map((q, i) => `<span class="socket ${q === state.quarter ? 'now' : q < state.quarter ? 'past' : ''}" style="${inside(2 + 16 * i, 45, 16, 16)}" title="${SEASON[q]}${q === state.quarter ? ' (now)' : ''}">${img(q === state.quarter ? 'ui-season-now' : 'ui-season-socket') || SEASON[q][0]}</span>`).join('');
+  const open = E.openTasks(state).length;
+  const left = state.clock.budget - state.clock.used;
+  const note = tp ? 'Answer the decision of the year first' : open ? `${open} will go unanswered: ${P.people} ${num(-config.effectSizes[config.openTask.peoplePerQuarter])} each, and their price goes up` : 'Everyone has been heard';
+  const ready = !tp && (left <= 0 || open + E.offeredAmbitions(state).length === 0);
+  return `${wells}${sockets}<button class="cmd end ${ready ? 'ready' : ''}" style="${inside(68, 44, 46, 18)}" ${act({ type: 'endQuarter' })} ${tp ? 'disabled' : ''} title="${esc(note)}"><span>End ${SEASON[state.quarter].toLowerCase()} →</span></button>`;
+}
+/** A position inside a panel, in the pixels of the frame. */
+const inside = (x: number, y: number, w: number, h: number) => `position:absolute;${at(x, y, w, h)}`;
+
+// ---------- the scroll laid over the map ----------
+function decisionScroll(): string {
+  const tp = state.content!.turningPoint;
+  const lock = E.boldLock(state);
+  const why = lock.map((l) => (l === 'ambio' ? `${names.world} lacks the ${P.ambio.toLowerCase()} for it: it needs ${config.ambio.boldCost} ${P.ambio}, and has ${state.params.ambio}` : `the ${names.zones} do not hold together: ${P.unity} is too low`)).join(', and ');
+  const won = state.mains.filter((m) => m.result).length;
+  const ground = won === 2 ? 'Both of this year\'s great troubles turned out well.' : won === 1 ? 'One of this year\'s great troubles turned out well, the other went wrong.' : 'Both of this year\'s great troubles went wrong.';
+  const option = (action: Action, label: string, text: string, note: string, off: boolean) => `<button class="opt" ${act(action)} ${off ? 'disabled' : ''}><b>${esc(label)}</b><span class="fx">${esc(text)}</span>${note ? `<span class="fx">${note}</span>` : ''}</button>`;
+  return `${img(`tp${state.year}-scene`, 'card')}<h1>${esc(tp.title)}</h1><p>${esc(tp.text)}</p><p class="small muted">${ground} This is the decision of the year: it must be answered before autumn ends.</p>
+    ${option({ type: 'turningPoint', choice: 'bold' }, tp.bold.label, tp.bold.text ?? '', lock.length ? `<i class="down">Not possible: ${why}.</i>` : `<i>takes ${config.ambio.boldCost} ${P.ambio}</i>`, lock.length > 0)}
+    ${tp.safe.map((v) => option({ type: 'turningPoint', choice: v.id }, v.label, v.text ?? '', '', false)).join('')}
+    <p><button class="link" data-overlay="">Not yet: back to the map</button></p>`;
+}
+function stakesScroll(): string {
+  const rows = ([...E.WORLD_PARAMS, 'ambio'] as Param[]).map((p) => {
+    const side = p === 'ambio' ? null : E.zone(state, p as WorldParam);
+    const z = p === 'ambio' ? null : config.redZones[p as WorldParam];
+    return `<div class="param ${side ? 'red' : ''}"><div class="row"><span class="pname">${img(`icon-${p}`)}${P[p]}</span><span>${state.params[p]}</span></div>
+      ${z ? (hasArt('ui-meter') ? `<div class="meter">${img('ui-meter')}<span class="mk" style="left:${1.8 + state.params[p] * 0.964}%">${img('ui-meter-marker')}</span></div>` : `<div class="bar"><span class="zone" style="left:0;width:${z.low}%"></span><span class="zone" style="left:${z.high}%;right:0"></span><span class="fill" style="width:${state.params[p]}%"></span></div>`) : ''}
+      <div class="small ${side ? 'down' : 'muted'}">${side ? `Too ${side}. ${esc(STANDING[`${p}:${side}`])}` : esc(ABOUT[p])}</div></div>`;
+  }).join('');
+  return `${yearPanel()}<h3 class="sub">The state of ${names.world}</h3><p class="small muted">Balance is the goal. Keep each of the six out of the red, at both ends: a red one starts a crisis.</p><div class="params">${rows}</div>
+    <details><summary>Everything that happened so far</summary><div class="log">${log.join('')}</div></details>
+    <details><summary>For testing: what the story generator would receive</summary><p class="small">Content of this year: ${esc(source)}</p><pre>${esc(JSON.stringify({ seed, ...E.scenarioContext(state) }, null, 2))}</pre></details>
+    <div class="actions"><button class="primary" data-overlay="">Back to the map</button></div>`;
+}
+function editionScroll(): string {
+  const e = edition!;
+  const ps = (list: string[]) => list.filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('');
+  const rows = e.exchange.map(([p, v, d]) => `<tr><td>${P[p]}</td><td class="n">${v}</td><td class="n ${d > 0 ? 'rise' : d < 0 ? 'fall' : ''}">${d > 0 ? `▲ ${d}` : d < 0 ? `▼ ${-d}` : '–'}</td></tr>`).join('');
+  // Until pictures can be made for each edition, the front page carries the map of Feuria, printed in ink.
+  const own = e.images.map((n) => img(n)).find(Boolean);
+  const picture = own || (e.drawn ? `<img class="px drawn" src="${asImage(e.drawn)}" alt="">` : e.drawing ? '<span class="atwork"></span>' : img('world-base'));
+  const caption = own || e.drawn ? 'From our engraver' : e.drawing ? 'Our engraver is still at work' : `${names.world} this ${SEASON[e.quarter].toLowerCase()}, from the Council's own chart`;
+  const figure = picture ? `<figure class="engraving">${picture}<figcaption>${caption}</figcaption></figure>` : '';
+  const [first, ...rest] = names.paper.split(' ');
+  const lastWord = rest.pop() ?? '';
+  if (e.printing) return `<article class="paper edition">
+    <header class="mast"><div class="ears"><span>No. ${e.no}</span><span>Price: one orb</span></div>
+      <h1><span>${esc([first, ...rest].join(' '))}</span>${img('paper-emblem', 'emblem')}<span>${esc(lastWord)}</span></h1>
+      <div class="dateline"><span>${SEASON[e.quarter]} edition</span><span class="motto">${esc(names.paperMotto)}</span><span>Year ${e.year} of the outsider</span></div></header>
+    <div class="printing"><p class="presses">The presses are running…</p><p>This season's edition is being set. It will be with you in a moment.</p></div></article>`;
+  return `<article class="paper edition">
+    <header class="mast"><div class="ears"><span>No. ${e.no}</span><span>Price: one orb</span></div>
+      <h1><span>${esc([first, ...rest].join(' '))}</span>${img('paper-emblem', 'emblem')}<span>${esc(lastWord)}</span></h1>
+      <div class="dateline"><span>${SEASON[e.quarter]} edition</span><span class="motto">${esc(names.paperMotto)}</span><span>Year ${e.year} of the outsider</span></div></header>
+    <div class="front">
+      <section class="story"><h2 class="headline">${esc(e.headline)}</h2>${e.kicker ? `<p class="subhead">${esc(e.kicker)}</p>` : ''}
+        <div class="byline">From our Council correspondent</div>
+        <div class="article">${figure}${ps(e.article)}</div></section>
+      <aside class="side">
+        <section><h3>The Exchange</h3><table class="prices">${rows}</table></section>
+        <section><h3>Beyond the borders</h3><p>${esc(e.beyond)}</p></section>
+        ${e.voice.quote ? `<section><h3>Overheard</h3><blockquote>${esc(e.voice.quote)}</blockquote><div class="sig">— ${esc(e.voice.who)}</div></section>` : ''}
+      </aside>
+      <section class="briefs"><h3>In brief</h3><div class="briefcols">
+        ${e.briefs.filter((b) => b.text).map((b) => `<div><h4>${esc(b.headline)}</h4><p>${esc(b.text)}</p></div>`).join('')}
+        <div><h4>Before the Council</h4>${ps(e.council)}</div>
+        ${e.notice ? `<div><h4>Notices</h4><p class="notice">${esc(e.notice)}</p></div>` : ''}</div></section>
+    </div>
+    <footer class="fold"><button class="primary" data-overlay="">${yearTurns ? 'Put the paper down: on to the next year →' : freshEdition ? `Put the paper down: on to ${SEASON[state.quarter].toLowerCase()} →` : 'Put the paper down'}</button></footer></article>`;
+}
+function reportScroll(): string {
+  if (!last) return '';
+  return `${reportImages.map((n) => img(n, 'card')).join('')}<h1>${esc(last.title)}</h1>${happenedBody()}
+    <div class="actions"><button class="primary" data-overlay="">Continue →</button></div>`;
+}
+
+/** The pictures shown with what is told about a land: its banner and what it is known for. */
+const LORE_ART: Record<string, string[]> = {
+  hartmark: ['banner-hartmark', 'place-town-hartmark', 'thing-drake', 'place-stables'],
+  franiona: ['banner-franiona', 'place-town-franiona', 'place-windmills'],
+  lowmere: ['banner-lowmere', 'place-town-lowmere', 'place-academy-of-lutes', 'place-watchtower'],
+  ameron: ['thing-banner-ameron', 'place-port-ameron', 'unit-ship-ameron'],
+  qinara: ['thing-banner-qinara', 'place-port-qinara', 'unit-ship-qinara'],
+};
+function fit(): void {
+  const s = Math.max(1.5, Math.floor(Math.min(window.innerWidth / 480, window.innerHeight / 270) * 4) / 4);
+  document.documentElement.style.setProperty('--s', String(s));
+}
+
+function render(): void {
+  const app = document.getElementById('app')!;
+  if (screen === 'ended' || screen === 'yearDone') {
+    const e = state.ended;
+    const lost = e?.kind === 'lost';
+    const ps = (list: string[]) => list.map((t) => `<p>${esc(t)}</p>`).join('');
+    const [first, ...rest] = names.paper.split(' ');
+    const lastWord = rest.pop() ?? '';
+    const emblem = img('paper-emblem', 'emblem');
+    const mast = `<header class="mast"><h1><span>${esc([first, ...rest].join(' '))}</span>${emblem}<span>${esc(lastWord)}</span></h1>
+      <div class="dateline"><span>${lost ? 'Special edition' : 'Final edition'}</span><span class="motto">${esc(names.paperMotto)}</span><span>${lost ? `Year ${e.year}, ${SEASON[e.quarter].toLowerCase()}` : 'After the fourth year'} · One orb</span></div></header>`;
+    const picture = e?.kind === 'final' ? img(`paper-${({ balanceThroughAmbition: 'balance', stoodStill: 'stood-still', spent: 'spent', overreached: 'overreached', heldForNow: 'spent', outOfBalance: 'out-of-balance' })[e.type]}`, 'frontpage')
+      : lost ? img(`crisis-${e.param}-${e.side}`, 'frontpage ink') : '';
+    const body = !paper
+      ? `<section class="lead"><h2 class="headline">The presses are running…</h2><p class="article">The last edition is being written from everything that happened.</p></section>`
+      : `<section class="lead"><h2 class="headline">${esc(paper.headline)}</h2><p class="subhead">${esc(paper.subhead)}</p>${picture}<div class="article">${ps(paper.lead)}</div></section>
+        <div class="cols">
+          ${paper.years.length ? `<section><h3>The years in brief</h3>${ps(paper.years)}</section>` : ''}
+          ${paper.voices.length ? `<section><h3>Voices from the ${names.zones}</h3>${paper.voices.map((v) => `<blockquote>${esc(v.quote)}</blockquote><div class="sig">— ${esc(v.who)}</div>`).join('')}</section>` : ''}
+          ${paper.beyond ? `<section><h3>News from beyond the borders</h3><p>${esc(paper.beyond)}</p></section>` : ''}
+          ${paper.notice ? `<section><h3>Notices</h3><p>${esc(paper.notice)}</p></section>` : ''}
+        </div>
+        ${paper.editorial.length ? `<section class="editorial"><h3>The verdict of this paper</h3>${ps(paper.editorial)}</section>` : ''}`;
+    const type = e?.kind === 'final' ? e.type : lost ? `lost, ${e.param} too ${e.side}` : '';
+    app.innerHTML = `<div class="page"><article class="paper">${mast}${body}</article>
+      <div class="after"><button class="primary" data-start>Play again</button><span class="muted small">For testing: ending type “${type}”, path ${E.pathCode(state) || 'none'}, paper: ${esc(paperNote)}.</span></div>
+      <details class="after"><summary>Everything that happened</summary><div class="log">${log.join('')}</div></details></div>`;
+    return;
+  }
+  let scroll = '';
+  if (screen === 'briefing') scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+      <div class="actions"><button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
+  else if (screen === 'loading') scroll = `<h1>The year turns…</h1><p class="muted">The story of this year is being written from everything that happened before it. Time stands still while you wait.</p>`;
+  else if (screen === 'scene') {
+    const intro = state.content!.intro ?? { title: `Year ${state.year}`, paragraphs: ['A new year begins.'] };
+    const prev = state.path[state.path.length - 1];
+    const recap = prev && last ? `<div class="recap"><b>How year ${prev.year} ended.</b> ${last.lines.map((l) => `<div>${l}</div>`).join('')}</div>` : '';
+    scroll = `${recap}${img(`year-${state.year}`, 'card')}<h1>${esc(intro.title)}</h1>${intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}<div class="actions"><button class="primary" data-go>Begin the year →</button></div>`;
+  } else if (overlay === 'decision' && state.quarter === 4 && !state.turningPointChosen) scroll = decisionScroll();
+  else if (overlay === 'stakes') scroll = stakesScroll();
+  else if (overlay === 'lore' && lore[loreKey]) scroll = `<div class="loreart">${(LORE_ART[loreKey] ?? []).filter(hasArt).map((n) => { const [w, h] = sizeOf(n); const k = h > 30 ? 0.7 : 1.4; return `<img class="px" src="/art/${n}.svg" alt="" style="width:calc(var(--s)*${(w * k).toFixed(1)}px);height:calc(var(--s)*${(h * k).toFixed(1)}px)">`; }).join('')}</div><h1>${esc(lore[loreKey].title)}</h1><p class="small muted">What is told about it. Little of it is certain.</p>${lore[loreKey].paragraphs.map((t) => `<p>${esc(t)}</p>`).join('')}<div class="actions"><button class="primary" data-overlay="">Back to the map</button></div>`;
+  else if (overlay === 'paper' && edition) scroll = editionScroll();
+  else if (overlay === 'report') scroll = reportScroll();
+  const playing = state.phase === 'quarter';
+  const speaking = playing && (currentTask() || currentAmbition());
+  const framed = hasArt('ui-frame');
+  const skin = ['ui-button', 'ui-button-hover', 'ui-button-pressed', 'ui-button-locked'].filter(hasArt).map((n) => `--${n}:url(/art/${n}.svg)`).join(';');
+  app.innerHTML = `<div id="stage" class="${framed ? 'framed' : 'plain'}" style="${skin}">
+    <div class="map" style="${at(4, 20, 320, 180)}">${playing ? worldView() : img('world-base')}</div>
+    <div class="portrait ${speaking ? '' : 'empty'}" style="${at(4, 205, 64, 64)}">${speaking ? portraitWindow() : img('thing-letter', 'waiting') || '<span class="face">…</span>'}</div>
+    ${img('ui-frame', 'frame')}
+    <div class="bar" style="${at(0, 0, 480, 16)}">${playing ? resourceBar() : `<div class="res date" style="${at(366, 1, 112, 14)}"><b>${names.world}</b></div>`}</div>
+    <div class="hall" style="${at(332, 22, 146, 176)}">${playing ? waitingHall() : ''}</div>
+    <div class="letterpanel ${speaking ? '' : 'idle'}" style="${at(77, 209, 274, 56)}">${playing ? letterPanel() : ''}</div>
+    <div class="command" style="${at(360, 204, 116, 66)}">${playing ? commandPanel() : ''}</div>
+    ${scroll ? (scroll.includes('class="paper edition"')
+      ? `<div class="scroll newsstand" style="${at(40, 4, 400, 262)}">${scroll}</div>`
+      : `<div class="scroll ${hasArt('ui-scroll') ? 'drawn' : ''}" style="${at(40, 15, 400, 240)}">${img('ui-scroll', 'scrollbg')}<div class="scrolltext">${scroll}</div></div>`) : ''}</div>`;
+}
+
+document.addEventListener('click', (ev) => {
+  const el = (ev.target as HTMLElement).closest('[data-lore],[data-mute],[data-start],[data-go],[data-act],[data-select],[data-overlay]') as HTMLButtonElement | null;
+  if (!el || el.disabled) return;
+  if (el.hasAttribute('data-mute')) { toggleMuted(); return render(); }
+  if (el.dataset.lore) { loreKey = el.dataset.lore; overlay = 'lore'; sfx.paper(); return render(); }
+  if (el.hasAttribute('data-start')) { sfx.click(); start(); }
+  else if (el.hasAttribute('data-go')) { sfx.click(); screen = 'play'; render(); }
+  else if (el.dataset.act) dispatch(JSON.parse(el.dataset.act));
+  else if (el.dataset.select !== undefined) { const [kind, ...id] = el.dataset.select.split(':'); selected = kind ? { kind: kind as 'task' | 'amb', id: id.join(':') } : null; overlay = null; (selected ? sfx.select : sfx.back)(); render(); }
+  else if (el.dataset.overlay !== undefined) {
+    const wasPaper = overlay === 'paper';
+    overlay = (el.dataset.overlay || null) as typeof overlay;
+    (overlay === 'paper' || wasPaper ? sfx.paper : sfx.click)();
+    if (overlay === 'paper') { unread = false; }
+    if (!overlay) freshEdition = false;
+    if (!overlay && yearTurns) { yearTurns = false; return void beginYear(); }
+    render();
+  }
+});
+window.addEventListener?.('resize', fit);
+
+// Optional real-time clock (?clock). When it runs out, the season ends by itself.
+setInterval(() => {
+  if (!realClock || screen !== 'play' || timeUp || overlay) return;
+  secondsLeft -= 0.25;
+  if (secondsLeft <= 0) {
+    timeUp = true;
+    if (state.quarter < 4 || state.turningPointChosen) return dispatch({ type: 'endQuarter' });
+    return render();
+  }
+  const c = document.getElementById('clock');
+  if (c) c.innerHTML = clockText();
+}, 250);
+
+fit();
+void requestYear(state); // start writing year 1 while the player reads the briefing
+// The list of pictures comes first, so the first thing drawn is already the real art and not its stand-ins.
+let drawn = false;
+const first = () => { if (!drawn) { drawn = true; render(); } };
+setTimeout(first, 1500);
+fetch('/api/art').then((r) => r.json()).then((r) => { artNames = new Set((r.checked ?? []).map((c: { name: string }) => c.name)); if (drawn) render(); else first(); }).catch(first);

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-tamsin-reed">
+  <g id="body-tamsin-reed_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M28 0h8v1h-8zM26 1h2v1h-2zM36 1h2v1h-2zM36 54h2v1h-2zM23 2h3v1h-3zM38 2h1v1h-1zM38 9h1v1h-1zM38 13h1v1h-1zM38 16h1v4h-1zM38 45h1v9h-1zM38 60h1v1h-1zM22 3h1v2h-1zM22 14h1v2h-1zM22 20h1v3h-1zM22 24h1v8h-1zM22 39h1v4h-1zM39 3h1v1h-1zM39 11h1v2h-1zM39 14h1v2h-1zM39 26h1v1h-1zM39 28h1v1h-1zM40 4h1v2h-1zM40 9h1v2h-1zM40 25h1v1h-1zM21 5h1v1h-1zM21 8h1v1h-1zM21 12h1v2h-1zM21 43h1v3h-1zM20 6h1v2h-1zM20 9h1v3h-1zM20 46h1v4h-1zM20 53h1v1h-1zM41 6h1v3h-1zM41 23h1v2h-1zM41 30h1v1h-1zM32 7h2v1h-2zM37 10h1v1h-1zM37 20h1v1h-1zM37 38h1v7h-1zM37 59h1v1h-1zM26 11h1v1h-1zM25 12h1v2h-1zM27 12h1v1h-1zM27 16h1v1h-1zM23 16h1v1h-1zM23 19h1v1h-1zM23 23h1v1h-1zM23 32h1v1h-1zM23 36h1v3h-1zM23 55h1v2h-1zM23 60h1v1h-1zM24 17h2v1h-2zM24 33h2v1h-2zM27 17h2v2h-2zM24 18h1v1h-1zM24 34h1v2h-1zM24 57h1v3h-1zM24 61h1v2h-1zM30 19h1v1h-1zM30 57h1v2h-1zM31 20h1v1h-1zM32 21h1v1h-1zM36 21h1v1h-1zM36 26h1v1h-1zM36 28h1v1h-1zM36 34h1v4h-1zM35 22h1v4h-1zM35 32h1v1h-1zM35 55h1v2h-1zM42 22h1v1h-1zM42 29h1v1h-1zM43 23h1v1h-1zM43 25h1v4h-1zM44 24h1v1h-1zM33 27h1v1h-1zM33 34h1v1h-1zM33 41h1v1h-1zM36 27h3v1h-3zM39 31h2v1h-2zM37 32h2v1h-2zM35 33h2v1h-2zM35 58h2v1h-2zM19 50h1v3h-1zM21 54h3v1h-3zM29 55h2v2h-2zM28 57h1v2h-1zM28 60h1v1h-1zM34 57h1v1h-1zM28 59h2v1h-2zM30 60h3v1h-3zM29 61h1v2h-1zM33 61h5v1h-5zM25 63h4v1h-4z"/>
+  </g>
+  <g id="body-tamsin-reed_boot" data-part="boot">
+    <path data-tone="base" fill="#2e2c2e" d="M33 54h1v1h-1zM24 55h4v1h-4zM31 55h3v2h-3zM31 58h3v1h-3zM25 56h3v1h-3zM25 61h3v1h-3zM25 57h2v4h-2zM31 57h2v1h-2zM33 59h3v1h-3z"/>
+    <path data-tone="shadow" fill="#232223" d="M33 50h1v4h-1zM33 57h1v1h-1zM34 54h1v3h-1zM34 58h1v1h-1zM28 55h1v2h-1zM28 61h1v1h-1zM24 56h1v1h-1zM24 60h1v1h-1zM27 57h1v4h-1zM30 59h3v1h-3zM36 59h1v1h-1zM33 60h5v1h-5zM25 62h4v1h-4z"/>
+  </g>
+  <g id="body-tamsin-reed_coat-cuff" data-part="coat cuff">
+    <path data-tone="base" fill="#7a1f1c" d="M34 26h1v3h-1z"/>
+    <path data-tone="shadow" fill="#211912" d="M35 26h1v3h-1z"/>
+    <path data-tone="shadow" fill="#5f1815" d="M34 29h1v2h-1z"/>
+  </g>
+  <g id="body-tamsin-reed_coat-seam" data-part="coat seam">
+    <path data-tone="base" fill="#7a1f1c" d="M28 25h1v1h-1zM28 26h3v1h-3zM28 27h4v1h-4zM27 28h6v1h-6zM30 29h3v1h-3z"/>
+    <path data-tone="shadow" fill="#5f1815" d="M27 24h2v1h-2zM29 25h1v1h-1zM31 26h1v1h-1zM32 27h1v1h-1zM33 28h1v2h-1zM27 29h3v1h-3zM30 30h4v1h-4z"/>
+  </g>
+  <g id="body-tamsin-reed_coat-skirt" data-part="coat skirt">
+    <path data-tone="base" fill="#7a1f1c" d="M25 34h7v1h-7zM34 34h1v1h-1zM25 35h10v1h-10zM24 36h11v2h-11zM24 38h12v1h-12zM23 39h13v1h-13zM23 40h10v1h-10zM34 40h2v5h-2zM23 41h9v2h-9zM22 43h10v3h-10zM34 45h3v8h-3zM21 46h11v4h-11zM21 52h11v1h-11zM20 50h12v2h-12zM24 53h8v1h-8zM35 53h1v1h-1z"/>
+    <path data-tone="shadow" fill="#5f1815" d="M32 34h1v1h-1zM32 41h1v13h-1zM35 34h1v4h-1zM35 54h1v1h-1zM36 38h1v7h-1zM33 40h1v1h-1zM37 45h1v8h-1zM20 52h1v1h-1zM21 53h3v1h-3zM34 53h1v1h-1zM36 53h2v1h-2zM24 54h9v1h-9z"/>
+  </g>
+  <g id="body-tamsin-reed_coat-sleeve" data-part="coat sleeve"><path data-tone="fix" fill="#5f1815" d="M37 28h1v2h-1zM38 30h1v1h-1zM35 31h1v1h-1zM37 31h2v1h-2zM36 32h1v1h-1z"/><path data-tone="fix" fill="#5f1815" d="M35 29h2v1h-2zM35 30h3v1h-3zM36 31h1v1h-1z"/>
+    
+    <path data-tone="base" fill="#7a1f1c" d="M24 23h2v1h-2zM23 24h3v1h-3zM23 28h3v2h-3zM23 25h4v3h-4zM23 30h6v1h-6zM24 31h6v1h-6zM26 32h3v1h-3z"/>
+    
+    <path data-tone="shadow" fill="#5f1815" d="M26 23h1v2h-1zM26 28h1v2h-1zM27 25h1v3h-1zM29 30h1v1h-1zM29 32h1v1h-1zM23 31h1v1h-1zM30 31h1v1h-1zM24 32h2v1h-2zM26 33h4v1h-4z"/>
+  </g>
+  <g id="body-tamsin-reed_eye" data-part="eye"><path data-tone="fix" fill="#312819" d="M35 11h1v1h-1z"/><path data-tone="fix" fill="#f2efe6" d="M34 11h1v1h-1z"/>
+    
+    
+  </g>
+  <g id="body-tamsin-reed_face" data-part="face"><path data-tone="fix" fill="#bf977c" d="M36 11h1v2h-1z"/><path data-tone="fix" fill="#f5c29f" d="M34 8h1v1h-1zM31 9h1v1h-1zM30 10h1v1h-1zM32 10h4v1h-4zM33 11h1v1h-1zM33 12h3v1h-3zM34 13h2v1h-2z"/>
+    
+    <path data-tone="base" fill="#f5c29f" d="M32 8h1v1h-1zM32 9h3v1h-3zM31 10h1v1h-1zM30 11h2v1h-2zM30 12h3v1h-3zM26 13h1v1h-1zM30 13h4v1h-4zM36 13h1v1h-1zM27 14h10v1h-10zM28 15h10v1h-10zM29 16h8v2h-8zM31 18h6v1h-6zM32 19h5v1h-5zM35 20h1v1h-1z"/>
+    
+    <path data-tone="shadow" fill="#bf977c" d="M33 8h1v1h-1zM35 9h2v1h-2zM36 10h1v1h-1zM36 20h1v1h-1zM32 11h1v1h-1zM26 12h1v1h-1zM26 14h1v1h-1zM27 13h1v1h-1zM27 15h1v1h-1zM37 13h1v2h-1zM37 16h1v4h-1zM38 15h1v1h-1zM28 16h1v1h-1zM29 18h2v1h-2zM31 19h1v1h-1zM32 20h3v1h-3zM35 21h1v1h-1z"/>
+  </g>
+  <g id="body-tamsin-reed_finger" data-part="finger">
+    <path data-tone="base" fill="#f5c29f" d="M41 27h1v2h-1z"/>
+    <path data-tone="shadow" fill="#9b8563" d="M38 28h1v1h-1zM38 29h2v1h-2zM39 30h2v1h-2z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M40 26h1v1h-1zM39 27h1v1h-1zM42 27h1v2h-1zM41 29h1v1h-1z"/>
+  </g>
+  <g id="body-tamsin-reed_fur-collar" data-part="fur collar">
+    <path data-tone="base" fill="#c99470" d="M25 18h1v1h-1zM24 19h4v1h-4zM23 20h6v1h-6zM23 21h7v1h-7zM33 21h1v1h-1zM27 22h7v1h-7zM29 23h5v1h-5zM30 24h4v1h-4zM32 25h2v1h-2z"/>
+    <path data-tone="shadow" fill="#9c7357" d="M26 18h1v1h-1zM28 19h1v1h-1zM29 20h1v1h-1zM29 24h1v1h-1zM30 21h1v1h-1zM34 21h1v5h-1zM23 22h4v1h-4zM27 23h2v1h-2zM30 25h2v1h-2zM32 26h2v1h-2z"/>
+  </g>
+  <g id="body-tamsin-reed_fur-wrist-trim" data-part="fur wrist trim">
+    <path data-tone="base" fill="#c7ab80" d="M30 32h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9b8563" d="M31 31h1v2h-1zM30 33h2v1h-2z"/>
+  </g>
+  <g id="body-tamsin-reed_hair" data-part="hair">
+    <path data-tone="base" fill="#1d1a1a" d="M28 1h7v1h-7zM26 2h11v1h-11zM23 3h15v1h-15zM23 4h16v1h-16zM22 5h17v1h-17zM21 6h11v1h-11zM34 6h6v1h-6zM22 7h9v2h-9zM35 7h5v1h-5zM37 8h1v1h-1zM37 11h1v1h-1zM39 8h1v1h-1zM21 9h9v1h-9zM21 10h5v1h-5zM27 10h2v1h-2zM38 10h1v1h-1zM22 11h3v1h-3zM28 11h1v2h-1zM22 12h2v1h-2zM23 13h1v1h-1zM23 14h2v1h-2zM24 15h2v1h-2z"/>
+    <path data-tone="shadow" fill="#161414" d="M35 1h1v1h-1zM37 2h1v1h-1zM37 9h1v1h-1zM38 3h1v1h-1zM38 8h1v1h-1zM38 11h1v1h-1zM39 4h1v2h-1zM39 9h1v2h-1zM32 6h2v1h-2zM40 6h1v3h-1zM21 7h1v1h-1zM21 11h1v1h-1zM31 7h1v2h-1zM34 7h1v1h-1zM35 8h2v1h-2zM30 9h1v1h-1zM26 10h1v1h-1zM26 15h1v1h-1zM26 17h1v1h-1zM29 10h1v3h-1zM25 11h1v1h-1zM25 14h1v1h-1zM27 11h1v1h-1zM24 12h1v2h-1zM37 12h2v1h-2zM22 13h1v1h-1zM28 13h2v1h-2zM23 15h1v1h-1zM24 16h3v1h-3z"/>
+  </g>
+  <g id="body-tamsin-reed_hand" data-part="hand">
+    <path data-tone="base" fill="#f5c29f" d="M32 31h2v2h-2z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M34 31h1v2h-1zM32 33h3v1h-3z"/>
+  </g>
+  <g id="body-tamsin-reed_inner-garment" data-part="inner garment">
+    <path data-tone="shadow" fill="#4a3424" d="M33 42h1v8h-1z"/>
+  </g>
+  <g id="body-tamsin-reed_neck" data-part="neck">
+    <path data-tone="shadow" fill="#bf977c" d="M29 19h1v1h-1zM30 20h1v1h-1zM31 21h1v1h-1z"/>
+  </g>
+  <g id="body-tamsin-reed_nose" data-part="nose">
+    <path data-tone="base" fill="#f5c29f" d="M38 14h1v1h-1z"/>
+  </g>
+  <g id="body-tamsin-reed_tally-stick" data-part="tally stick">
+    <path data-tone="base" fill="#8c6a45" d="M42 24h1v1h-1zM41 25h1v1h-1z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M42 23h1v1h-1zM42 25h1v1h-1zM43 24h1v1h-1zM41 26h2v1h-2zM40 27h1v3h-1z"/>
+  </g>
+<g id="ember-charm"><path data-tone="#f07a2a" fill="#f07a2a" d="M29 21h1v1h-1z"/><path data-tone="#ff9a2e" fill="#ff9a2e" d="M29 20h1v1h-1zM28 21h1v1h-1z"/><path data-tone="#ffd76a" fill="#ffd76a" d="M28 20h1v1h-1z"/></g><g id="ambio-spark"><path data-tone="#222020" fill="#222020" d="M25 25h1v1h-1zM26 26h1v3h-1zM23 27h1v2h-1zM24 29h2v1h-2z"/><path data-tone="#ff9a2e" fill="#ff9a2e" d="M24 27h2v2h-2z"/><path data-tone="#ffd76a" fill="#ffd76a" d="M25 26h1v1h-1z"/></g></g>
+</svg>

@@ -1,0 +1,50 @@
+# Source links of the research PDF
+
+Read out of `Europe's problems in 2026 research for Feuria.pdf`, in the order they appear in the file.
+
+- https://commission.europa.eu/topics/competitiveness/draghi-report_en
+- https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20competitiveness%20strategy%20for%20Europe.pdf
+- https://commission.europa.eu/topics/competitiveness/draghi-report/one-year-after_en
+- https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/economic-forecasts/autumn-2026-economic-forecast-shows-continued-growth-amid-higher-inflation_en
+- https://www.euinsider.eu/news/eu-autumn-forecast-2026-growth-upgrade-inflation-france
+- https://institutmontaigne.org/en/publications/implementing-draghi-report-moment-truth
+- https://eualive.net/von-der-leyen-tells-draghi-the-eu-is-serious-but-only-15-7-of-his-report-has-been-implemented/
+- https://www.trendingtopics.eu/state-of-european-tech-2026-us-ai-europe/
+- https://www.retoria.it/en/osservatorio/europe-second-digital-revolution/
+- https://pbxscience.com/can-the-eu-catch-up-with-the-us-and-china-on-ai-infrastructure/
+- https://www.intereconomics.eu/contents/year/2026/number/5/article/europe-s-scale-up-funding-gap-six-constraints-on-venture-capital-supply-and-a-reform-agenda.html
+- https://neoschronos.com/insights/europes-venture-capital-gap/
+- https://techround.co.uk/business/europe-keeps-launching-scaleup-funds-but-is-cash-really-what-founders-are-missing/
+- https://www.rte.ie/news/business/2026/0213/1558320-eu-trade-taking-hits-from-us-tariffs-china-competition/
+- https://www.gmfus.org/news/china-and-eu-imminent-choice-between-trade-deal-and-trade-war
+- https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_international_trade_in_goods_-_latest_developments
+- https://www.brusselstimes.com/eu-affairs/2424816/eu-trade-deficit-deepens-as-china-dominates-imports-us-leads-exports
+- https://www.cleanenergywire.org/news/german-car-industry-sheds-42300-jobs-year-amid-chinese-competition
+- https://www.cnbc.com/2026/11/03/schaeffler-job-cuts-europe.html
+- https://www.forbes.com/sites/neilwinton/2026/11/18/german-luxury-carmakers-face-a-reckoning-as-china-turns-the-screw/
+- https://www.bloomberg.com/graphics/2026-europe-energy-woes/
+- https://www.cnbc.com/2026/10/30/europe-gas-prices-winter-energy-costs.html
+- https://www.euronews.com/2026/11/20/how-eight-european-countries-are-tackling-the-housing-crisis
+- https://en.wikipedia.org/wiki/2026_European_unrest
+- https://www.kielinstitut.de/fileadmin/Dateiverwaltung/Media/Images/News_Press_Releases/2026/Achieving_European_Defence_Autonomy__A_Roadmap_for_Overcoming_Critical_Dependencies.pdf
+- https://economy.ac/news/2026/08/202608289748
+- https://www.euronews.com/green/2026/02/02/eus-climate-goals-at-risk-without-chinas-critical-raw-materials-eu-auditors-warn
+- https://maxam-group.com/insights/rare-earths-china-export-restrictions-europe
+- https://www.byteseu.com/2535855/
+- https://thenextweb.com/news/europes-cloud-dependency-political-risk
+- https://www.belfercenter.org/research-analysis/eu-tech-sovereignty-package-policy-brief
+- https://techpolicy.press/the-eus-ai-boom-could-undermine-its-own-chip-strategy
+- https://www.atlanticcouncil.org/blogs/ukrainealert/european-infrastructure-is-vulnerable-as-putin-escalates-russias-hybrid-war/
+- https://www.intellinews.com/eu-population-to-decline-from-2029-east-west-demographic-divide-widens-454611/
+- https://en.ilsole24ore.com/art/italy-is-not-a-country-of-young-people-for-every-nine-under-34-who-go-abroad-only-advanced-economies-arrive-AIUVb3E
+- https://www.cnbc.com/2026/11/05/france-budget-debt-strikes.html
+- https://www.eurozine.com/the-mainstreaming-of-the-european-far-right/
+- https://www.brookings.edu/articles/europes-fractured-politics-and-what-they-reveal-about-democracy/
+- https://euobserver.com/243071/can-the-eu-survive-with-far-right-leaders-running-major-member-states-the-answer-is-worrying/
+- https://thenationalnews.com/news/europe/2026/11/13/has-europe-reached-peak-right-wing-populism
+- https://www.kyivpost.com/post/82340
+- https://www.euronews.com/2026/10/06/frances-sovereign-debt-crisis-explained-how-dangerous-could-it-be
+- https://finchannel.com/frances-credit-outlook-turns-negative-at-sp-as-budget-pressures-mount/143314/world-2/europe/2026/11/
+- https://www.bundesregierung.de/breg-en/news/autumn-forecast-2026-federal-government-2456430
+- https://www.diw.de/en/diw_01.c.1018110.en/diw_economic_outlook_autumn_2026.html
+- https://fasi.eu/en/articles/news/31022-autumn-2026-forecasts-the-eu-holds-its-ground-amid-high-inflation-and-an-upward-revision-to-italy-s-growth-forecast.html

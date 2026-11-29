@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" width="96" height="80" shape-rendering="crispEdges">
+<g id="ground">
+<path fill="#b8b675" d="M5 19h6v1h-6z"/>
+</g>
+<g id="granary">
+<path fill="#222020" d="M18 1h1v1h-1zM17 2h1v1h-1zM17 4h1v1h-1zM19 2h1v1h-1zM18 3h2v1h-2zM20 4h1v1h-1zM16 5h1v2h-1zM21 5h1v2h-1zM15 7h1v1h-1zM15 9h1v1h-1zM15 12h1v1h-1zM22 7h1v1h-1zM22 9h1v5h-1zM23 8h1v1h-1z"/>
+<path fill="#312819" d="M19 13h1v1h-1z"/>
+<path fill="#8c6a45" d="M18 2h1v1h-1z"/>
+<path fill="#b2943d" d="M19 4h1v1h-1zM19 5h2v2h-2zM19 7h3v1h-3zM19 8h4v1h-4z"/>
+<path fill="#b8aa8a" d="M20 9h2v2h-2zM20 12h2v1h-2zM21 13h1v1h-1z"/>
+<path fill="#c7ab80" d="M16 11h6v1h-6z"/>
+<path fill="#d9b44a" d="M18 4h1v1h-1zM17 5h2v2h-2zM16 7h3v1h-3zM15 8h4v1h-4z"/>
+<path fill="#e0cfa8" d="M16 9h4v2h-4zM16 12h4v1h-4z"/>
+</g>
+<g id="house-back">
+<path fill="#222020" d="M4 6h8v1h-8zM13 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM14 7h1v3h-1zM2 8h1v1h-1zM2 10h1v2h-1zM1 9h1v1h-1zM11 9h1v1h-1zM15 10h1v2h-1zM9 12h1v1h-1zM11 12h4v1h-4z"/>
+<path fill="#918f8a" d="M13 7h1v1h-1zM12 8h2v2h-2z"/>
+<path fill="#a19f9a" d="M11 10h4v2h-4z"/>
+<path fill="#b2943d" d="M2 9h9v1h-9z"/>
+<path fill="#c9c7c0" d="M3 10h1v1h-1zM5 10h4v1h-4zM10 10h1v1h-1zM3 11h3v1h-3zM7 11h4v1h-4z"/>
+<path fill="#d9b44a" d="M3 8h9v1h-9z"/>
+<path fill="#e2c675" d="M4 7h8v1h-8z"/>
+</g>
+<g id="house-left">
+<path fill="#222020" d="M2 12h7v1h-7zM10 12h1v1h-1zM10 14h1v1h-1zM1 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM0 14h1v1h-1zM0 16h1v2h-1zM8 14h1v1h-1zM1 18h9v1h-9z"/>
+<path fill="#918f8a" d="M10 13h1v1h-1zM9 14h1v1h-1zM8 15h2v1h-2z"/>
+<path fill="#a19f9a" d="M8 16h1v1h-1zM8 17h2v1h-2z"/>
+<path fill="#b2943d" d="M0 15h8v1h-8z"/>
+<path fill="#c9c7c0" d="M1 16h1v2h-1zM3 16h2v1h-2zM6 16h2v1h-2zM3 17h5v1h-5z"/>
+<path fill="#d9b44a" d="M1 14h7v1h-7z"/>
+<path fill="#e2c675" d="M2 13h7v1h-7z"/>
+</g>
+<g id="house-front">
+<path fill="#222020" d="M12 13h7v1h-7zM20 13h1v1h-1zM11 14h1v1h-1zM19 14h1v1h-1zM10 15h1v1h-1zM10 17h1v2h-1zM9 16h1v1h-1zM18 16h1v1h-1zM11 19h9v1h-9z"/>
+<path fill="#918f8a" d="M20 14h1v1h-1zM19 15h1v1h-1z"/>
+<path fill="#a19f9a" d="M18 17h1v2h-1z"/>
+<path fill="#b49948" d="M10 16h8v1h-8z"/>
+<path fill="#c9c7c0" d="M11 17h1v1h-1zM13 17h2v1h-2zM16 17h1v1h-1zM11 18h6v1h-6z"/>
+<path fill="#dcba58" d="M11 15h8v1h-8z"/>
+<path fill="#e4cb80" d="M12 14h7v1h-7z"/>
+</g>
+<g id="wheat-sheaf">
+<path fill="#222020" d="M21 14h3v1h-3zM20 15h1v1h-1zM19 16h1v3h-1zM23 16h1v3h-1zM20 19h3v1h-3z"/>
+<path fill="#7c4d2b" d="M20 17h3v1h-3z"/>
+<path fill="#b2943d" d="M21 18h1v1h-1z"/>
+<path fill="#d9b44a" d="M21 15h1v1h-1zM23 15h1v1h-1zM20 16h3v1h-3zM20 18h1v1h-1zM22 18h1v1h-1z"/>
+<path fill="#f5d26b" d="M22 15h1v1h-1z"/>
+</g>
+<g id="orb-windows">
+<path fill="#f5d26b" d="M9 10h1v1h-1zM5 16h1v1h-1zM12 17h1v1h-1z"/>
+<path fill="#fff1b0" d="M4 10h1v1h-1zM15 17h1v1h-1z"/>
+</g>
+<g id="doors">
+<path fill="#312819" d="M6 11h1v1h-1zM2 16h1v2h-1zM17 17h1v2h-1z"/>
+</g>
+</svg>

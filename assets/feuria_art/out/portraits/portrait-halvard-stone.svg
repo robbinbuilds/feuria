@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="portrait-halvard-stone">
+  <g id="portrait-halvard-stone_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M30 1h6v1h-6zM25 2h5v1h-5zM36 2h4v1h-4zM23 3h2v1h-2zM40 3h1v1h-1zM40 48h1v1h-1zM22 4h1v1h-1zM22 48h1v1h-1zM41 4h1v1h-1zM41 34h1v2h-1zM41 42h1v1h-1zM41 49h1v2h-1zM41 56h1v1h-1zM21 5h1v1h-1zM21 47h1v1h-1zM42 5h1v1h-1zM42 33h1v1h-1zM20 6h1v2h-1zM20 26h1v2h-1zM43 6h1v2h-1zM43 32h1v1h-1zM43 60h1v1h-1zM19 8h1v9h-1zM19 22h1v4h-1zM19 28h1v1h-1zM19 44h1v1h-1zM44 8h1v4h-1zM44 18h1v6h-1zM44 29h1v3h-1zM44 33h1v1h-1zM45 12h1v5h-1zM45 24h1v5h-1zM45 56h1v1h-1zM28 16h1v2h-1zM28 36h1v1h-1zM28 55h1v1h-1zM37 16h1v1h-1zM37 39h1v1h-1zM37 55h1v1h-1zM18 17h1v5h-1zM18 29h1v1h-1zM32 17h1v1h-1zM32 23h1v1h-1zM32 42h1v1h-1zM43 17h2v1h-2zM23 21h1v1h-1zM24 24h1v1h-1zM24 33h1v1h-1zM24 45h1v1h-1zM38 24h1v1h-1zM38 38h1v1h-1zM29 28h1v1h-1zM29 39h1v1h-1zM29 50h1v1h-1zM29 52h1v1h-1zM17 30h1v2h-1zM13 32h2v1h-2zM16 32h1v1h-1zM16 40h1v1h-1zM11 33h2v1h-2zM15 33h1v1h-1zM9 34h2v1h-2zM25 34h1v1h-1zM45 34h3v1h-3zM8 35h1v1h-1zM26 35h1v1h-1zM48 35h1v1h-1zM48 39h1v1h-1zM48 50h1v1h-1zM7 36h2v1h-2zM49 36h2v1h-2zM4 37h3v1h-3zM51 37h2v1h-2zM3 38h1v1h-1zM53 38h2v1h-2zM1 39h2v1h-2zM55 39h2v1h-2zM0 40h1v21h-1zM30 40h1v1h-1zM34 40h2v1h-2zM39 40h1v1h-1zM39 42h1v1h-1zM39 60h1v1h-1zM57 40h2v1h-2zM33 41h1v1h-1zM59 41h2v1h-2zM47 42h2v1h-2zM52 42h1v1h-1zM61 42h1v1h-1zM61 47h1v1h-1zM62 43h1v1h-1zM62 53h1v2h-1zM63 44h1v9h-1zM63 55h1v6h-1zM34 45h1v1h-1zM34 53h1v1h-1zM6 46h1v1h-1zM35 46h1v1h-1zM50 46h1v2h-1zM50 49h1v1h-1zM50 60h1v1h-1zM49 48h1v1h-1zM27 49h1v1h-1zM47 52h1v1h-1zM47 58h1v1h-1zM46 54h1v1h-1zM58 55h1v1h-1zM51 57h1v1h-1zM1 61h38v1h-38zM40 61h3v1h-3zM44 61h6v1h-6zM51 61h12v1h-12z"/>
+  </g>
+  <g id="portrait-halvard-stone_beard" data-part="beard">
+    <path data-tone="base" fill="#efe3c8" d="M22 22h1v3h-1zM43 24h1v2h-1zM22 25h2v1h-2zM21 26h4v1h-4zM42 26h2v2h-2zM21 27h5v1h-5zM22 28h4v1h-4zM30 28h9v1h-9zM41 28h3v1h-3zM22 29h21v1h-21zM23 30h20v1h-20zM24 31h19v1h-19zM25 32h17v1h-17zM26 33h15v1h-15zM27 34h13v1h-13zM29 35h11v1h-11zM31 36h7v1h-7z"/>
+    <path data-tone="shadow" fill="#bab19c" d="M22 19h1v1h-1zM22 21h1v1h-1zM22 30h1v1h-1zM23 22h1v3h-1zM23 31h1v1h-1zM43 23h1v1h-1zM43 29h1v3h-1zM44 24h1v5h-1zM24 25h1v1h-1zM24 32h1v1h-1zM25 26h1v1h-1zM25 33h1v1h-1zM26 27h1v2h-1zM26 34h1v1h-1zM21 28h1v1h-1zM39 28h1v1h-1zM42 32h1v1h-1zM41 33h1v1h-1zM40 34h1v2h-1zM27 35h2v1h-2zM29 36h2v1h-2zM38 36h2v1h-2zM31 37h7v1h-7z"/>
+  </g>
+  <g id="portrait-halvard-stone_chain-of-office" data-part="chain of office">
+    <path data-tone="base" fill="#593826" d="M49 42h1v3h-1zM28 51h1v1h-1zM30 52h2v1h-2zM30 53h3v1h-3zM32 54h3v1h-3zM33 55h3v1h-3zM34 56h4v1h-4zM36 57h3v1h-3zM37 58h3v1h-3zM38 59h1v1h-1zM40 59h1v1h-1z"/>
+    <path data-tone="base" fill="#cba94b" d="M13 33h1v1h-1zM11 34h5v1h-5zM13 35h3v1h-3zM46 35h1v1h-1zM15 36h2v2h-2zM47 36h1v1h-1zM48 37h1v1h-1zM16 38h2v1h-2zM17 39h1v1h-1zM49 39h1v1h-1zM17 40h2v1h-2zM50 40h1v3h-1zM18 41h2v1h-2zM19 42h2v1h-2zM20 43h2v2h-2zM50 43h2v2h-2zM50 50h2v4h-2zM21 45h2v1h-2zM51 45h1v1h-1zM51 47h1v1h-1zM51 49h1v1h-1zM22 46h2v1h-2zM51 46h2v1h-2zM51 48h2v1h-2zM23 47h1v1h-1zM23 48h2v1h-2zM24 49h2v1h-2zM25 50h3v2h-3zM27 52h1v1h-1zM27 53h3v1h-3zM29 54h3v1h-3zM49 54h2v2h-2zM29 55h4v1h-4zM31 56h3v1h-3zM48 56h3v1h-3zM32 57h4v1h-4zM48 57h2v2h-2zM33 58h4v1h-4zM35 59h3v1h-3zM47 59h3v1h-3z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M48 43h1v1h-1zM49 45h2v1h-2zM28 50h1v1h-1zM29 51h2v1h-2zM32 52h1v1h-1zM33 53h1v1h-1zM35 54h1v1h-1zM36 55h1v1h-1zM38 56h1v1h-1zM39 57h1v1h-1zM39 59h1v1h-1zM40 58h1v1h-1zM41 59h1v1h-1zM40 60h2v1h-2z"/>
+    <path data-tone="shadow" fill="#9e833a" d="M14 33h1v1h-1zM16 34h1v2h-1zM16 39h1v1h-1zM9 35h4v1h-4zM45 35h1v1h-1zM47 35h1v1h-1zM47 37h1v1h-1zM13 36h2v1h-2zM17 36h1v2h-1zM17 41h1v1h-1zM46 36h1v1h-1zM48 36h1v1h-1zM49 37h1v1h-1zM49 40h1v1h-1zM15 38h1v1h-1zM18 38h1v2h-1zM18 42h1v1h-1zM48 38h2v1h-2zM50 39h1v1h-1zM50 57h1v3h-1zM19 40h1v1h-1zM19 43h1v1h-1zM51 40h1v3h-1zM51 54h1v3h-1zM20 41h1v1h-1zM20 45h1v1h-1zM21 42h1v1h-1zM21 46h1v1h-1zM22 43h1v2h-1zM22 47h1v1h-1zM52 43h1v3h-1zM52 47h1v1h-1zM52 49h1v5h-1zM23 45h1v1h-1zM23 49h1v1h-1zM24 46h1v2h-1zM24 50h1v1h-1zM53 46h1v1h-1zM53 48h1v1h-1zM25 48h1v1h-1zM26 49h1v1h-1zM25 52h2v1h-2zM28 52h1v1h-1zM27 54h2v1h-2zM29 56h2v1h-2zM31 57h1v1h-1zM32 58h1v1h-1zM33 59h2v1h-2zM35 60h4v1h-4zM46 60h4v1h-4z"/>
+  </g>
+  <g id="portrait-halvard-stone_coat" data-part="coat">
+    <path data-tone="base" fill="#593826" d="M1 41h1v1h-1zM1 42h2v1h-2zM1 43h3v1h-3zM60 43h1v1h-1zM1 44h4v1h-4zM1 46h4v1h-4zM61 44h1v2h-1zM1 45h5v1h-5zM1 47h6v1h-6zM1 48h7v2h-7zM1 50h8v3h-8zM1 53h9v4h-9zM1 57h10v3h-10z"/>
+    <path data-tone="base" fill="#7a1f1c" d="M9 36h3v1h-3zM7 37h7v1h-7zM4 38h10v1h-10zM51 38h1v1h-1zM3 39h12v1h-12zM52 39h2v1h-2zM1 40h14v1h-14zM52 40h4v1h-4zM52 55h4v1h-4zM2 41h14v1h-14zM53 41h5v1h-5zM3 42h14v1h-14zM53 42h7v2h-7zM4 43h14v1h-14zM5 44h13v1h-13zM53 44h8v1h-8zM53 53h8v1h-8zM7 45h12v1h-12zM54 45h7v2h-7zM7 46h13v2h-13zM54 47h6v1h-6zM8 48h13v1h-13zM54 48h8v1h-8zM8 49h14v1h-14zM53 49h9v4h-9zM9 50h14v1h-14zM9 51h15v2h-15zM10 53h16v2h-16zM52 54h6v1h-6zM10 55h17v1h-17zM10 56h18v1h-18zM52 56h3v2h-3zM11 57h19v1h-19zM11 58h20v1h-20zM51 58h5v2h-5zM11 59h21v1h-21zM59 59h3v1h-3z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M60 42h1v1h-1zM61 43h1v1h-1zM62 44h1v2h-1zM62 47h1v6h-1zM5 46h1v1h-1zM61 46h2v1h-2zM1 60h10v1h-10z"/>
+    <path data-tone="shadow" fill="#5f1815" d="M12 36h1v1h-1zM14 37h1v2h-1zM50 37h1v2h-1zM52 38h1v1h-1zM52 41h1v1h-1zM15 39h1v2h-1zM51 39h1v1h-1zM54 39h1v1h-1zM56 40h1v1h-1zM56 58h1v2h-1zM16 41h1v1h-1zM58 41h1v1h-1zM17 42h1v1h-1zM18 43h1v2h-1zM6 45h1v1h-1zM19 45h1v1h-1zM53 45h1v1h-1zM53 47h1v1h-1zM20 46h1v2h-1zM60 47h1v1h-1zM21 48h1v1h-1zM22 49h1v1h-1zM23 50h1v1h-1zM24 51h1v2h-1zM26 53h1v2h-1zM61 53h1v1h-1zM58 54h4v1h-4zM27 55h1v1h-1zM56 55h2v1h-2zM28 56h1v1h-1zM55 56h1v2h-1zM30 57h1v1h-1zM31 58h1v1h-1zM62 58h1v2h-1zM32 59h1v1h-1zM11 60h24v1h-24zM51 60h12v1h-12z"/>
+  </g>
+  <g id="portrait-halvard-stone_coat-collar" data-part="coat collar">
+    <path data-tone="base" fill="#593826" d="M27 38h2v1h-2zM27 39h1v1h-1zM26 40h3v1h-3zM26 41h5v2h-5zM25 43h7v1h-7zM25 44h8v2h-8zM25 46h9v1h-9zM26 47h9v1h-9zM28 48h7v1h-7zM30 49h6v1h-6zM31 50h6v1h-6zM33 51h4v1h-4zM48 51h1v2h-1zM35 52h3v1h-3zM36 53h3v1h-3zM47 53h2v1h-2zM38 54h1v1h-1zM47 54h1v1h-1zM39 55h1v1h-1zM46 55h2v1h-2zM46 56h1v1h-1zM41 57h1v1h-1zM45 57h2v1h-2zM44 58h2v2h-2z"/>
+    <path data-tone="base" fill="#7a1f1c" d="M19 29h2v1h-2zM18 30h3v1h-3zM18 31h4v1h-4zM17 32h6v2h-6zM17 34h7v1h-7zM42 34h2v2h-2zM42 56h2v1h-2zM42 58h2v1h-2zM18 35h7v1h-7zM18 36h9v1h-9zM42 36h3v3h-3zM42 54h3v2h-3zM42 57h3v1h-3zM19 37h9v1h-9zM19 38h8v1h-8zM20 39h7v1h-7zM42 39h4v4h-4zM42 52h4v2h-4zM21 40h5v1h-5zM22 41h4v1h-4zM25 42h1v1h-1zM42 43h5v1h-5zM42 50h5v2h-5zM42 44h6v2h-6zM42 48h6v2h-6zM42 46h7v2h-7zM42 59h1v1h-1z"/>
+    <path data-tone="base" fill="#e4ecf0" d="M40 36h2v1h-2zM40 39h2v2h-2zM28 37h2v1h-2zM39 37h3v2h-3zM30 38h2v1h-2zM31 39h2v2h-2zM31 41h1v1h-1z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M28 39h1v1h-1zM29 40h1v1h-1zM31 42h1v1h-1zM32 43h1v1h-1zM33 44h1v2h-1zM34 46h1v1h-1zM25 47h1v1h-1zM35 47h1v2h-1zM35 53h1v1h-1zM26 48h2v1h-2zM50 48h1v1h-1zM28 49h2v1h-2zM36 49h1v1h-1zM49 49h1v5h-1zM30 50h1v1h-1zM37 50h1v2h-1zM31 51h2v1h-2zM33 52h2v1h-2zM38 52h1v1h-1zM38 55h1v1h-1zM39 53h1v2h-1zM36 54h2v1h-2zM48 54h1v2h-1zM40 55h1v1h-1zM40 57h1v1h-1zM39 56h2v1h-2zM47 56h1v2h-1zM41 58h1v1h-1zM46 58h1v2h-1zM44 60h2v1h-2z"/>
+    <path data-tone="shadow" fill="#5f1815" d="M20 28h1v1h-1zM20 40h1v1h-1zM21 29h1v2h-1zM21 41h1v1h-1zM22 31h1v1h-1zM23 32h1v2h-1zM16 33h1v1h-1zM43 33h1v1h-1zM43 59h1v1h-1zM24 34h1v1h-1zM44 34h1v2h-1zM44 56h1v1h-1zM17 35h1v1h-1zM25 35h1v1h-1zM45 36h1v3h-1zM45 54h1v2h-1zM18 37h1v1h-1zM19 39h1v1h-1zM46 39h1v4h-1zM46 52h1v2h-1zM22 42h3v1h-3zM47 43h1v1h-1zM47 50h1v2h-1zM48 44h1v2h-1zM48 48h1v2h-1zM49 46h1v2h-1zM42 60h1v1h-1z"/>
+    <path data-tone="shadow" fill="#b1b8bb" d="M27 36h1v1h-1zM30 37h1v1h-1zM30 39h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM32 41h1v1h-1zM33 39h1v2h-1zM38 39h2v1h-2zM40 41h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_coat-lapel" data-part="coat lapel">
+    <path data-tone="base" fill="#593826" d="M47 40h1v1h-1zM23 43h1v1h-1z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M46 37h1v1h-1zM46 38h2v1h-2zM47 39h1v1h-1zM48 40h1v1h-1zM47 41h3v1h-3zM24 43h1v1h-1zM23 44h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_ear" data-part="ear">
+    <path data-tone="base" fill="#f5c29f" d="M20 16h1v1h-1zM19 17h2v1h-2zM19 18h3v2h-3zM19 21h3v1h-3zM19 20h4v1h-4zM20 22h2v4h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_eye" data-part="eye">
+    <path data-tone="base" fill="#4a4a50" d="M29 16h2v2h-2zM38 16h2v2h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_eyebrow" data-part="eyebrow">
+    <path data-tone="base" fill="#a2a2a4" d="M28 13h3v1h-3zM38 13h3v1h-3zM27 14h6v1h-6zM36 14h6v1h-6zM26 15h1v1h-1zM41 15h1v1h-1z"/>
+  </g>
+  <g id="portrait-halvard-stone_hair" data-part="hair">
+    <path data-tone="base" fill="#c9c7c0" d="M41 6h1v1h-1zM42 8h1v1h-1zM43 12h1v4h-1z"/>
+    <path data-tone="base" fill="#c9d6df" d="M25 3h2v1h-2zM23 4h3v1h-3zM22 5h3v1h-3zM21 6h3v1h-3zM21 7h2v1h-2zM20 8h3v7h-3zM21 15h1v2h-1z"/>
+    <path data-tone="shadow" fill="#9c9b95" d="M38 3h2v1h-2zM39 4h2v1h-2zM40 5h2v1h-2zM42 6h1v1h-1zM41 7h2v1h-2zM43 8h1v1h-1zM43 10h1v2h-1zM42 9h2v1h-2zM44 12h1v4h-1zM43 16h2v1h-2z"/>
+    <path data-tone="shadow" fill="#9ca6ad" d="M27 3h1v1h-1zM26 4h1v1h-1zM25 5h1v1h-1zM24 6h1v1h-1zM23 7h1v8h-1zM20 15h1v1h-1zM22 15h1v2h-1zM22 18h1v1h-1zM21 17h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_mouth" data-part="mouth">
+    <path data-tone="base" fill="#e9b28c" d="M33 26h4v1h-4zM31 27h7v1h-7z"/>
+  </g>
+  <g id="portrait-halvard-stone_mustache" data-part="mustache">
+    <path data-tone="base" fill="#c7ab80" d="M33 23h3v1h-3zM31 24h6v1h-6zM30 25h3v1h-3zM37 25h1v1h-1zM29 26h2v1h-2zM38 26h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9b8563" d="M36 23h1v1h-1zM37 24h1v1h-1zM37 26h1v1h-1zM33 25h4v1h-4zM38 25h1v1h-1zM31 26h2v1h-2zM39 26h1v1h-1zM29 27h2v1h-2zM38 27h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_nose" data-part="nose">
+    <path data-tone="base" fill="#f5c29f" d="M33 22h1v1h-1z"/>
+  </g>
+  <g id="portrait-halvard-stone_scalp" data-part="scalp">
+    <path data-tone="base" fill="#f5c29f" d="M30 2h5v1h-5zM28 3h9v1h-9zM27 4h11v1h-11zM26 5h13v1h-13zM25 6h15v1h-15zM24 7h16v1h-16zM24 8h17v2h-17zM24 10h18v2h-18zM24 12h4v1h-4zM31 12h7v1h-7zM41 12h1v1h-1zM24 13h3v1h-3zM33 13h3v1h-3zM33 16h3v1h-3zM24 14h2v1h-2zM33 14h2v1h-2zM23 15h2v1h-2zM27 15h1v1h-1zM27 26h1v2h-1zM31 15h6v1h-6zM23 16h4v2h-4zM31 16h1v1h-1zM40 16h2v2h-2zM40 25h2v1h-2zM33 17h4v1h-4zM23 18h20v2h-20zM24 20h19v1h-19zM24 21h9v1h-9zM34 21h9v1h-9zM24 22h8v1h-8zM37 22h6v1h-6zM25 23h6v1h-6zM39 23h3v2h-3zM25 24h5v1h-5zM26 25h3v1h-3zM40 26h1v2h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M35 2h1v1h-1zM35 14h1v1h-1zM37 3h1v1h-1zM37 17h1v1h-1zM38 4h1v1h-1zM39 5h1v1h-1zM39 25h1v1h-1zM40 6h1v2h-1zM40 28h1v1h-1zM41 8h1v2h-1zM41 26h1v2h-1zM42 10h1v3h-1zM42 14h1v4h-1zM42 23h1v3h-1zM28 12h3v1h-3zM28 15h3v1h-3zM38 12h3v1h-3zM27 13h1v1h-1zM27 16h1v2h-1zM31 13h2v1h-2zM36 13h2v1h-2zM41 13h2v1h-2zM26 14h1v1h-1zM26 26h1v1h-1zM25 15h1v1h-1zM25 25h1v1h-1zM37 15h4v1h-4zM32 16h1v1h-1zM32 22h1v1h-1zM36 16h1v1h-1zM31 17h1v1h-1zM31 23h1v1h-1zM43 18h1v5h-1zM23 20h1v1h-1zM33 21h1v1h-1zM34 22h3v1h-3zM24 23h1v1h-1zM37 23h2v1h-2zM30 24h1v1h-1zM29 25h1v1h-1zM28 26h1v2h-1zM27 28h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_shirt" data-part="shirt">
+    <path data-tone="base" fill="#e4ecf0" d="M39 43h2v3h-2zM40 46h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M34 38h3v1h-3z"/>
+    <path data-tone="shadow" fill="#b1b8bb" d="M40 42h1v1h-1zM41 43h1v4h-1zM41 48h1v1h-1zM39 46h1v1h-1zM40 47h2v1h-2z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M38 37h1v1h-1zM33 38h1v1h-1zM37 38h1v1h-1zM34 39h3v1h-3z"/>
+  </g>
+  <g id="portrait-halvard-stone_sleeve" data-part="sleeve">
+    <path data-tone="base" fill="#593826" d="M59 55h3v1h-3zM56 56h6v1h-6zM57 57h5v1h-5zM57 58h2v1h-2z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M62 55h1v3h-1zM56 57h1v1h-1zM59 58h3v1h-3zM57 59h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_tie" data-part="tie">
+    <path data-tone="base" fill="#593826" d="M36 40h2v1h-2zM36 44h2v3h-2zM34 41h5v1h-5zM35 42h3v2h-3zM36 47h3v1h-3zM37 48h2v1h-2zM38 49h2v2h-2zM39 51h2v1h-2zM40 52h1v2h-1z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M38 40h1v1h-1zM38 42h1v5h-1zM38 51h1v1h-1zM39 41h1v1h-1zM39 47h1v2h-1zM39 52h1v1h-1zM34 42h1v1h-1zM35 44h1v1h-1zM36 48h1v1h-1zM37 49h1v1h-1zM40 49h1v2h-1zM41 51h1v3h-1zM41 55h1v1h-1zM40 54h2v1h-2z"/>
+  </g>
+  <g id="portrait-halvard-stone_tie-knot" data-part="tie knot">
+    <path data-tone="shadow" fill="#b1b8bb" d="M33 42h1v1h-1zM33 43h2v1h-2zM34 44h1v1h-1zM35 45h1v1h-1z"/>
+  </g>
+</g>
+</svg>

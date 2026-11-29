@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">
+<g id="outline">
+<path fill="#222020" d="M7 0h2v1h-2zM1 1h6v1h-6zM9 1h6v1h-6zM0 2h1v8h-1zM15 2h1v8h-1zM5 3h1v7h-1zM5 14h1v1h-1zM10 3h1v7h-1zM10 14h1v1h-1zM2 9h2v1h-2zM12 9h2v1h-2zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v4h-1zM9 10h1v4h-1zM11 10h1v1h-1zM14 10h1v1h-1zM6 15h4v1h-4z"/>
+</g>
+<g id="mast">
+<path fill="#8c6a45" d="M1 2h14v1h-14zM7 9h2v5h-2zM6 14h4v1h-4z"/>
+<path fill="#d9b44a" d="M7 1h2v1h-2z"/>
+</g>
+<g id="banner-hartmark">
+<path fill="#8a3a2c" d="M1 3h4v6h-4zM1 9h1v1h-1zM4 9h1v1h-1z"/>
+</g>
+<g id="banner-franiona">
+<path fill="#d9b44a" d="M6 3h4v6h-4zM6 9h1v1h-1zM9 9h1v1h-1z"/>
+</g>
+<g id="banner-lowmere">
+<path fill="#5a6f8f" d="M11 3h4v6h-4zM11 9h1v1h-1zM14 9h1v1h-1z"/>
+</g>
+</svg>

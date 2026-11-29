@@ -6,3 +6,9 @@
 
 node_modules/
 .DS_Store
+dist/
+generated/
+
+# the Python environment inside the art delivery: not ours, and 100 MB
+assets/feuria_art/.venv/
+assets/feuria_art/work/

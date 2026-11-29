@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 16" width="80" height="64" shape-rendering="crispEdges">
+<g id="mast">
+<path fill="#222020" d="M10 1h1v1h-1z"/>
+<path fill="#4e3c30" d="M10 0h1v1h-1z"/>
+</g>
+<g id="pennant">
+<path fill="#222020" d="M11 1h2v1h-2z"/>
+<path fill="#cba94b" d="M11 0h2v1h-2z"/>
+</g>
+<g id="mainsail">
+<path fill="#222020" d="M6 1h4v1h-4zM13 1h2v1h-2zM6 2h1v7h-1zM14 2h1v7h-1zM7 9h7v1h-7z"/>
+<path fill="#292c68" d="M13 2h1v7h-1z"/>
+<path fill="#353985" d="M7 2h6v1h-6zM7 8h6v1h-6zM7 3h1v1h-1zM7 5h1v1h-1zM7 7h1v1h-1zM9 3h1v1h-1zM9 7h1v1h-1zM11 3h1v1h-1zM11 7h1v1h-1zM7 4h2v1h-2zM7 6h2v1h-2zM12 4h1v1h-1zM12 6h1v1h-1z"/>
+</g>
+<g id="star">
+<path fill="#cba94b" d="M8 3h1v1h-1zM8 7h1v1h-1zM10 3h1v1h-1zM10 7h1v1h-1zM12 3h1v1h-1zM12 7h1v1h-1zM9 4h3v1h-3zM9 6h3v1h-3zM8 5h2v1h-2zM11 5h2v1h-2z"/>
+<path fill="#e5d4a5" d="M10 5h1v1h-1z"/>
+</g>
+<g id="jib">
+<path fill="#222020" d="M15 2h1v1h-1zM16 3h1v1h-1zM17 4h1v1h-1zM18 5h1v1h-1zM19 6h1v1h-1zM15 7h5v1h-5z"/>
+<path fill="#59608a" d="M15 3h1v1h-1zM15 4h2v1h-2zM15 5h3v1h-3zM15 6h4v1h-4z"/>
+</g>
+<g id="stern-castle">
+<path fill="#222020" d="M0 6h4v1h-4zM0 7h1v2h-1zM3 7h1v2h-1z"/>
+<path fill="#252a63" d="M1 7h2v1h-2zM1 8h1v1h-1z"/>
+<path fill="#f5d26b" d="M2 8h1v1h-1z"/>
+</g>
+<g id="hull-trim">
+<path fill="#222020" d="M17 8h2v1h-2zM0 9h1v1h-1zM0 11h1v1h-1zM4 9h1v1h-1zM17 9h1v1h-1zM17 11h1v1h-1zM19 9h1v1h-1zM1 12h1v1h-1z"/>
+<path fill="#cba94b" d="M1 9h3v1h-3zM18 9h1v1h-1zM1 11h16v1h-16z"/>
+</g>
+<g id="hull">
+<path fill="#1d214d" d="M16 12h1v1h-1zM15 13h1v1h-1z"/>
+<path fill="#222020" d="M5 9h2v1h-2zM14 9h3v1h-3zM0 10h1v1h-1zM18 10h1v1h-1zM17 12h1v1h-1zM2 13h1v1h-1zM16 13h1v1h-1zM3 14h13v1h-13z"/>
+<path fill="#252a63" d="M1 10h17v1h-17zM2 12h14v1h-14zM3 13h12v1h-12z"/>
+</g>
+<g id="wake">
+<path fill="#4f9bb0" d="M4 15h12v1h-12z"/>
+<path fill="#9fd1e0" d="M1 15h2v1h-2zM17 15h2v1h-2z"/>
+</g>
+</svg>

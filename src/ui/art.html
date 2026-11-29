@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feuria art check</title>
+<style>
+body { margin:0; background:#f3efe6; color:#24211b; font:15px/1.5 system-ui, sans-serif; }
+#app { max-width:1180px; margin:0 auto; padding:16px; }
+h1 { font:600 24px Georgia, serif; margin:0 0 4px; } h2 { font:600 12px system-ui; letter-spacing:.08em; text-transform:uppercase; color:#6d6658; margin:22px 0 8px; }
+.panel { background:#fffdf8; border:1px solid #dcd4c3; border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+.muted { color:#6d6658; } .bad { color:#b23a25; } .good { color:#2f7a53; }
+img, .world, .cell { image-rendering:pixelated; }
+.world { position:relative; width:960px; max-width:100%; aspect-ratio:320/180; background:repeating-conic-gradient(#e8e1d2 0 25%, #f3efe6 0 50%) 0 0/24px 24px; border:1px solid #24211b; overflow:hidden; }
+.world img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.area { position:absolute; border:1px dashed #24211b; font-size:11px; padding:2px 4px; background:rgba(255,253,248,.7); }
+.area.low { background:rgba(120,140,170,.75); } .area.high { background:rgba(230,160,60,.75); }
+.controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px 14px; margin:10px 0; }
+label { font-size:13px; } select { font:inherit; width:100%; }
+.grid { display:flex; flex-wrap:wrap; gap:10px; }
+.cell { border:1px solid #dcd4c3; background:repeating-conic-gradient(#e8e1d2 0 25%, #fffdf8 0 50%) 0 0/16px 16px; position:relative; }
+.cell.missing { border-style:dashed; background:#f3efe6; }
+.cell img { display:block; width:100%; height:100%; }
+figure { margin:0; } figcaption { font-size:11.5px; max-width:240px; overflow-wrap:anywhere; }
+ul { margin:4px 0; padding-left:20px; }
+.world { position:relative; overflow:hidden; background:#1f4f63; } .world img.mapbase { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.world .mp { position:absolute; object-fit:fill; image-rendering:pixelated; } .world .kit { background-repeat:no-repeat; }
+.seasontint { position:absolute; inset:0; z-index:290; pointer-events:none; } .seasontint.winter { background:rgba(214,230,244,.20); } .seasontint.autumn { background:rgba(214,120,40,.10); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./art.ts"></script>
+</body>
+</html>

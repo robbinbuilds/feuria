@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-corin-ash">
+  <g id="body-corin-ash_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M30 0h4v1h-4zM28 1h2v1h-2zM28 62h2v1h-2zM34 1h2v1h-2zM34 62h2v1h-2zM27 2h1v1h-1zM27 12h1v5h-1zM36 2h1v1h-1zM36 13h1v1h-1zM36 16h1v1h-1zM26 3h1v1h-1zM26 8h1v1h-1zM26 11h1v1h-1zM26 26h1v1h-1zM37 3h1v1h-1zM37 7h1v4h-1zM37 14h1v1h-1zM25 4h1v4h-1zM25 9h1v2h-1zM25 46h1v14h-1zM38 4h1v3h-1zM38 11h1v1h-1zM38 46h1v14h-1zM36 12h2v1h-2zM35 15h2v1h-2zM25 17h2v1h-2zM36 17h3v1h-3zM24 18h1v1h-1zM24 30h1v1h-1zM24 60h1v1h-1zM35 18h1v1h-1zM39 18h2v1h-2zM22 19h2v1h-2zM22 37h2v1h-2zM30 19h1v1h-1zM30 25h1v1h-1zM30 60h1v2h-1zM33 19h2v1h-2zM41 19h1v2h-1zM41 40h1v5h-1zM21 20h1v3h-1zM21 34h1v3h-1zM31 20h1v1h-1zM31 54h1v6h-1zM42 21h1v3h-1zM42 39h1v1h-1zM20 23h1v2h-1zM43 24h1v6h-1zM43 34h1v5h-1zM19 25h1v5h-1zM33 27h1v1h-1zM33 54h1v8h-1zM20 30h2v1h-2zM44 30h1v4h-1zM22 31h3v1h-3zM39 31h1v2h-1zM39 60h1v1h-1zM23 32h1v1h-1zM23 35h1v1h-1zM23 38h1v1h-1zM23 61h1v2h-1zM22 33h1v1h-1zM22 39h1v6h-1zM23 34h2v1h-2zM40 36h1v1h-1zM40 61h1v2h-1zM32 44h1v1h-1zM23 45h3v1h-3zM31 45h2v9h-2zM38 45h3v1h-3zM24 63h4v1h-4zM36 63h4v1h-4z"/>
+  </g>
+  <g id="body-corin-ash_boot" data-part="boot">
+    <path data-tone="base" fill="#312819" d="M26 59h4v1h-4zM34 59h3v1h-3zM25 60h4v1h-4zM34 60h4v1h-4zM24 61h4v1h-4zM36 61h3v1h-3z"/>
+    <path data-tone="shadow" fill="#261f13" d="M30 59h1v1h-1zM37 59h1v1h-1zM29 60h1v1h-1zM38 60h1v1h-1zM28 61h1v1h-1zM34 61h2v1h-2zM39 61h1v1h-1zM24 62h4v1h-4zM36 62h4v1h-4z"/>
+  </g>
+  <g id="body-corin-ash_boot-sole" data-part="boot sole">
+    <path data-tone="shadow" fill="#261f13" d="M29 61h1v1h-1z"/>
+  </g>
+  <g id="body-corin-ash_coat" data-part="coat"><path data-tone="fix" fill="#3d4629" d="M28 16h1v5h-1zM38 18h1v1h-1zM38 31h1v2h-1zM37 19h1v1h-1zM40 19h1v2h-1zM40 35h1v1h-1zM40 40h1v4h-1zM29 21h1v3h-1zM41 21h1v3h-1zM28 24h2v1h-2zM42 24h1v6h-1zM42 34h1v2h-1zM26 25h2v1h-2zM25 26h1v3h-1zM20 29h2v1h-2zM24 29h2v1h-2zM33 29h1v1h-1zM22 30h2v1h-2zM39 30h1v1h-1zM39 36h1v4h-1zM43 30h1v4h-1zM41 36h2v1h-2zM34 39h1v1h-1zM35 44h1v1h-1zM37 44h4v1h-4zM36 45h1v1h-1z"/><path data-tone="fix" fill="#4f5a35" d="M27 17h1v1h-1zM25 18h3v1h-3zM37 18h1v1h-1zM24 19h4v1h-4zM38 19h2v2h-2zM22 20h6v1h-6zM22 21h7v2h-7zM37 21h4v2h-4zM21 23h8v1h-8zM36 23h5v1h-5zM21 24h7v1h-7zM36 24h6v1h-6zM20 25h6v1h-6zM35 25h7v1h-7zM20 26h5v3h-5zM34 26h8v2h-8zM34 29h8v1h-8zM34 34h8v1h-8zM33 28h9v1h-9zM22 29h2v1h-2zM34 30h5v1h-5zM34 36h5v3h-5zM40 30h3v3h-3zM34 31h4v2h-4zM34 33h9v1h-9zM34 35h6v1h-6zM41 35h1v1h-1zM35 39h4v1h-4zM35 40h5v4h-5zM36 44h1v1h-1z"/>
+    
+    
+  </g>
+  <g id="body-corin-ash_coat-button" data-part="coat button"><path data-tone="fix" fill="#3d4629" d="M30 28h1v2h-1zM29 30h1v10h-1zM28 40h1v5h-1zM23 44h4v1h-4zM27 45h1v1h-1z"/><path data-tone="fix" fill="#4f5a35" d="M29 28h1v2h-1zM28 30h1v1h-1zM27 31h2v1h-2zM26 32h3v1h-3zM25 33h4v3h-4zM24 36h5v3h-5zM23 39h6v1h-6zM23 40h5v4h-5zM27 44h1v1h-1z"/>
+    
+    
+  </g>
+  <g id="body-corin-ash_eye" data-part="eye"><path data-tone="fix" fill="#312819" d="M34 10h1v1h-1z"/><path data-tone="fix" fill="#f2efe6" d="M33 10h1v1h-1z"/>
+    
+    
+  </g>
+  <g id="body-corin-ash_face" data-part="face"><path data-tone="fix" fill="#b47d52" d="M35 14h2v1h-2z"/><path data-tone="fix" fill="#b47d52" d="M34 4h1v1h-1zM34 14h1v1h-1zM35 5h1v4h-1zM35 12h1v2h-1zM27 11h1v1h-1z"/><path data-tone="fix" fill="#e8a16a" d="M30 4h4v1h-4zM30 15h4v1h-4zM29 5h6v1h-6zM28 6h7v3h-7zM28 12h7v2h-7zM27 9h9v1h-9zM27 10h6v1h-6zM35 10h1v1h-1zM28 11h8v1h-8zM29 14h5v1h-5z"/>
+    <path data-tone="base" fill="#e8a16a" d="M26 9h1v1h-1zM28 14h1v1h-1zM29 15h1v1h-1zM29 16h5v1h-5zM30 17h4v1h-4zM31 18h2v1h-2z"/>
+    
+    <path data-tone="shadow" fill="#b47d52" d="M36 9h1v3h-1zM26 10h1v1h-1zM28 15h1v1h-1zM34 15h1v3h-1zM29 17h1v1h-1zM30 18h1v1h-1zM33 18h1v1h-1zM31 19h2v1h-2zM32 20h1v1h-1z"/>
+    
+  </g>
+  <g id="body-corin-ash_hair" data-part="hair">
+    <path data-tone="base" fill="#4e3c30" d="M30 1h3v1h-3zM28 2h7v1h-7zM27 3h3v1h-3zM35 3h1v1h-1zM26 4h3v1h-3zM36 4h1v3h-1zM26 5h2v1h-2zM26 6h1v1h-1z"/>
+    <path data-tone="shadow" fill="#3c2e25" d="M33 1h1v1h-1zM35 2h1v1h-1zM35 4h1v1h-1zM30 3h5v1h-5zM36 3h1v1h-1zM36 7h1v2h-1zM29 4h1v1h-1zM37 4h1v3h-1zM28 5h1v1h-1zM27 6h1v1h-1zM27 8h1v1h-1zM26 7h2v1h-2z"/>
+  </g>
+  <g id="body-corin-ash_hand" data-part="hand">
+    <path data-tone="base" fill="#e8a16a" d="M27 26h2v1h-2zM26 27h3v1h-3zM40 37h2v2h-2z"/>
+    <path data-tone="shadow" fill="#b47d52" d="M28 25h1v1h-1zM29 26h1v2h-1zM26 28h3v1h-3zM42 37h1v2h-1zM40 39h2v1h-2z"/>
+  </g>
+  <g id="body-corin-ash_measuring-chain" data-part="measuring chain"><path data-tone="fix" fill="#4a4a50" d="M35 19h2v1h-2zM33 21h4v1h-4zM32 23h1v1h-1zM34 23h2v1h-2zM29 25h1v1h-1zM31 25h1v1h-1zM34 25h1v1h-1zM30 27h1v1h-1zM26 29h3v1h-3zM25 31h2v1h-2zM23 33h2v1h-2zM22 35h1v1h-1zM24 35h1v1h-1z"/><path data-tone="fix" fill="#6b6b70" d="M27 30h1v1h-1zM22 34h1v1h-1zM22 36h2v1h-2z"/><path data-tone="fix" fill="#6b6b70" d="M33 22h1v1h-1zM32 24h1v1h-1zM30 26h1v1h-1z"/><path data-tone="fix" fill="#8f8f92" d="M34 20h1v1h-1z"/><path data-tone="fix" fill="#6b6b70" d="M36 18h1v1h-1zM36 22h1v1h-1zM37 20h1v1h-1zM35 24h1v1h-1zM33 26h1v1h-1zM25 32h1v1h-1z"/><path data-tone="fix" fill="#a2a2a4" d="M35 20h2v1h-2zM34 22h2v1h-2zM34 24h1v1h-1zM25 30h2v1h-2zM24 32h1v1h-1z"/>
+    
+    
+    
+    
+    
+    <path data-tone="shadow" fill="#bcbab3" d="M35 16h1v2h-1zM34 18h1v1h-1z"/>
+  </g>
+  <g id="body-corin-ash_mustache" data-part="mustache">
+    
+  </g>
+  <g id="body-corin-ash_neck" data-part="neck">
+    <path data-tone="shadow" fill="#bcbab3" d="M29 18h1v3h-1z"/>
+  </g>
+  <g id="body-corin-ash_nose" data-part="nose">
+    <path data-tone="base" fill="#e9b28c" d="M37 11h1v1h-1z"/>
+  </g>
+  <g id="body-corin-ash_shirt" data-part="shirt">
+    <path data-tone="base" fill="#593826" d="M30 33h3v1h-3z"/>
+    <path data-tone="base" fill="#f2efe6" d="M30 21h2v2h-2zM30 23h1v1h-1zM32 25h1v1h-1zM31 26h1v4h-1zM30 30h3v3h-3z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M33 33h1v1h-1zM30 34h4v1h-4z"/>
+    <path data-tone="shadow" fill="#bcbab3" d="M30 20h1v1h-1zM33 20h1v1h-1zM33 23h1v3h-1zM33 30h1v3h-1zM32 21h1v2h-1zM32 26h1v4h-1zM31 23h1v1h-1zM30 24h2v1h-2z"/>
+  </g>
+  <g id="body-corin-ash_trousers" data-part="trousers">
+    <path data-tone="base" fill="#7c4d2b" d="M30 35h3v5h-3zM29 40h5v3h-5zM29 43h3v1h-3zM33 43h1v2h-1zM29 44h2v1h-2zM28 45h2v1h-2zM33 45h2v1h-2zM26 46h4v12h-4zM33 46h4v7h-4zM34 53h3v5h-3z"/>
+    <path data-tone="shadow" fill="#603c21" d="M33 35h1v5h-1zM33 53h1v1h-1zM34 40h1v5h-1zM32 43h1v1h-1zM31 44h1v1h-1zM26 45h1v1h-1zM30 45h1v13h-1zM35 45h1v1h-1zM37 45h1v13h-1zM26 58h5v1h-5zM34 58h4v1h-4z"/>
+  </g>
+<g id="ambio-spark"><path data-tone="#222020" fill="#222020" d="M38 21h1v1h-1zM39 22h1v3h-1zM36 23h1v2h-1zM37 25h2v1h-2z"/><path data-tone="#ff9a2e" fill="#ff9a2e" d="M37 23h2v2h-2z"/><path data-tone="#ffd76a" fill="#ffd76a" d="M38 22h1v1h-1z"/></g></g>
+</svg>

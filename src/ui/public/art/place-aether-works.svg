@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18" width="96" height="72" shape-rendering="crispEdges">
+<g id="ground">
+<path fill="#aaa865" d="M13 13h1v5h-1zM0 15h2v1h-2zM23 15h1v1h-1zM1 16h1v1h-1z"/>
+</g>
+<g id="workshop-old-1">
+<path fill="#222020" d="M3 3h1v1h-1zM2 4h1v2h-1zM5 4h1v1h-1zM5 5h3v1h-3zM9 5h1v1h-1zM9 7h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM10 8h1v1h-1zM0 7h1v1h-1zM0 9h1v3h-1zM7 7h1v1h-1zM1 12h2v1h-2z"/>
+<path fill="#6b6b70" d="M4 4h1v4h-1z"/>
+<path fill="#713024" d="M0 8h7v1h-7z"/>
+<path fill="#7c4d2b" d="M1 9h6v1h-6zM1 10h1v2h-1zM6 10h1v1h-1z"/>
+<path fill="#8a3a2c" d="M1 7h2v1h-2zM5 7h2v1h-2z"/>
+<path fill="#8f8f92" d="M3 4h1v4h-1z"/>
+<path fill="#a19579" d="M9 6h1v1h-1zM8 7h1v1h-1zM7 8h3v1h-3z"/>
+<path fill="#a6695f" d="M2 6h1v1h-1zM5 6h3v1h-3z"/>
+<path fill="#b3a686" d="M7 9h3v1h-3zM7 10h2v1h-2z"/>
+<path fill="#e0cfa8" d="M2 10h1v1h-1zM4 10h1v1h-1zM2 11h2v1h-2z"/>
+</g>
+<g id="workshop-old-2">
+<path fill="#222020" d="M10 9h1v1h-1zM9 10h1v1h-1zM9 13h1v1h-1zM12 10h1v8h-1zM4 11h6v1h-6zM3 12h1v1h-1zM2 13h1v1h-1zM2 15h1v3h-1zM1 14h1v1h-1z"/>
+<path fill="#662b21" d="M2 14h7v1h-7z"/>
+<path fill="#6b6b70" d="M11 10h1v4h-1z"/>
+<path fill="#757576" d="M9 14h3v1h-3z"/>
+<path fill="#7c3428" d="M3 13h6v1h-6z"/>
+<path fill="#828283" d="M9 15h3v3h-3z"/>
+<path fill="#8f8f92" d="M10 10h1v4h-1z"/>
+<path fill="#9b655c" d="M4 12h6v1h-6z"/>
+<path fill="#a2a2a4" d="M3 15h6v1h-6zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM3 17h2v1h-2zM6 17h3v1h-3z"/>
+</g>
+<g id="aether-works">
+<path fill="#222020" d="M15 4h1v1h-1zM21 4h1v1h-1zM14 5h1v1h-1zM14 7h1v11h-1zM20 5h1v1h-1zM22 5h1v13h-1zM13 6h1v1h-1z"/>
+<path fill="#3d3d42" d="M14 6h6v1h-6z"/>
+<path fill="#4d4d51" d="M21 5h1v1h-1zM20 6h2v1h-2z"/>
+<path fill="#56565a" d="M20 7h2v2h-2zM20 11h2v7h-2zM21 9h1v2h-1z"/>
+<path fill="#5e5e63" d="M15 11h5v1h-5zM15 15h2v1h-2zM19 15h1v1h-1z"/>
+<path fill="#6b6b70" d="M15 7h5v1h-5zM15 14h5v1h-5zM15 8h1v3h-1zM15 12h1v2h-1zM18 8h2v3h-2zM18 12h2v2h-2zM15 16h2v2h-2zM19 16h1v2h-1z"/>
+<path fill="#75757a" d="M15 5h2v1h-2z"/>
+</g>
+<g id="aether-coil">
+<path fill="#2f6fae" d="M18 0h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM16 2h1v2h-1zM20 2h1v2h-1zM17 5h3v1h-3z"/>
+<path fill="#4aa0e0" d="M18 2h1v1h-1zM17 3h1v1h-1zM18 4h2v1h-2z"/>
+<path fill="#7fc8f0" d="M17 2h1v1h-1zM17 4h1v1h-1zM19 2h1v2h-1z"/>
+<path fill="#bfe8ff" d="M18 1h1v1h-1zM18 3h1v1h-1z"/>
+</g>
+<g id="aether-halo">
+<path fill="#bfe8ff" d="M15 2h1v1h-1zM21 2h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1z"/>
+</g>
+<g id="aether-windows">
+<path fill="#4aa0e0" d="M20 9h1v2h-1zM17 13h1v1h-1z"/>
+<path fill="#7fc8f0" d="M16 9h2v2h-2zM16 12h2v1h-2zM16 13h1v1h-1z"/>
+<path fill="#bfe8ff" d="M16 8h2v1h-2z"/>
+</g>
+<g id="smoke">
+<path fill="#a2a2a4" d="M5 1h1v1h-1zM5 3h1v1h-1zM4 2h1v1h-1zM12 7h1v1h-1zM12 9h1v1h-1zM11 8h1v1h-1z"/>
+<path fill="#c9c7c0" d="M4 3h1v1h-1zM11 9h1v1h-1z"/>
+</g>
+<g id="orb-windows">
+<path fill="#f5d26b" d="M3 10h1v1h-1zM5 10h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1z"/>
+</g>
+<g id="doors">
+<path fill="#312819" d="M17 15h2v3h-2zM5 16h1v2h-1z"/>
+</g>
+</svg>

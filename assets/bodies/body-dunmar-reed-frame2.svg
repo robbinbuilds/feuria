@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-dunmar-reed_outline">
+<path fill="#222020" d="M29 0h9v1h-9zM28 1h1v1h-1zM28 15h1v2h-1zM28 18h1v1h-1zM28 51h1v7h-1zM38 1h1v1h-1zM38 17h1v1h-1zM38 22h1v5h-1zM38 54h1v4h-1zM27 2h1v1h-1zM27 17h1v1h-1zM27 58h1v1h-1zM27 60h1v3h-1zM39 2h1v1h-1zM39 9h1v2h-1zM39 12h1v5h-1zM39 27h1v11h-1zM26 3h1v1h-1zM26 16h1v1h-1zM26 59h1v1h-1zM40 3h1v2h-1zM40 8h1v1h-1zM40 11h1v1h-1zM25 4h1v1h-1zM25 13h1v3h-1zM25 20h1v1h-1zM25 39h1v8h-1zM24 5h1v4h-1zM24 10h1v3h-1zM24 21h1v1h-1zM24 35h1v4h-1zM24 47h1v3h-1zM41 5h1v3h-1zM41 59h1v1h-1zM23 9h1v1h-1zM23 22h1v5h-1zM23 32h1v3h-1zM23 50h1v2h-1zM29 14h1v1h-1zM29 50h1v1h-1zM30 15h1v1h-1zM30 31h1v1h-1zM31 16h1v1h-1zM31 43h1v4h-1zM29 17h2v1h-2zM32 17h1v1h-1zM32 50h1v8h-1zM34 18h4v1h-4zM26 19h2v1h-2zM35 19h1v1h-1zM36 20h1v1h-1zM36 28h1v1h-1zM37 21h1v1h-1zM37 39h1v1h-1zM37 42h1v12h-1zM22 27h1v5h-1zM22 52h1v6h-1zM22 59h1v1h-1zM22 61h1v2h-1zM30 47h2v3h-2zM21 58h1v1h-1zM21 60h1v1h-1zM33 58h1v3h-1zM39 58h2v1h-2zM42 60h1v2h-1zM34 61h5v1h-5zM39 62h3v1h-3zM23 63h4v1h-4z"/>
+</g>
+<g id="body-dunmar-reed_belt">
+<path fill="#4a3424" d="M33 32h2v1h-2z"/>
+<path fill="#553625" d="M31 32h2v1h-2z"/>
+</g>
+<g id="body-dunmar-reed_belt-buckle">
+<path fill="#6d5235" d="M30 32h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_boot">
+<path fill="#553625" d="M38 58h1v1h-1zM40 59h1v1h-1zM34 60h5v1h-5zM41 60h1v1h-1zM39 61h3v1h-3z"/>
+<path fill="#603c21" d="M36 50h1v4h-1zM27 51h1v7h-1zM37 54h1v4h-1zM22 58h5v1h-5z"/>
+<path fill="#6e4630" d="M34 58h4v1h-4zM34 59h6v1h-6zM39 60h2v1h-2z"/>
+<path fill="#7c4d2b" d="M33 50h3v4h-3zM24 51h3v1h-3zM23 52h4v6h-4zM33 54h4v4h-4z"/>
+</g>
+<g id="body-dunmar-reed_eye">
+<path fill="#222020" d="M36 10h1v1h-1z"/>
+<path fill="#f2efe6" d="M35 10h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_face">
+<path fill="#b58a6d" d="M37 6h1v1h-1zM38 7h1v10h-1zM28 10h1v1h-1zM28 12h1v1h-1zM29 11h1v1h-1zM29 13h1v1h-1zM30 14h1v1h-1zM31 15h1v1h-1zM32 16h1v1h-1zM33 17h5v1h-5z"/>
+<path fill="#e9b28c" d="M35 6h2v1h-2zM35 7h3v1h-3zM33 8h5v1h-5zM33 16h5v1h-5zM32 9h6v1h-6zM32 15h6v1h-6zM32 10h3v1h-3zM37 10h1v1h-1zM28 11h1v1h-1zM31 11h7v1h-7zM31 14h7v1h-7zM29 12h9v1h-9zM30 13h8v1h-8z"/>
+</g>
+<g id="body-dunmar-reed_hair">
+<path fill="#613c22" d="M37 1h1v1h-1zM38 2h1v1h-1zM38 6h1v1h-1zM39 3h1v2h-1zM39 8h1v1h-1zM35 5h3v1h-3zM40 5h1v3h-1zM34 6h1v1h-1zM33 7h2v1h-2zM32 8h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM28 13h1v2h-1zM31 9h1v2h-1zM27 10h1v3h-1zM27 16h1v1h-1zM29 10h1v1h-1zM30 11h1v1h-1zM25 12h1v1h-1zM26 15h2v1h-2z"/>
+<path fill="#7c4d2b" d="M29 1h8v1h-8zM28 2h10v1h-10zM27 3h12v1h-12zM26 4h13v1h-13zM25 5h10v1h-10zM38 5h2v1h-2zM25 6h9v1h-9zM39 6h1v2h-1zM25 7h8v1h-8zM25 8h7v1h-7zM25 9h3v1h-3zM29 9h2v1h-2zM25 10h2v2h-2zM30 10h1v1h-1zM26 12h1v1h-1zM26 13h2v2h-2z"/>
+</g>
+<g id="body-dunmar-reed_hand">
+<path fill="#b58a6d" d="M26 31h1v2h-1zM37 32h1v2h-1zM37 38h1v1h-1zM27 33h1v4h-1zM24 34h2v1h-2zM37 34h2v2h-2zM25 35h1v3h-1zM38 36h1v2h-1zM28 37h1v2h-1zM36 37h1v1h-1zM25 38h2v1h-2zM26 39h3v1h-3z"/>
+<path fill="#e9b28c" d="M25 31h1v2h-1zM36 32h1v4h-1zM25 33h2v1h-2zM26 34h1v3h-1zM36 36h2v1h-2zM26 37h2v1h-2zM37 37h1v1h-1zM27 38h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_iron-hoof">
+<path fill="#553625" d="M25 59h1v1h-1zM22 60h1v1h-1zM26 60h1v2h-1zM23 62h4v1h-4z"/>
+<path fill="#6e4630" d="M23 59h2v1h-2zM23 60h3v2h-3z"/>
+</g>
+<g id="body-dunmar-reed_neck">
+<path fill="#b58a6d" d="M31 17h1v1h-1zM31 19h1v1h-1zM33 18h1v2h-1zM33 21h1v2h-1zM32 20h2v1h-2z"/>
+<path fill="#e9b28c" d="M31 18h2v1h-2zM32 19h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_nose">
+<path fill="#e9b28c" d="M39 11h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_shirt">
+<path fill="#553625" d="M36 23h1v1h-1zM28 31h2v1h-2z"/>
+<path fill="#6e4630" d="M36 22h1v1h-1z"/>
+<path fill="#9c7357" d="M34 19h1v1h-1zM35 20h1v1h-1z"/>
+<path fill="#9e833a" d="M27 20h1v1h-1zM27 30h1v1h-1zM31 20h1v1h-1zM28 21h1v7h-1zM32 21h1v2h-1zM36 21h1v1h-1zM37 22h1v1h-1zM35 24h1v7h-1zM30 26h1v1h-1zM29 28h1v3h-1zM24 30h2v1h-2zM23 31h2v1h-2zM31 31h4v1h-4zM24 32h1v2h-1z"/>
+<path fill="#c99470" d="M34 20h1v3h-1z"/>
+<path fill="#cba94b" d="M26 20h1v1h-1zM26 30h1v1h-1zM25 21h3v1h-3zM30 21h2v2h-2zM35 21h1v2h-1zM24 22h4v5h-4zM30 23h6v1h-6zM30 24h5v2h-5zM31 26h4v5h-4zM23 27h5v1h-5zM23 28h6v2h-6zM23 30h1v1h-1zM28 30h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_shirt-collar">
+<path fill="#9e833a" d="M30 18h1v1h-1zM30 20h1v1h-1zM29 19h2v1h-2z"/>
+<path fill="#cba94b" d="M29 18h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_shirt-cuff">
+<path fill="#553625" d="M27 31h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_suspender">
+<path fill="#553625" d="M29 24h1v3h-1zM29 27h2v1h-2zM36 27h1v1h-1zM30 28h1v1h-1z"/>
+<path fill="#603c21" d="M28 19h1v1h-1zM28 20h2v1h-2zM29 21h1v3h-1z"/>
+<path fill="#6e4630" d="M36 24h1v3h-1z"/>
+<path fill="#9e833a" d="M37 23h1v4h-1zM38 27h1v1h-1zM37 28h2v1h-2z"/>
+<path fill="#cba94b" d="M37 27h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_suspender-buckle">
+<path fill="#603c21" d="M35 32h1v1h-1z"/>
+<path fill="#7c4d2b" d="M35 31h1v1h-1z"/>
+<path fill="#9e833a" d="M36 31h1v1h-1z"/>
+</g>
+<g id="body-dunmar-reed_suspender-fastener">
+<path fill="#553625" d="M30 29h1v2h-1z"/>
+<path fill="#6e4630" d="M36 29h1v1h-1z"/>
+<path fill="#9e833a" d="M38 29h1v2h-1zM38 32h1v2h-1zM36 30h1v1h-1zM37 31h2v1h-2z"/>
+<path fill="#cba94b" d="M37 29h1v2h-1z"/>
+</g>
+<g id="body-dunmar-reed_trouser">
+<path fill="#553625" d="M29 32h1v1h-1z"/>
+<path fill="#6e4630" d="M28 32h1v1h-1z"/>
+<path fill="#83583c" d="M36 38h1v11h-1zM31 42h1v1h-1zM30 43h1v4h-1zM29 47h1v3h-1zM32 49h5v1h-5zM24 50h5v1h-5z"/>
+<path fill="#a8714d" d="M27 32h1v1h-1zM28 33h8v4h-8zM29 37h7v3h-7zM26 40h10v2h-10zM26 42h5v1h-5zM32 42h4v7h-4zM26 43h4v4h-4zM25 47h4v3h-4z"/>
+</g>
+<g id="body-dunmar-reed_hoof-pick">
+<path fill="#222020" d="M39 38h1v3h-1zM39 43h1v1h-1zM37 40h1v2h-1zM40 41h1v2h-1zM38 42h1v1h-1z"/>
+<path fill="#6b6b70" d="M39 42h1v1h-1z"/>
+<path fill="#8c6a45" d="M38 38h1v3h-1z"/>
+<path fill="#8f8f92" d="M38 41h2v1h-2z"/>
+</g>
+</svg>

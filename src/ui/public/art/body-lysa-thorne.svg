@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-lysa-thorne">
+  <g id="body-lysa-thorne_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M29 0h5v1h-5zM29 63h5v1h-5zM28 1h1v1h-1zM28 15h1v1h-1zM28 62h1v1h-1zM34 1h2v1h-2zM34 24h2v1h-2zM34 28h2v1h-2zM34 62h2v1h-2zM27 2h1v1h-1zM27 56h1v2h-1zM36 2h1v2h-1zM36 32h1v11h-1zM36 61h1v1h-1zM26 3h1v1h-1zM26 29h1v1h-1zM26 38h1v1h-1zM26 58h1v3h-1zM25 4h1v2h-1zM25 18h1v1h-1zM37 4h1v4h-1zM37 10h1v3h-1zM37 16h1v1h-1zM37 18h1v1h-1zM37 22h1v1h-1zM37 28h1v1h-1zM37 43h1v11h-1zM24 6h1v3h-1zM24 16h1v1h-1zM24 20h1v3h-1zM24 26h1v1h-1zM24 29h1v1h-1zM24 39h1v8h-1zM24 54h1v1h-1zM30 6h1v1h-1zM30 11h1v1h-1zM30 18h1v1h-1zM38 8h1v2h-1zM38 13h1v3h-1zM38 17h1v1h-1zM38 19h1v3h-1zM23 9h1v5h-1zM23 18h1v1h-1zM23 23h1v3h-1zM23 47h1v7h-1zM29 12h1v2h-1zM31 12h1v2h-1zM31 15h1v1h-1zM22 14h1v2h-1zM22 28h1v3h-1zM27 14h5v1h-5zM25 15h2v1h-2zM21 16h1v3h-1zM21 31h1v2h-1zM21 37h1v1h-1zM26 16h3v1h-3zM31 16h2v2h-2zM24 17h2v1h-2zM32 18h1v1h-1zM32 56h1v3h-1zM20 19h1v1h-1zM20 33h1v4h-1zM23 19h2v1h-2zM23 27h2v1h-2zM32 19h2v1h-2zM21 20h2v1h-2zM33 20h2v1h-2zM35 21h2v1h-2zM35 23h2v1h-2zM35 29h2v1h-2zM35 54h2v1h-2zM35 22h1v1h-1zM35 30h1v2h-1zM39 22h3v1h-3zM42 23h1v2h-1zM41 25h1v1h-1zM40 26h1v1h-1zM34 27h1v1h-1zM36 27h4v1h-4zM24 28h3v1h-3zM24 30h3v1h-3zM22 38h3v1h-3zM25 55h3v1h-3zM32 55h3v1h-3zM33 59h1v1h-1zM33 60h3v1h-3zM27 61h2v1h-2z"/>
+  </g>
+  <g id="body-lysa-thorne_dress-bodice" data-part="dress bodice">
+    <path data-tone="base" fill="#2e7088" d="M29 19h2v1h-2zM29 20h3v1h-3zM29 21h5v3h-5zM29 24h4v1h-4z"/>
+    <path data-tone="shadow" fill="#23576a" d="M29 18h1v1h-1zM31 19h1v1h-1zM32 20h1v1h-1zM34 21h1v3h-1zM33 24h1v1h-1zM29 25h4v1h-4z"/>
+  </g>
+  <g id="body-lysa-thorne_dress-skirt" data-part="dress skirt">
+    <path data-tone="base" fill="#2e7088" d="M29 28h4v1h-4zM29 29h5v2h-5zM28 31h6v1h-6zM28 32h7v7h-7zM25 39h10v4h-10zM25 53h10v1h-10zM25 43h11v4h-11zM24 47h12v6h-12z"/>
+    <path data-tone="shadow" fill="#23576a" d="M33 28h1v1h-1zM34 29h1v3h-1zM35 32h1v11h-1zM36 43h1v10h-1zM24 53h1v1h-1zM35 53h2v1h-2zM25 54h10v1h-10z"/>
+  </g>
+  <g id="body-lysa-thorne_dress-sleeve-cuff" data-part="dress sleeve cuff">
+    <path data-tone="shadow" fill="#452b1d" d="M24 23h1v2h-1zM23 28h1v2h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_dress-waist" data-part="dress waist">
+    <path data-tone="shadow" fill="#23576a" d="M31 27h3v1h-3z"/>
+  </g>
+  <g id="body-lysa-thorne_eye" data-part="eye"><path data-tone="fix" fill="#312819" d="M33 7h1v1h-1z"/><path data-tone="fix" fill="#f2efe6" d="M32 7h1v1h-1z"/>
+    
+    <path data-tone="white" fill="#f2efe6" d="M31 7h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_face" data-part="face">
+    <path data-tone="base" fill="#e9b28c" d="M33 4h1v1h-1zM32 5h3v1h-3zM31 6h4v1h-4zM29 7h2v1h-2zM29 8h5v1h-5zM30 9h4v1h-4zM31 10h3v1h-3z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M34 4h1v1h-1zM34 7h1v4h-1zM35 5h1v2h-1zM29 9h1v1h-1zM30 10h1v1h-1zM31 11h3v1h-3z"/>
+  </g>
+  <g id="body-lysa-thorne_finger" data-part="finger">
+    <path data-tone="shadow" fill="#bf977c" d="M36 28h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_hair" data-part="hair"><path data-tone="fix" fill="#3c2e25" d="M33 1h1v1h-1zM33 18h1v1h-1zM35 2h1v1h-1zM33 3h3v1h-3zM32 4h1v1h-1zM32 15h1v1h-1zM35 4h2v1h-2zM30 5h2v1h-2zM36 5h1v3h-1zM36 10h1v3h-1zM36 16h1v1h-1zM36 18h1v1h-1zM29 6h1v1h-1zM29 10h1v2h-1zM28 7h1v3h-1zM28 12h1v1h-1zM37 8h1v2h-1zM37 13h1v3h-1zM37 17h1v1h-1zM37 19h1v1h-1zM37 21h1v1h-1zM27 13h2v1h-2zM25 14h2v1h-2zM24 15h1v1h-1zM23 16h1v2h-1zM22 18h1v1h-1zM21 19h2v1h-2zM34 19h1v1h-1zM35 20h3v1h-3z"/><path data-tone="fix" fill="#4e3c30" d="M29 1h4v1h-4zM28 2h7v1h-7zM27 3h6v1h-6zM26 4h6v1h-6zM26 5h4v1h-4zM25 6h4v1h-4zM25 7h3v2h-3zM35 7h1v1h-1zM35 10h1v1h-1zM35 8h2v2h-2zM35 19h2v1h-2zM24 9h4v1h-4zM24 12h4v1h-4zM24 10h5v2h-5zM34 11h2v1h-2zM34 18h2v1h-2zM32 12h4v1h-4zM24 13h3v1h-3zM32 13h5v2h-5zM23 14h2v1h-2zM23 15h1v1h-1zM33 15h4v1h-4zM33 17h4v1h-4zM22 16h1v2h-1zM33 16h3v1h-3z"/>
+    
+    
+  </g>
+  <g id="body-lysa-thorne_hand" data-part="hand">
+    <path data-tone="base" fill="#e9b28c" d="M33 25h3v1h-3zM28 26h3v1h-3z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M36 25h1v1h-1zM31 26h5v1h-5zM27 27h4v1h-4z"/>
+  </g>
+  <g id="body-lysa-thorne_leg" data-part="leg">
+    <path data-tone="base" fill="#e9b28c" d="M28 55h3v3h-3zM29 58h2v2h-2z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M31 55h1v4h-1zM28 58h1v1h-1zM31 59h2v1h-2zM29 60h2v1h-2z"/>
+  </g>
+  <g id="body-lysa-thorne_neck" data-part="neck">
+    <path data-tone="base" fill="#e9b28c" d="M29 15h1v2h-1z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M30 15h1v2h-1zM29 17h2v1h-2zM31 18h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_satchel-body" data-part="satchel body">
+    <path data-tone="base" fill="#7c4d2b" d="M21 34h1v1h-1zM21 35h5v1h-5zM22 36h4v1h-4zM25 37h1v1h-1z"/>
+    <path data-tone="shadow" fill="#603c21" d="M22 34h1v1h-1zM26 35h1v3h-1zM21 36h1v1h-1zM22 37h3v1h-3zM25 38h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_satchel-flap" data-part="satchel flap">
+    <path data-tone="base" fill="#7c4d2b" d="M22 31h4v1h-4zM22 32h5v1h-5zM23 33h3v1h-3z"/>
+    <path data-tone="shadow" fill="#603c21" d="M26 31h1v1h-1zM26 33h1v1h-1zM27 32h1v1h-1zM21 33h2v1h-2zM23 34h4v1h-4z"/>
+  </g>
+  <g id="body-lysa-thorne_satchel-side-panel" data-part="satchel side panel">
+    <path data-tone="shadow" fill="#6b2d22" d="M27 33h1v6h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_satchel-strap" data-part="satchel strap">
+    <path data-tone="shadow" fill="#806646" d="M23 30h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_satchel-strap-attachment" data-part="satchel strap attachment">
+    <path data-tone="base" fill="#2e7088" d="M27 28h1v3h-1z"/>
+    <path data-tone="shadow" fill="#23576a" d="M27 31h1v1h-1z"/>
+    <path data-tone="shadow" fill="#603c21" d="M28 28h1v3h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_satchel-strap-buckle" data-part="satchel strap buckle">
+    <path data-tone="shadow" fill="#553625" d="M28 24h1v2h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_shoe" data-part="shoe">
+    <path data-tone="base" fill="#2e2c2e" d="M27 59h1v1h-1zM31 60h1v1h-1zM29 61h5v1h-5z"/>
+    <path data-tone="shadow" fill="#232223" d="M27 58h1v1h-1zM28 59h1v1h-1zM27 60h2v1h-2zM32 60h1v1h-1zM34 61h2v1h-2zM29 62h5v1h-5z"/>
+  </g>
+  <g id="body-lysa-thorne_slate" data-part="slate">
+    <path data-tone="base" fill="#4a4a50" d="M37 23h4v2h-4zM37 25h3v1h-3z"/>
+    <path data-tone="shadow" fill="#39393e" d="M41 23h1v2h-1zM40 25h1v1h-1zM36 26h4v1h-4zM35 27h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_slate-edge" data-part="slate edge">
+    <path data-tone="shadow" fill="#39393e" d="M38 22h1v1h-1zM36 24h1v1h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_sleeve" data-part="sleeve">
+    <path data-tone="base" fill="#2e7088" d="M26 17h2v2h-2zM25 19h3v3h-3zM25 22h2v5h-2z"/>
+    <path data-tone="shadow" fill="#23576a" d="M28 19h1v3h-1zM27 22h1v5h-1zM24 25h1v1h-1zM25 27h2v1h-2z"/>
+    <path data-tone="shadow" fill="#553625" d="M28 17h1v2h-1z"/>
+  </g>
+  <g id="body-lysa-thorne_strap-fitting" data-part="strap fitting">
+    <path data-tone="shadow" fill="#603c21" d="M28 22h1v2h-1z"/>
+  </g>
+<g id="ambio-spark"><path data-tone="#222020" fill="#222020" d="M31 19h1v1h-1zM32 20h1v3h-1zM29 21h1v2h-1zM30 23h2v1h-2z"/><path data-tone="#ff9a2e" fill="#ff9a2e" d="M30 21h2v2h-2z"/><path data-tone="#ffd76a" fill="#ffd76a" d="M31 20h1v1h-1z"/></g></g>
+</svg>

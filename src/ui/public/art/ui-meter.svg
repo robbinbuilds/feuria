@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 6" width="224" height="24" shape-rendering="crispEdges">
+<g id="track-middle">
+<path fill="#8c6a45" d="M27 4h2v1h-2z"/>
+<path fill="#c7ab80" d="M12 1h32v1h-32z"/>
+<path fill="#e0cfa8" d="M12 2h32v2h-32z"/>
+<path fill="#efe4c6" d="M12 4h15v1h-15zM29 4h15v1h-15z"/>
+</g>
+<g id="red-zones">
+<path fill="#7a1f1c" d="M2 1h9v1h-9zM45 1h9v1h-9z"/>
+<path fill="#b8322a" d="M1 2h10v2h-10zM45 2h10v2h-10z"/>
+<path fill="#c9635d" d="M2 4h9v1h-9zM45 4h9v1h-9z"/>
+</g>
+<g id="brass-dividers">
+<path fill="#867032" d="M11 1h1v1h-1zM44 1h1v1h-1z"/>
+<path fill="#cba94b" d="M11 2h1v3h-1zM44 2h1v3h-1z"/>
+</g>
+<g id="track-outline">
+<path fill="#222020" d="M1 0h54v1h-54zM1 5h54v1h-54zM0 1h2v1h-2zM0 4h2v1h-2zM54 1h2v1h-2zM54 4h2v1h-2zM0 2h1v2h-1zM55 2h1v2h-1z"/>
+</g>
+</svg>

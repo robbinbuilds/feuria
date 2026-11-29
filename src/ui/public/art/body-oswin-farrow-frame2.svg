@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-oswin-farrow">
+  <g id="body-oswin-farrow_outline" data-part="outline">
+    <path data-tone="base" fill="#222020" d="M33 0h6v1h-6zM31 1h2v1h-2zM31 12h2v1h-2zM39 1h1v1h-1zM39 4h1v1h-1zM39 22h1v3h-1zM30 2h1v1h-1zM30 58h1v1h-1zM30 62h1v1h-1zM40 2h1v2h-1zM40 5h1v4h-1zM40 11h1v4h-1zM40 25h1v4h-1zM29 3h1v1h-1zM29 12h1v1h-1zM28 4h1v3h-1zM28 8h1v4h-1zM28 32h1v1h-1zM35 4h1v1h-1zM35 17h1v1h-1zM35 22h1v1h-1zM35 59h1v1h-1zM35 62h1v1h-1zM27 7h1v1h-1zM27 19h1v1h-1zM41 9h1v2h-1zM41 29h1v4h-1zM26 13h3v1h-3zM31 13h1v1h-1zM31 55h1v3h-1zM31 59h1v3h-1zM33 13h1v1h-1zM33 15h1v1h-1zM33 31h1v2h-1zM33 55h1v3h-1zM24 14h2v1h-2zM32 14h1v1h-1zM32 54h1v1h-1zM34 14h2v1h-2zM23 15h1v1h-1zM23 26h1v4h-1zM36 15h4v1h-4zM22 16h1v1h-1zM22 30h1v5h-1zM34 16h1v1h-1zM34 21h1v1h-1zM34 24h1v1h-1zM34 58h1v1h-1zM34 60h1v2h-1zM23 17h5v1h-5zM28 18h3v1h-3zM35 18h2v1h-2zM35 28h2v1h-2zM30 19h2v1h-2zM37 19h1v2h-1zM37 30h1v1h-1zM37 32h1v1h-1zM26 20h1v2h-1zM26 55h1v3h-1zM26 59h1v3h-1zM32 20h2v1h-2zM38 21h1v1h-1zM38 55h1v3h-1zM38 62h1v1h-1zM25 22h1v2h-1zM25 37h1v1h-1zM25 58h1v1h-1zM24 24h1v2h-1zM42 33h1v7h-1zM42 59h1v1h-1zM21 35h1v5h-1zM20 40h1v4h-1zM43 40h1v7h-1zM43 51h1v1h-1zM43 60h1v2h-1zM19 44h1v5h-1zM19 52h1v1h-1zM44 47h1v4h-1zM18 49h1v3h-1zM42 52h2v1h-2zM20 53h4v1h-4zM39 53h3v1h-3zM39 58h3v1h-3zM24 54h4v1h-4zM37 54h2v1h-2zM37 61h3v1h-3zM26 62h2v1h-2zM40 62h4v1h-4zM28 63h2v1h-2zM36 63h2v1h-2z"/>
+  </g>
+  <g id="body-oswin-farrow_boot" data-part="boot">
+    <path data-tone="base" fill="#3c2e25" d="M31 53h1v2h-1zM35 53h1v1h-1zM36 54h1v1h-1zM36 61h1v2h-1zM30 55h1v3h-1zM30 59h1v1h-1zM37 55h1v3h-1zM29 58h1v1h-1zM29 62h1v1h-1zM38 58h1v1h-1zM41 59h1v1h-1zM38 60h2v1h-2zM42 60h1v1h-1zM28 61h1v1h-1z"/>
+    <path data-tone="base" fill="#4a3424" d="M37 60h1v1h-1zM37 62h1v1h-1zM27 61h1v1h-1zM40 61h3v1h-3zM28 62h1v1h-1z"/>
+    <path data-tone="base" fill="#4e3c30" d="M28 53h3v2h-3zM33 53h2v1h-2zM33 54h3v1h-3zM27 55h3v3h-3zM27 59h3v1h-3zM34 55h3v3h-3zM26 58h3v1h-3zM35 58h3v1h-3zM36 59h5v1h-5zM27 60h4v1h-4zM35 60h1v2h-1zM40 60h2v1h-2zM29 61h2v1h-2z"/>
+    <path data-tone="base" fill="#5f432f" d="M36 60h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_cloak" data-part="cloak">
+    <path data-tone="base" fill="#201b31" d="M41 51h1v1h-1z"/>
+    <path data-tone="base" fill="#232223" d="M26 39h1v3h-1z"/>
+    <path data-tone="base" fill="#2a2340" d="M39 38h2v1h-2zM40 39h1v2h-1zM40 41h2v8h-2zM41 49h1v2h-1z"/>
+    <path data-tone="base" fill="#39393e" d="M36 19h1v1h-1z"/>
+    <path data-tone="base" fill="#434a59" d="M29 19h1v1h-1zM29 28h1v1h-1zM31 20h1v1h-1zM31 24h1v2h-1zM32 21h1v3h-1zM37 21h1v1h-1zM36 22h1v1h-1zM38 22h1v1h-1zM38 24h1v1h-1zM38 38h1v1h-1zM37 23h2v1h-2zM39 25h1v2h-1zM39 28h1v1h-1zM30 26h1v2h-1zM38 27h2v1h-2zM38 37h2v1h-2zM28 29h1v2h-1zM40 29h1v1h-1zM40 31h1v2h-1zM39 30h2v1h-2zM27 31h1v2h-1zM26 33h1v2h-1zM26 52h1v1h-1zM41 33h1v7h-1zM25 35h1v2h-1zM25 38h1v1h-1zM25 42h1v10h-1zM24 37h1v1h-1zM42 40h1v7h-1zM42 51h1v1h-1zM43 47h1v4h-1zM20 52h4v1h-4zM39 52h3v1h-3zM24 53h2v1h-2z"/>
+    <path data-tone="base" fill="#565f73" d="M28 19h1v1h-1zM27 20h4v1h-4zM27 21h5v1h-5zM26 22h6v2h-6zM37 22h1v1h-1zM25 24h6v2h-6zM38 25h1v2h-1zM24 26h6v2h-6zM24 28h5v1h-5zM24 29h4v1h-4zM39 29h1v1h-1zM23 30h5v1h-5zM23 31h4v2h-4zM23 33h3v2h-3zM40 33h1v2h-1zM22 35h3v2h-3zM22 38h3v1h-3zM22 37h2v1h-2zM22 39h4v1h-4zM38 39h2v10h-2zM21 40h5v2h-5zM41 40h1v1h-1zM21 42h4v2h-4zM20 44h5v5h-5zM42 47h1v4h-1zM19 49h6v3h-6zM38 49h3v3h-3zM24 52h2v1h-2z"/>
+  </g>
+  <g id="body-oswin-farrow_cloak-clasp" data-part="cloak clasp">
+    <path data-tone="base" fill="#603c21" d="M33 21h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_dispatch-tube" data-part="dispatch tube">
+    <path data-tone="base" fill="#603c21" d="M37 25h1v1h-1zM36 26h1v1h-1zM35 27h1v1h-1zM34 28h1v2h-1zM33 30h1v1h-1zM30 31h1v1h-1zM30 34h1v1h-1zM32 31h1v2h-1zM29 32h1v1h-1zM31 33h1v1h-1zM28 35h2v1h-2z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M35 24h1v1h-1zM34 25h3v1h-3zM33 26h3v1h-3zM32 27h3v1h-3zM32 28h2v1h-2zM31 29h3v1h-3zM30 30h3v1h-3zM31 31h1v2h-1zM28 33h3v1h-3zM28 34h2v1h-2z"/>
+  </g>
+  <g id="body-oswin-farrow_face" data-part="face">
+    <path data-tone="base" fill="#bf977c" d="M38 4h1v1h-1zM39 5h1v5h-1zM39 11h1v3h-1zM32 9h1v1h-1zM32 11h1v1h-1zM31 10h1v1h-1zM40 10h1v1h-1zM33 12h1v1h-1zM34 13h2v1h-2zM36 14h4v1h-4z"/>
+    <path data-tone="base" fill="#f5c29f" d="M36 4h2v1h-2zM35 5h4v2h-4zM34 7h5v1h-5zM34 9h5v1h-5zM34 12h5v1h-5zM34 8h2v1h-2zM31 9h1v1h-1zM32 10h8v1h-8zM33 11h6v1h-6zM36 13h3v1h-3z"/>
+  </g>
+  <g id="body-oswin-farrow_hair" data-part="hair">
+    <path data-tone="base" fill="#603c21" d="M38 1h1v1h-1zM39 2h1v1h-1zM35 3h5v1h-5zM34 4h1v3h-1zM28 7h1v1h-1zM33 7h1v1h-1zM33 9h1v1h-1zM31 8h3v1h-3zM30 9h1v2h-1zM30 12h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M33 1h5v1h-5zM31 2h8v1h-8zM30 3h5v1h-5zM29 4h5v3h-5zM29 7h4v1h-4zM29 8h2v1h-2zM29 9h1v2h-1zM30 11h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_hand" data-part="hand">
+    <path data-tone="base" fill="#bf977c" d="M39 35h2v1h-2zM40 36h1v2h-1zM28 37h1v1h-1zM26 38h2v1h-2zM27 39h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M26 37h2v1h-2z"/>
+  </g>
+  <g id="body-oswin-farrow_hood" data-part="hood">
+    <path data-tone="base" fill="#39393e" d="M30 13h1v1h-1zM31 14h1v1h-1zM31 18h1v1h-1zM32 15h1v1h-1zM23 16h5v1h-5zM33 16h1v1h-1zM28 17h3v1h-3zM34 17h1v2h-1zM34 20h1v1h-1zM32 19h2v1h-2zM35 19h1v1h-1zM36 20h1v1h-1zM35 21h2v1h-2z"/>
+    <path data-tone="base" fill="#4a4a50" d="M29 13h1v1h-1zM26 14h5v1h-5zM24 15h8v1h-8zM28 16h5v1h-5zM31 17h3v1h-3zM32 18h2v1h-2zM34 19h1v1h-1zM35 20h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_nose" data-part="nose">
+    <path data-tone="base" fill="#f5c29f" d="M40 9h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_trousers" data-part="trousers">
+    <path data-tone="base" fill="#434a59" d="M27 34h1v2h-1zM26 36h2v1h-2z"/>
+    <path data-tone="base" fill="#565f73" d="M26 35h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_tube-strap" data-part="tube strap">
+    <path data-tone="base" fill="#434a59" d="M34 22h1v2h-1zM34 31h1v1h-1zM33 24h1v2h-1zM32 26h1v1h-1zM37 26h1v2h-1zM37 31h1v1h-1zM31 27h1v2h-1zM38 28h1v1h-1zM38 30h1v1h-1zM30 29h1v1h-1zM37 29h2v1h-2zM29 30h1v1h-1zM36 30h1v1h-1zM39 31h1v4h-1zM27 33h1v1h-1z"/>
+    <path data-tone="base" fill="#565f73" d="M33 22h1v2h-1zM32 24h1v2h-1zM31 26h1v1h-1zM30 28h1v1h-1zM37 28h1v1h-1zM29 29h1v1h-1zM35 29h2v1h-2zM34 30h2v1h-2zM38 31h1v4h-1z"/>
+    <path data-tone="base" fill="#603c21" d="M36 27h1v1h-1zM28 31h2v1h-2zM35 31h2v1h-2zM30 32h1v1h-1zM37 35h2v1h-2z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M37 33h1v2h-1z"/>
+    <path data-tone="base" fill="#9c7357" d="M36 23h1v1h-1zM37 24h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_tunic" data-part="tunic">
+    <path data-tone="base" fill="#232223" d="M37 51h1v1h-1zM38 52h1v1h-1zM26 53h2v1h-2zM32 53h1v1h-1zM36 53h3v1h-3z"/>
+    <path data-tone="base" fill="#2e2c2e" d="M36 50h1v2h-1zM27 52h1v1h-1zM37 52h1v1h-1z"/>
+    <path data-tone="base" fill="#434a59" d="M36 32h1v4h-1zM28 36h1v1h-1zM37 36h3v1h-3zM37 37h1v14h-1zM28 52h4v1h-4zM33 52h3v1h-3z"/>
+    <path data-tone="base" fill="#565f73" d="M34 32h2v1h-2zM32 33h4v1h-4zM31 34h5v1h-5zM30 35h6v1h-6zM29 36h8v2h-8zM28 38h9v2h-9zM27 40h10v2h-10zM26 42h11v8h-11zM26 50h10v2h-10zM32 52h1v1h-1zM36 52h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_tube-seal" data-part="tube seal">
+    <path data-tone="base" fill="#7a1f1c" d="M36 24h1v1h-1z"/>
+    <path data-tone="base" fill="#b8322a" d="M35 23h1v1h-1z"/>
+  </g>
+  <g id="body-oswin-farrow_eye" data-part="eye">
+    <path data-tone="base" fill="#312819" d="M38 8h1v1h-1z"/>
+    <path data-tone="base" fill="#f2efe6" d="M36 8h2v1h-2z"/>
+  </g>
+</g>
+</svg>

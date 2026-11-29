@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-tobren-vale_outline">
+<path fill="#222020" d="M32 0h6v1h-6zM29 1h3v1h-3zM38 1h2v1h-2zM28 2h1v1h-1zM28 16h1v1h-1zM28 21h1v1h-1zM28 32h1v1h-1zM28 34h1v4h-1zM28 57h1v2h-1zM40 2h1v1h-1zM40 9h1v3h-1zM40 16h1v4h-1zM40 33h1v4h-1zM40 52h1v5h-1zM27 3h1v1h-1zM27 15h1v1h-1zM27 22h1v4h-1zM27 38h1v11h-1zM41 3h1v1h-1zM41 8h1v1h-1zM41 12h1v3h-1zM41 20h1v1h-1zM41 37h1v10h-1zM41 57h1v3h-1zM26 4h1v1h-1zM26 12h1v3h-1zM26 49h1v1h-1zM35 4h1v1h-1zM35 31h1v2h-1zM42 4h1v1h-1zM42 7h1v1h-1zM42 21h1v3h-1zM42 47h1v4h-1zM42 61h1v2h-1zM25 5h1v1h-1zM25 10h1v1h-1zM25 30h1v3h-1zM25 60h1v1h-1zM43 5h1v2h-1zM43 24h1v8h-1zM24 6h1v4h-1zM24 29h1v1h-1zM24 61h1v1h-1zM32 6h1v1h-1zM32 16h1v1h-1zM32 28h1v1h-1zM32 61h1v1h-1zM29 10h1v1h-1zM29 17h1v2h-1zM29 20h1v1h-1zM29 51h1v6h-1zM29 61h1v1h-1zM32 10h2v1h-2zM26 11h2v1h-2zM26 59h2v1h-2zM30 14h1v1h-1zM30 19h1v1h-1zM31 15h1v1h-1zM39 15h2v1h-2zM20 25h4v1h-4zM19 26h1v1h-1zM24 26h4v1h-4zM20 27h1v1h-1zM21 28h3v1h-3zM37 32h1v1h-1zM37 60h1v1h-1zM40 32h3v1h-3zM26 33h3v1h-3zM27 50h2v1h-2zM33 51h1v1h-1zM33 57h1v4h-1zM40 51h2v1h-2zM40 60h2v1h-2zM34 52h2v5h-2zM36 57h1v3h-1zM38 61h1v2h-1zM25 62h4v1h-4zM30 62h2v1h-2zM39 63h3v1h-3z"/>
+</g>
+<g id="body-tobren-vale_beard">
+<path fill="#201b31" d="M31 19h1v1h-1z"/>
+<path fill="#9c9b95" d="M28 11h2v1h-2zM29 12h1v2h-1zM30 15h1v1h-1zM30 18h1v1h-1zM35 15h4v1h-4zM31 16h1v1h-1zM34 16h1v1h-1zM38 16h2v1h-2zM33 17h1v1h-1zM39 17h1v3h-1zM32 20h2v1h-2zM38 20h1v1h-1zM34 21h4v1h-4z"/>
+<path fill="#c9c7c0" d="M34 15h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM30 17h3v1h-3zM31 18h8v1h-8zM32 19h7v1h-7zM34 20h4v1h-4z"/>
+</g>
+<g id="body-tobren-vale_boot">
+<path fill="#232223" d="M29 59h1v1h-1zM30 60h1v1h-1zM32 60h1v1h-1zM39 60h1v1h-1zM25 61h4v1h-4zM30 61h2v1h-2zM41 61h1v1h-1zM39 62h3v1h-3z"/>
+<path fill="#2e2c2e" d="M28 59h1v1h-1zM26 60h4v1h-4zM31 60h1v1h-1zM38 60h1v1h-1zM39 61h2v1h-2z"/>
+</g>
+<g id="body-tobren-vale_cap-band">
+<path fill="#603c21" d="M37 6h1v1h-1zM33 7h5v1h-5zM39 7h1v1h-1zM30 8h3v1h-3zM38 8h2v1h-2zM29 9h1v1h-1zM28 10h1v1h-1z"/>
+<path fill="#7c4d2b" d="M33 6h4v1h-4zM30 7h3v1h-3zM38 7h1v1h-1zM29 8h1v1h-1zM28 9h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_cap-crown">
+<path fill="#1d214d" d="M37 1h1v1h-1zM39 2h1v1h-1zM40 3h1v1h-1zM40 8h1v1h-1zM41 4h1v1h-1zM41 7h1v1h-1zM32 5h6v1h-6zM42 5h1v2h-1zM30 6h2v1h-2zM38 6h2v1h-2zM29 7h1v1h-1zM28 8h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM26 10h2v1h-2z"/>
+<path fill="#252a63" d="M32 1h5v1h-5zM29 2h10v1h-10zM28 3h6v1h-6zM36 3h4v1h-4zM27 4h7v1h-7zM36 4h5v1h-5zM26 5h6v1h-6zM38 5h4v1h-4zM25 6h5v1h-5zM40 6h2v1h-2zM25 7h4v1h-4zM40 7h1v1h-1zM25 8h3v1h-3zM26 9h1v1h-1z"/>
+<path fill="#666a92" d="M34 3h2v1h-2zM34 4h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_cap-visor">
+<path fill="#232223" d="M37 8h1v1h-1zM32 9h8v1h-8zM30 10h2v1h-2z"/>
+<path fill="#2e2c2e" d="M33 8h4v1h-4zM30 9h2v1h-2z"/>
+</g>
+<g id="body-tobren-vale_coat-body">
+<path fill="#183e4d" d="M40 20h1v1h-1zM40 37h1v10h-1zM32 21h1v3h-1zM39 21h1v1h-1zM39 32h1v2h-1zM39 35h1v2h-1zM38 22h1v6h-1zM31 27h2v1h-2zM35 28h4v1h-4zM34 31h1v2h-1zM36 33h1v1h-1zM35 34h1v1h-1zM41 47h1v3h-1zM27 49h1v1h-1zM29 50h5v1h-5zM38 50h4v1h-4zM34 51h4v1h-4z"/>
+<path fill="#1f4f63" d="M39 20h1v1h-1zM38 21h1v1h-1zM34 22h4v1h-4zM34 50h4v1h-4zM33 23h5v2h-5zM33 27h5v1h-5zM32 25h6v1h-6zM31 26h7v1h-7zM34 28h1v1h-1zM29 30h2v1h-2zM29 32h2v1h-2zM29 31h5v1h-5zM32 32h2v1h-2zM29 33h7v1h-7zM29 34h6v1h-6zM29 35h10v2h-10zM29 37h11v1h-11zM28 38h12v9h-12zM28 47h13v3h-13z"/>
+<path fill="#628492" d="M33 28h1v1h-1zM32 29h3v1h-3zM31 30h3v1h-3zM31 32h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_coat-collar">
+<path fill="#211b32" d="M31 20h1v4h-1zM31 25h1v1h-1zM32 24h1v1h-1zM30 26h1v2h-1z"/>
+<path fill="#2a2340" d="M30 20h1v1h-1zM29 21h2v3h-2zM29 25h2v1h-2zM29 24h3v1h-3zM29 26h1v2h-1z"/>
+<path fill="#6a6579" d="M29 28h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_coat-pocket">
+<path fill="#1f4f63" d="M38 33h1v1h-1zM36 34h4v1h-4z"/>
+<path fill="#628492" d="M37 33h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_coat-sleeve">
+<path fill="#183e4d" d="M41 21h1v3h-1zM28 22h1v6h-1zM42 24h1v7h-1zM35 30h1v1h-1zM37 31h1v1h-1zM39 31h4v1h-4zM36 32h1v1h-1zM38 32h1v1h-1z"/>
+<path fill="#1f4f63" d="M40 21h1v1h-1zM39 22h2v2h-2zM39 24h3v5h-3zM35 29h7v1h-7zM36 30h6v1h-6zM36 31h1v1h-1zM38 31h1v1h-1z"/>
+<path fill="#628492" d="M27 27h1v1h-1zM27 28h2v1h-2zM34 30h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_eye">
+<path fill="#222020" d="M38 13h1v1h-1z"/>
+<path fill="#f2efe6" d="M37 13h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_face">
+<path fill="#b58a6d" d="M39 10h1v2h-1zM28 12h1v2h-1zM40 12h1v2h-1zM30 13h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM29 16h1v1h-1zM31 14h1v1h-1zM34 14h6v1h-6zM28 15h2v1h-2zM32 15h2v1h-2zM37 16h1v1h-1zM34 17h5v1h-5z"/>
+<path fill="#e9b28c" d="M34 10h5v1h-5zM30 11h9v1h-9zM27 12h1v2h-1zM30 12h10v1h-10zM31 13h6v1h-6zM39 13h1v1h-1zM28 14h1v1h-1zM32 14h2v1h-2zM35 16h2v1h-2z"/>
+</g>
+<g id="body-tobren-vale_nose">
+<path fill="#e9b28c" d="M40 14h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_telescope">
+<path fill="#9e843a" d="M20 26h1v1h-1z"/>
+<path fill="#cba94b" d="M22 26h2v1h-2zM21 27h3v1h-3zM25 27h2v1h-2zM26 28h1v1h-1zM30 28h2v1h-2zM28 29h4v1h-4z"/>
+<path fill="#dbc381" d="M21 26h1v1h-1zM24 27h1v1h-1zM24 28h2v1h-2zM25 29h2v1h-2zM26 30h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_telescope-hand">
+<path fill="#cba94b" d="M27 29h1v1h-1zM28 30h1v1h-1zM27 31h2v1h-2zM26 32h2v1h-2z"/>
+<path fill="#dbc381" d="M27 30h1v1h-1zM26 31h1v1h-1z"/>
+</g>
+<g id="body-tobren-vale_tie">
+<path fill="#232223" d="M33 21h1v2h-1z"/>
+</g>
+<g id="body-tobren-vale_trouser">
+<path fill="#232223" d="M32 51h1v1h-1zM32 57h1v2h-1zM39 51h1v6h-1zM33 52h1v5h-1zM40 57h1v2h-1zM29 58h1v1h-1zM30 59h3v1h-3zM37 59h4v1h-4z"/>
+<path fill="#2e2c2e" d="M30 51h2v1h-2zM30 58h2v1h-2zM38 51h1v1h-1zM30 52h3v5h-3zM36 52h3v5h-3zM29 57h3v1h-3zM37 57h3v2h-3z"/>
+</g>
+</svg>

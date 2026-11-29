@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-brenna-aldermoor_outline">
+<path fill="#222020" d="M31 0h6v1h-6zM30 1h1v1h-1zM30 17h1v1h-1zM37 1h2v1h-2zM29 2h1v1h-1zM29 18h1v1h-1zM29 23h1v1h-1zM29 27h1v2h-1zM29 30h1v1h-1zM29 59h1v1h-1zM39 2h1v2h-1zM39 12h1v1h-1zM39 16h1v1h-1zM39 29h1v2h-1zM39 57h1v3h-1zM28 3h1v2h-1zM28 25h1v1h-1zM28 31h1v1h-1zM28 51h1v8h-1zM28 60h1v1h-1zM40 4h1v2h-1zM40 17h1v3h-1zM40 33h1v1h-1zM40 50h1v7h-1zM40 60h1v2h-1zM27 5h1v4h-1zM27 61h1v2h-1zM41 6h1v4h-1zM41 12h1v2h-1zM41 20h1v2h-1zM41 39h1v4h-1zM41 49h1v1h-1zM41 62h1v1h-1zM27 9h2v1h-2zM27 50h2v1h-2zM26 10h1v1h-1zM26 13h1v2h-1zM26 24h1v1h-1zM26 39h1v11h-1zM42 10h1v2h-1zM42 22h1v4h-1zM42 34h1v2h-1zM42 37h1v2h-1zM42 43h1v6h-1zM25 11h1v1h-1zM25 15h1v2h-1zM25 27h1v2h-1zM25 35h1v4h-1zM26 12h2v1h-2zM39 14h2v1h-2zM38 15h1v1h-1zM30 16h2v1h-2zM37 16h1v1h-1zM24 17h1v3h-1zM24 30h1v3h-1zM32 17h1v1h-1zM36 17h3v1h-3zM31 18h1v1h-1zM36 18h1v1h-1zM36 62h1v1h-1zM29 19h2v4h-2zM23 20h1v2h-1zM23 35h1v1h-1zM22 22h1v6h-1zM28 24h2v1h-2zM43 26h1v6h-1zM43 33h1v1h-1zM43 36h1v1h-1zM21 28h1v3h-1zM20 31h1v5h-1zM44 32h1v1h-1zM24 33h2v2h-2zM21 36h2v1h-2zM33 51h2v1h-2zM33 55h2v3h-2zM34 52h1v3h-1zM33 58h1v4h-1zM35 58h1v4h-1zM31 62h2v1h-2zM28 63h3v1h-3zM37 63h4v1h-4z"/>
+</g>
+<g id="body-brenna-aldermoor_apron-bib">
+<path fill="#58251c" d="M37 21h1v1h-1zM38 22h1v7h-1zM30 28h1v1h-1zM31 29h7v1h-7z"/>
+<path fill="#713024" d="M32 21h5v1h-5zM31 22h7v1h-7zM31 28h7v1h-7zM30 23h8v5h-8z"/>
+</g>
+<g id="body-brenna-aldermoor_apron-side-strap">
+<path fill="#452b1d" d="M29 29h1v1h-1z"/>
+<path fill="#553625" d="M38 29h1v3h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_apron-skirt">
+<path fill="#58251c" d="M32 31h1v1h-1zM37 31h1v1h-1zM39 31h1v3h-1zM39 35h1v3h-1zM28 32h1v1h-1zM40 34h1v1h-1zM40 38h1v5h-1zM40 49h1v1h-1zM41 43h1v6h-1zM27 49h2v1h-2zM29 50h11v1h-11z"/>
+<path fill="#713024" d="M30 31h2v1h-2zM35 31h2v1h-2zM30 32h9v1h-9zM28 33h11v1h-11zM28 35h11v3h-11zM28 34h12v1h-12zM28 38h12v2h-12zM27 40h13v3h-13zM27 43h14v6h-14zM29 49h11v1h-11z"/>
+</g>
+<g id="body-brenna-aldermoor_apron-strap">
+<path fill="#452b1d" d="M37 18h1v3h-1z"/>
+<path fill="#bab19c" d="M35 20h2v1h-2z"/>
+<path fill="#efe3c8" d="M36 19h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_apron-waist">
+<path fill="#553625" d="M30 30h8v1h-8z"/>
+</g>
+<g id="body-brenna-aldermoor_belt">
+<path fill="#452b1d" d="M30 29h1v1h-1zM29 31h1v2h-1z"/>
+<path fill="#603c21" d="M33 31h2v1h-2z"/>
+</g>
+<g id="body-brenna-aldermoor_belt-loop">
+<path fill="#bab19c" d="M26 31h2v1h-2zM25 32h1v1h-1z"/>
+<path fill="#bcbab3" d="M41 31h1v1h-1zM40 32h4v1h-4z"/>
+<path fill="#efe3c8" d="M25 31h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_boot">
+<path fill="#553625" d="M38 59h1v1h-1zM32 60h1v1h-1zM39 60h1v2h-1zM31 61h2v1h-2zM36 61h1v1h-1zM28 62h3v1h-3zM37 62h4v1h-4z"/>
+<path fill="#6e4630" d="M29 60h3v1h-3zM36 60h3v1h-3zM28 61h3v1h-3zM37 61h2v1h-2z"/>
+</g>
+<g id="body-brenna-aldermoor_eye">
+<path fill="#222020" d="M37 9h1v1h-1z"/>
+<path fill="#f2efe6" d="M36 9h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_face">
+<path fill="#b58a6d" d="M35 4h1v1h-1zM37 5h1v2h-1zM37 15h1v1h-1zM38 7h1v2h-1zM38 12h1v3h-1zM39 9h1v3h-1zM29 11h1v1h-1zM30 14h1v1h-1zM31 15h1v1h-1zM32 16h5v1h-5z"/>
+<path fill="#e9b28c" d="M32 4h3v1h-3zM31 5h6v2h-6zM30 7h8v2h-8zM30 12h8v2h-8zM29 9h7v1h-7zM38 9h1v1h-1zM29 10h10v1h-10zM30 11h9v1h-9zM31 14h7v1h-7zM32 15h5v1h-5z"/>
+</g>
+<g id="body-brenna-aldermoor_hair">
+<path fill="#7e7e7f" d="M36 1h1v1h-1zM38 2h1v2h-1zM38 6h1v1h-1zM32 3h4v1h-4zM31 4h1v1h-1zM36 4h2v1h-2zM39 4h1v2h-1zM30 5h1v2h-1zM30 15h1v1h-1zM40 6h1v2h-1zM40 9h1v1h-1zM40 12h1v1h-1zM29 7h1v1h-1zM29 13h1v2h-1zM29 16h1v2h-1zM28 8h2v1h-2zM39 8h2v1h-2zM39 13h2v1h-2zM41 10h1v2h-1zM28 18h1v1h-1zM27 19h1v2h-1zM26 21h1v3h-1zM25 24h1v3h-1zM24 27h1v3h-1zM23 30h1v5h-1zM21 35h2v1h-2z"/>
+<path fill="#9fa9b1" d="M26 11h2v1h-2z"/>
+<path fill="#a2a2a4" d="M31 1h5v1h-5zM30 2h8v1h-8zM29 3h3v1h-3zM36 3h2v1h-2zM29 4h2v1h-2zM38 4h1v2h-1zM28 5h2v2h-2zM39 6h1v2h-1zM28 7h1v1h-1zM28 12h1v1h-1zM40 10h1v2h-1zM27 13h2v2h-2zM26 15h4v1h-4zM26 16h3v1h-3zM25 17h4v1h-4zM25 18h3v1h-3zM25 19h2v1h-2zM24 20h3v1h-3zM24 21h2v1h-2zM23 22h3v2h-3zM23 24h2v3h-2zM23 27h1v1h-1zM22 28h2v2h-2zM22 30h1v1h-1zM21 31h2v4h-2z"/>
+<path fill="#b58a6d" d="M28 10h1v2h-1zM29 12h1v1h-1z"/>
+<path fill="#cdd9e3" d="M27 10h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_hand">
+<path fill="#b58a6d" d="M27 34h1v4h-1zM27 39h1v1h-1zM41 34h1v2h-1zM41 38h1v1h-1zM42 36h1v1h-1zM40 37h2v1h-2zM26 38h2v1h-2z"/>
+<path fill="#e9b28c" d="M26 34h1v4h-1zM40 35h1v1h-1zM40 36h2v1h-2z"/>
+</g>
+<g id="body-brenna-aldermoor_neck">
+<path fill="#b58a6d" d="M35 17h1v3h-1zM33 19h1v1h-1zM34 20h1v1h-1z"/>
+<path fill="#e9b28c" d="M33 17h2v2h-2zM34 19h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_plait">
+<path fill="#452b1d" d="M31 19h1v2h-1z"/>
+<path fill="#61635d" d="M31 21h1v1h-1z"/>
+<path fill="#7e7e7f" d="M28 27h1v2h-1z"/>
+<path fill="#a2a2a4" d="M28 26h1v1h-1z"/>
+<path fill="#bab19c" d="M32 18h1v1h-1zM28 19h1v5h-1zM28 29h1v1h-1zM27 24h1v2h-1zM29 25h1v2h-1zM25 30h4v1h-4z"/>
+<path fill="#efe3c8" d="M27 21h1v3h-1zM26 25h1v1h-1zM26 26h2v3h-2zM25 29h3v1h-3z"/>
+</g>
+<g id="body-brenna-aldermoor_shirt">
+<path fill="#bab19c" d="M32 19h1v1h-1zM32 20h2v1h-2zM40 20h1v2h-1zM40 31h1v1h-1zM38 21h1v1h-1zM41 22h1v4h-1zM42 26h1v4h-1zM42 31h1v1h-1zM39 28h1v1h-1zM41 30h2v1h-2z"/>
+<path fill="#bcbab3" d="M39 17h1v3h-1z"/>
+<path fill="#efe3c8" d="M38 18h1v3h-1zM39 21h1v1h-1zM39 22h2v4h-2zM39 26h3v2h-3zM40 28h2v2h-2zM40 30h1v1h-1z"/>
+<path fill="#f2efe6" d="M39 20h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_shirt-cuff">
+<path fill="#bab19c" d="M27 32h1v1h-1zM26 33h2v1h-2zM41 33h2v1h-2z"/>
+<path fill="#efe3c8" d="M26 32h1v1h-1z"/>
+</g>
+<g id="body-brenna-aldermoor_trouser">
+<path fill="#603c21" d="M32 51h1v1h-1zM32 55h1v4h-1zM39 51h1v6h-1zM33 52h1v3h-1zM35 57h1v1h-1zM38 57h1v2h-1zM29 58h1v1h-1zM30 59h3v1h-3zM36 59h2v1h-2z"/>
+<path fill="#7c4d2b" d="M29 51h3v1h-3zM29 55h3v3h-3zM35 51h4v6h-4zM29 52h4v3h-4zM36 57h2v2h-2zM30 58h2v1h-2z"/>
+</g>
+</svg>

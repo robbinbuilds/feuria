@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 8" width="40" height="32" shape-rendering="crispEdges">
+<g id="head">
+<path fill="#222020" d="M6 0h1v1h-1zM5 1h1v2h-1zM9 2h1v1h-1zM7 3h2v1h-2z"/>
+<path fill="#4f5a35" d="M6 2h1v2h-1z"/>
+<path fill="#5f7a45" d="M6 1h1v1h-1zM7 2h2v1h-2z"/>
+</g>
+<g id="eye">
+<path fill="#222020" d="M7 0h1v1h-1zM8 1h1v1h-1z"/>
+<path fill="#ffd76a" d="M7 1h1v1h-1z"/>
+</g>
+<g id="tail">
+<path fill="#222020" d="M1 2h1v1h-1zM1 5h1v1h-1zM0 3h1v2h-1zM2 3h1v1h-1z"/>
+<path fill="#3e4629" d="M1 3h1v2h-1z"/>
+</g>
+<g id="saddle">
+<path fill="#222020" d="M3 2h2v1h-2zM5 3h1v1h-1z"/>
+<path fill="#5f432f" d="M3 3h2v1h-2z"/>
+<path fill="#8a3a2c" d="M3 4h2v1h-2z"/>
+</g>
+<g id="body">
+<path fill="#222020" d="M8 4h1v2h-1zM3 6h1v1h-1zM5 6h1v1h-1z"/>
+<path fill="#4f5a35" d="M7 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3z"/>
+<path fill="#5f7a45" d="M2 4h1v1h-1zM5 4h2v1h-2z"/>
+<path fill="#a5835a" d="M4 5h1v1h-1z"/>
+</g>
+<g id="legs">
+<path fill="#222020" d="M1 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h2v1h-2z"/>
+<path fill="#3e4629" d="M2 6h1v1h-1zM4 6h1v1h-1zM6 6h2v1h-2z"/>
+</g>
+</svg>

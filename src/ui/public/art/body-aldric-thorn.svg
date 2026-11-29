@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-aldric-thorn">
+  <g id="body-aldric-thorn_outline" data-part="outline">
+    <path data-tone="base" fill="#222020" d="M30 0h8v1h-8zM28 1h2v1h-2zM38 1h2v1h-2zM38 8h2v1h-2zM38 40h2v1h-2zM27 2h1v1h-1zM27 15h1v1h-1zM27 25h1v1h-1zM27 27h1v1h-1zM40 2h1v3h-1zM40 6h1v2h-1zM40 9h1v1h-1zM40 13h1v5h-1zM40 27h1v7h-1zM40 36h1v1h-1zM40 38h1v2h-1zM40 60h1v2h-1zM26 3h1v1h-1zM26 12h1v2h-1zM26 16h1v1h-1zM25 4h1v8h-1zM25 17h1v1h-1zM25 39h1v1h-1zM25 41h1v6h-1zM39 5h1v1h-1zM39 18h1v1h-1zM39 20h1v1h-1zM39 23h1v4h-1zM39 59h1v1h-1zM36 8h1v1h-1zM36 50h1v8h-1zM38 9h1v1h-1zM38 19h1v1h-1zM38 21h1v2h-1zM38 41h1v6h-1zM41 10h1v3h-1zM41 34h1v2h-1zM41 37h1v1h-1zM31 11h2v1h-2zM29 13h1v1h-1zM29 51h1v3h-1zM29 61h1v2h-1zM31 13h1v1h-1zM31 45h1v2h-1zM31 51h1v10h-1zM27 14h5v1h-5zM30 15h2v1h-2zM30 47h2v4h-2zM33 17h1v1h-1zM34 18h2v1h-2zM24 20h1v2h-1zM24 37h1v1h-1zM24 47h1v4h-1zM24 62h1v1h-1zM23 22h1v2h-1zM23 31h1v1h-1zM23 34h1v3h-1zM23 38h1v2h-1zM23 51h1v11h-1zM30 23h1v1h-1zM22 24h1v2h-1zM22 30h1v1h-1zM22 32h1v2h-1zM21 26h1v4h-1zM28 30h1v1h-1zM28 54h1v7h-1zM37 39h1v1h-1zM37 47h1v3h-1zM24 40h2v1h-2zM37 58h2v1h-2zM32 61h4v1h-4zM36 62h4v1h-4zM25 63h4v1h-4z"/>
+  </g>
+  <g id="body-aldric-thorn_beard" data-part="beard">
+    <path data-tone="base" fill="#6b665d" d="M32 12h1v1h-1zM33 13h1v1h-1zM39 13h1v1h-1zM39 15h1v3h-1zM37 14h3v1h-3zM36 15h1v1h-1zM32 16h2v1h-2zM34 17h2v1h-2zM36 18h3v1h-3z"/>
+    <path data-tone="base" fill="#8a8478" d="M32 13h1v1h-1zM37 13h2v1h-2zM32 14h5v1h-5zM32 15h4v1h-4zM34 16h5v1h-5zM36 17h3v1h-3z"/>
+  </g>
+  <g id="body-aldric-thorn_belt" data-part="belt">
+    <path data-tone="base" fill="#4a3424" d="M28 32h1v1h-1zM32 32h1v1h-1zM29 33h4v1h-4z"/>
+    <path data-tone="base" fill="#5f432f" d="M29 32h3v1h-3z"/>
+    <path data-tone="base" fill="#603c21" d="M33 31h4v1h-4z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M28 31h5v1h-5z"/>
+  </g>
+  <g id="body-aldric-thorn_belt-buckle" data-part="belt buckle">
+    <path data-tone="base" fill="#4a3424" d="M34 32h1v1h-1zM33 33h2v1h-2z"/>
+    <path data-tone="base" fill="#5f432f" d="M33 32h1v1h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_belt-pouch" data-part="belt pouch">
+    <path data-tone="base" fill="#4a3424" d="M36 32h1v1h-1zM28 33h1v1h-1zM28 36h1v1h-1zM35 33h1v1h-1zM30 34h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1z"/>
+    <path data-tone="base" fill="#5f432f" d="M35 32h1v1h-1zM27 34h3v1h-3zM28 35h1v1h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_boot" data-part="boot">
+    <path data-tone="base" fill="#312819" d="M35 50h1v8h-1zM28 51h1v3h-1zM27 54h1v5h-1zM36 58h1v1h-1zM32 59h2v1h-2zM38 59h1v1h-1zM34 60h2v1h-2zM39 60h1v1h-1zM36 61h4v1h-4z"/>
+    <path data-tone="base" fill="#3c2e25" d="M32 50h3v8h-3zM24 51h4v3h-4zM24 54h3v6h-3zM32 58h4v1h-4zM34 59h4v1h-4zM25 60h2v1h-2zM36 60h3v1h-3zM25 61h3v1h-3z"/>
+    <path data-tone="base" fill="#452b1d" d="M27 59h1v2h-1zM24 60h1v1h-1zM28 61h1v1h-1zM25 62h4v1h-4z"/>
+  </g>
+  <g id="body-aldric-thorn_boot-sole" data-part="boot sole">
+    <path data-tone="base" fill="#261f13" d="M24 61h1v1h-1z"/>
+    <path data-tone="base" fill="#3c2e25" d="M32 60h2v1h-2z"/>
+  </g>
+  <g id="body-aldric-thorn_breastplate" data-part="breastplate">
+    <path data-tone="base" fill="#4a4a50" d="M24 23h1v1h-1zM28 23h1v1h-1zM28 29h1v1h-1zM36 23h1v7h-1zM25 24h3v1h-3zM27 28h1v1h-1zM29 30h8v1h-8z"/>
+    <path data-tone="base" fill="#6b6b70" d="M25 23h3v1h-3zM30 24h6v2h-6zM29 26h7v2h-7zM29 29h7v1h-7zM28 28h8v1h-8z"/>
+    <path data-tone="base" fill="#8f8f92" d="M31 23h5v1h-5z"/>
+  </g>
+  <g id="body-aldric-thorn_face" data-part="face">
+    <path data-tone="base" fill="#39393e" d="M37 8h1v1h-1z"/>
+    <path data-tone="base" fill="#b58a6d" d="M33 5h1v1h-1zM33 12h1v1h-1zM38 5h1v1h-1zM39 6h1v1h-1zM39 9h1v2h-1zM36 7h1v1h-1zM38 7h2v1h-2zM35 8h1v1h-1zM30 10h1v2h-1zM30 13h1v1h-1zM40 11h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM37 12h4v1h-4zM34 13h3v1h-3z"/>
+    <path data-tone="base" fill="#bf977c" d="M37 15h2v1h-2z"/>
+    <path data-tone="base" fill="#e9b28c" d="M34 5h4v1h-4zM34 6h5v1h-5zM34 7h2v1h-2zM37 7h1v1h-1zM34 8h1v1h-1zM33 9h3v1h-3zM29 10h1v2h-1zM33 10h5v1h-5zM33 11h6v1h-6zM30 12h1v1h-1zM34 12h3v1h-3z"/>
+  </g>
+  <g id="body-aldric-thorn_forearm-bracer" data-part="forearm bracer">
+    <path data-tone="base" fill="#312819" d="M26 31h1v5h-1zM23 33h1v1h-1zM24 36h3v1h-3z"/>
+    <path data-tone="base" fill="#3c2e25" d="M24 31h2v1h-2zM24 33h2v3h-2zM23 32h3v1h-3z"/>
+  </g>
+  <g id="body-aldric-thorn_hair" data-part="hair">
+    <path data-tone="base" fill="#232223" d="M37 1h1v1h-1zM39 2h1v2h-1zM33 4h7v1h-7zM32 5h1v1h-1zM32 9h1v1h-1zM33 6h1v3h-1zM29 9h2v1h-2zM28 10h1v3h-1zM31 10h2v1h-2zM26 11h1v1h-1zM27 13h2v1h-2z"/>
+    <path data-tone="base" fill="#2e2c2e" d="M30 1h7v1h-7zM28 2h11v1h-11zM27 3h12v1h-12zM26 4h7v1h-7zM26 6h7v3h-7zM26 5h6v1h-6zM26 9h3v1h-3zM31 9h1v1h-1zM26 10h2v1h-2zM27 11h1v2h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_hand" data-part="hand">
+    <path data-tone="base" fill="#452b1d" d="M24 39h1v1h-1z"/>
+    <path data-tone="base" fill="#593826" d="M24 38h1v1h-1z"/>
+    <path data-tone="base" fill="#b58a6d" d="M27 36h1v2h-1zM39 36h1v1h-1zM39 38h1v1h-1zM40 37h1v1h-1zM25 38h1v1h-1zM28 38h1v1h-1zM26 39h2v1h-2zM38 39h2v1h-2z"/>
+    <path data-tone="base" fill="#e9b28c" d="M38 36h1v1h-1zM38 38h1v1h-1zM25 37h2v1h-2zM38 37h2v1h-2zM26 38h2v1h-2z"/>
+  </g>
+  <g id="body-aldric-thorn_leather-strap" data-part="leather strap">
+    <path data-tone="base" fill="#452b1d" d="M27 29h1v5h-1zM37 36h1v3h-1z"/>
+    <path data-tone="base" fill="#4a3424" d="M39 31h1v3h-1zM40 34h1v1h-1zM38 35h3v1h-3z"/>
+    <path data-tone="base" fill="#553625" d="M36 34h1v1h-1z"/>
+    <path data-tone="base" fill="#5f432f" d="M37 32h2v2h-2zM38 34h2v1h-2z"/>
+    <path data-tone="base" fill="#6e4630" d="M36 33h1v1h-1zM37 34h1v2h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_neck" data-part="neck">
+    <path data-tone="base" fill="#b58a6d" d="M31 16h1v1h-1zM32 17h1v1h-1zM33 18h1v1h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_nose" data-part="nose">
+    <path data-tone="base" fill="#e9b28c" d="M40 10h1v1h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_sleeve" data-part="sleeve">
+    <path data-tone="base" fill="#261f13" d="M29 23h1v2h-1z"/>
+    <path data-tone="base" fill="#312819" d="M28 24h1v2h-1z"/>
+    <path data-tone="base" fill="#4e3c30" d="M38 23h1v4h-1zM24 24h1v1h-1zM26 25h1v1h-1zM26 27h1v3h-1zM29 25h1v1h-1zM27 26h2v1h-2zM28 27h1v1h-1zM39 27h1v4h-1zM22 29h1v1h-1zM23 30h4v1h-4zM37 31h2v1h-2z"/>
+    <path data-tone="base" fill="#5f432f" d="M37 23h1v4h-1zM23 24h1v1h-1zM23 25h3v1h-3zM23 29h3v1h-3zM22 26h5v1h-5zM22 27h4v2h-4zM37 27h2v4h-2z"/>
+  </g>
+  <g id="body-aldric-thorn_trouser" data-part="trouser">
+    <path data-tone="base" fill="#4e3c30" d="M35 34h1v1h-1zM36 35h1v5h-1zM36 47h1v2h-1zM28 37h1v1h-1zM37 40h1v7h-1zM31 44h1v1h-1zM30 45h1v2h-1zM29 47h1v3h-1zM32 49h5v1h-5zM25 50h5v1h-5z"/>
+    <path data-tone="base" fill="#5f432f" d="M31 34h4v1h-4zM30 35h6v1h-6zM29 36h7v3h-7zM28 39h8v1h-8zM26 40h11v4h-11zM26 44h5v1h-5zM32 44h5v3h-5zM26 45h4v2h-4zM25 47h4v3h-4zM32 47h4v2h-4z"/>
+  </g>
+  <g id="body-aldric-thorn_wolf-fur-collar" data-part="wolf fur collar">
+    <path data-tone="base" fill="#222020" d="M24 17h1v1h-1zM23 18h1v1h-1zM23 20h1v1h-1zM22 19h1v1h-1z"/>
+    <path data-tone="base" fill="#7e7e7f" d="M29 15h1v1h-1zM30 16h1v1h-1zM31 17h1v1h-1zM32 18h1v1h-1zM25 19h4v1h-4zM37 19h1v1h-1zM37 21h1v1h-1zM28 20h2v1h-2zM34 20h1v1h-1zM38 20h1v1h-1zM29 21h2v1h-2zM34 21h2v1h-2zM29 22h9v1h-9z"/>
+    <path data-tone="base" fill="#a2a2a4" d="M28 15h1v1h-1zM27 16h3v1h-3zM26 17h5v1h-5zM24 18h8v1h-8zM23 19h2v1h-2zM29 19h8v1h-8zM25 20h3v1h-3zM30 20h4v1h-4zM35 20h3v1h-3zM25 21h4v1h-4zM31 21h3v1h-3zM36 21h1v1h-1zM24 22h5v1h-5z"/>
+  </g>
+  <g id="body-aldric-thorn_eye" data-part="eye">
+    <path data-tone="base" fill="#312819" d="M37 9h1v1h-1z"/>
+    <path data-tone="base" fill="#f2efe6" d="M36 9h1v1h-1z"/>
+  </g>
+  <g id="body-aldric-thorn_scar" data-part="scar">
+    <path data-tone="base" fill="#a8714d" d="M38 10h1v1h-1zM39 11h1v1h-1z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 25" width="280" height="100" shape-rendering="crispEdges">
+<g id="ship-ameron-1-masts">
+<path fill="#2e2c2e" d="M14 9h1v1h-1z"/>
+</g>
+<g id="ship-ameron-1-sails">
+<path fill="#222020" d="M6 7h4v1h-4zM5 8h1v5h-1zM13 9h1v1h-1zM15 9h1v1h-1zM13 10h2v2h-2zM16 10h1v1h-1zM17 11h1v2h-1zM14 12h1v5h-1zM18 13h1v2h-1zM20 16h1v1h-1z"/>
+<path fill="#2a2e6a" d="M12 8h1v3h-1zM13 12h1v1h-1z"/>
+<path fill="#353985" d="M6 8h6v3h-6zM6 11h2v1h-2zM6 13h2v1h-2zM9 11h1v1h-1zM9 15h1v1h-1zM11 11h1v1h-1zM11 15h1v1h-1zM6 12h3v1h-3zM12 12h1v1h-1zM12 14h1v1h-1zM7 14h2v1h-2zM7 15h1v1h-1zM7 16h5v1h-5z"/>
+<path fill="#a19f9a" d="M15 10h1v1h-1zM16 11h1v2h-1zM13 13h1v4h-1zM17 13h1v2h-1z"/>
+<path fill="#c9c7c0" d="M15 11h1v2h-1zM15 16h1v1h-1zM15 13h2v2h-2zM15 15h3v1h-3zM12 16h1v1h-1z"/>
+<path fill="#cba94b" d="M8 11h1v1h-1zM8 15h1v1h-1zM10 11h1v1h-1zM10 15h1v1h-1zM12 11h1v1h-1zM12 15h1v1h-1zM9 12h3v1h-3zM9 14h3v1h-3zM8 13h2v1h-2zM11 13h2v1h-2z"/>
+<path fill="#e5d4a5" d="M10 13h1v1h-1z"/>
+</g>
+<g id="ship-ameron-1-hull">
+<path fill="#222020" d="M2 13h4v1h-4zM1 14h1v2h-1zM6 14h1v3h-1zM19 14h1v1h-1zM19 16h1v2h-1zM18 15h1v1h-1zM18 18h1v2h-1zM20 15h1v1h-1zM2 16h1v5h-1zM16 16h2v1h-2zM6 17h10v1h-10zM17 20h1v2h-1zM3 21h1v2h-1zM16 22h1v1h-1zM4 23h12v1h-12z"/>
+<path fill="#252a63" d="M4 22h12v1h-12z"/>
+<path fill="#353985" d="M2 15h4v1h-4zM4 16h1v1h-1zM3 17h3v2h-3zM18 17h1v1h-1zM16 18h2v1h-2zM3 19h15v1h-15zM3 20h1v1h-1zM16 20h1v1h-1zM4 21h13v1h-13z"/>
+<path fill="#59608a" d="M2 14h4v1h-4zM19 15h1v1h-1zM18 16h1v1h-1zM16 17h2v1h-2zM6 18h10v1h-10z"/>
+<path fill="#cba94b" d="M3 16h1v1h-1zM5 16h1v1h-1zM4 20h12v1h-12z"/>
+</g>
+<g id="ship-ameron-1-banner">
+<path fill="#222020" d="M10 3h3v1h-3zM10 7h3v1h-3zM9 4h1v3h-1zM13 4h3v1h-3zM13 8h3v1h-3zM16 5h1v1h-1zM16 7h1v1h-1zM14 6h2v1h-2z"/>
+<path fill="#252a63" d="M10 6h3v1h-3zM13 7h3v1h-3z"/>
+<path fill="#353985" d="M10 4h3v1h-3zM10 5h1v1h-1zM12 5h4v1h-4zM13 6h1v1h-1z"/>
+<path fill="#cba94b" d="M11 5h1v1h-1z"/>
+</g>
+<g id="ship-ameron-3-masts">
+<path fill="#2e2c2e" d="M60 9h1v1h-1z"/>
+</g>
+<g id="ship-ameron-3-sails">
+<path fill="#222020" d="M52 7h4v1h-4zM51 8h1v5h-1zM59 9h1v1h-1zM61 9h1v1h-1zM59 10h2v2h-2zM62 10h1v1h-1zM63 11h1v2h-1zM60 12h1v5h-1zM64 13h1v2h-1zM66 16h1v1h-1z"/>
+<path fill="#2a2e6a" d="M58 8h1v3h-1zM59 12h1v1h-1z"/>
+<path fill="#353985" d="M52 8h6v3h-6zM52 11h2v1h-2zM52 13h2v1h-2zM55 11h1v1h-1zM55 15h1v1h-1zM57 11h1v1h-1zM57 15h1v1h-1zM52 12h3v1h-3zM58 12h1v1h-1zM58 14h1v1h-1zM53 14h2v1h-2zM53 15h1v1h-1zM53 16h5v1h-5z"/>
+<path fill="#a19f9a" d="M61 10h1v1h-1zM62 11h1v2h-1zM59 13h1v4h-1zM63 13h1v2h-1z"/>
+<path fill="#c9c7c0" d="M61 11h1v2h-1zM61 16h1v1h-1zM61 13h2v2h-2zM61 15h3v1h-3zM58 16h1v1h-1z"/>
+<path fill="#cba94b" d="M54 11h1v1h-1zM54 15h1v1h-1zM56 11h1v1h-1zM56 15h1v1h-1zM58 11h1v1h-1zM58 15h1v1h-1zM55 12h3v1h-3zM55 14h3v1h-3zM54 13h2v1h-2zM57 13h2v1h-2z"/>
+<path fill="#e5d4a5" d="M56 13h1v1h-1z"/>
+</g>
+<g id="ship-ameron-3-hull">
+<path fill="#222020" d="M48 13h4v1h-4zM47 14h1v2h-1zM52 14h1v3h-1zM65 14h1v1h-1zM65 16h1v2h-1zM64 15h1v1h-1zM64 18h1v2h-1zM66 15h1v1h-1zM48 16h1v5h-1zM62 16h2v1h-2zM52 17h10v1h-10zM63 20h1v2h-1zM49 21h1v2h-1zM62 22h1v1h-1zM50 23h12v1h-12z"/>
+<path fill="#252a63" d="M50 22h12v1h-12z"/>
+<path fill="#353985" d="M48 15h4v1h-4zM50 16h1v1h-1zM49 17h3v2h-3zM64 17h1v1h-1zM62 18h2v1h-2zM49 19h15v1h-15zM49 20h1v1h-1zM62 20h1v1h-1zM50 21h13v1h-13z"/>
+<path fill="#59608a" d="M48 14h4v1h-4zM65 15h1v1h-1zM64 16h1v1h-1zM62 17h2v1h-2zM52 18h10v1h-10z"/>
+<path fill="#cba94b" d="M49 16h1v1h-1zM51 16h1v1h-1zM50 20h12v1h-12z"/>
+</g>
+<g id="ship-ameron-3-banner">
+<path fill="#222020" d="M56 3h3v1h-3zM56 7h3v1h-3zM55 4h1v3h-1zM59 4h3v1h-3zM59 8h3v1h-3zM62 5h1v1h-1zM62 7h1v1h-1zM60 6h2v1h-2z"/>
+<path fill="#252a63" d="M56 6h3v1h-3zM59 7h3v1h-3z"/>
+<path fill="#353985" d="M56 4h3v1h-3zM56 5h1v1h-1zM58 5h4v1h-4zM59 6h1v1h-1z"/>
+<path fill="#cba94b" d="M57 5h1v1h-1z"/>
+</g>
+<g id="ship-ameron-2-masts">
+<path fill="#2e2c2e" d="M38 7h1v2h-1z"/>
+</g>
+<g id="ship-ameron-2-sails">
+<path fill="#222020" d="M29 5h4v1h-4zM28 6h1v6h-1zM36 7h1v4h-1zM39 8h1v1h-1zM38 9h1v2h-1zM38 12h1v6h-1zM40 9h1v2h-1zM36 11h3v1h-3zM41 11h1v1h-1zM27 12h1v2h-1zM42 12h1v2h-1zM43 14h1v1h-1zM45 17h1v1h-1z"/>
+<path fill="#2a2e6a" d="M35 6h1v4h-1zM35 11h1v1h-1z"/>
+<path fill="#353985" d="M29 6h6v4h-6zM29 10h2v1h-2zM32 10h1v1h-1zM32 14h1v1h-1zM34 10h1v1h-1zM34 14h1v1h-1zM29 11h3v1h-3zM28 12h3v1h-3zM28 14h3v1h-3zM36 12h1v1h-1zM36 14h1v1h-1zM28 13h4v1h-4zM35 13h2v1h-2zM29 15h8v1h-8zM29 16h7v2h-7z"/>
+<path fill="#a19f9a" d="M39 9h1v2h-1zM40 11h1v1h-1zM37 12h1v6h-1zM41 12h1v2h-1zM42 14h1v1h-1zM43 15h1v1h-1z"/>
+<path fill="#c9c7c0" d="M39 11h1v1h-1zM39 12h2v2h-2zM39 17h2v1h-2zM39 14h3v1h-3zM39 16h3v1h-3zM39 15h4v1h-4zM36 16h1v2h-1z"/>
+<path fill="#cba94b" d="M31 10h1v1h-1zM31 14h1v1h-1zM33 10h1v1h-1zM33 14h1v1h-1zM35 10h1v1h-1zM35 14h1v1h-1zM32 11h3v1h-3zM32 13h3v1h-3zM31 12h2v1h-2zM34 12h2v1h-2z"/>
+<path fill="#e5d4a5" d="M33 12h1v1h-1z"/>
+</g>
+<g id="ship-ameron-2-hull">
+<path fill="#222020" d="M24 14h4v1h-4zM23 15h1v2h-1zM28 15h1v3h-1zM44 15h1v1h-1zM44 17h1v2h-1zM42 16h2v1h-2zM45 16h1v1h-1zM24 17h1v5h-1zM41 17h1v1h-1zM41 23h1v1h-1zM28 18h13v1h-13zM43 19h1v2h-1zM42 21h1v2h-1zM25 22h1v2h-1zM29 24h3v1h-3zM35 24h3v1h-3z"/>
+<path fill="#252a63" d="M26 23h15v1h-15z"/>
+<path fill="#353985" d="M24 16h4v1h-4zM26 17h1v1h-1zM25 18h3v2h-3zM42 18h2v1h-2zM41 19h2v1h-2zM25 20h18v1h-18zM25 21h1v1h-1zM41 21h1v1h-1zM26 22h16v1h-16z"/>
+<path fill="#59608a" d="M24 15h4v1h-4zM44 16h1v1h-1zM42 17h2v1h-2zM41 18h1v1h-1zM28 19h13v1h-13z"/>
+<path fill="#cba94b" d="M25 17h1v1h-1zM27 17h1v1h-1zM26 21h15v1h-15z"/>
+</g>
+<g id="ship-ameron-2-banner">
+<path fill="#222020" d="M33 1h3v1h-3zM33 5h3v1h-3zM32 2h1v3h-1zM36 2h3v1h-3zM36 6h3v1h-3zM39 3h1v1h-1zM39 5h1v1h-1zM37 4h2v1h-2z"/>
+<path fill="#252a63" d="M33 4h3v1h-3zM36 5h3v1h-3z"/>
+<path fill="#353985" d="M33 2h3v1h-3zM33 3h1v1h-1zM35 3h4v1h-4zM36 4h1v1h-1z"/>
+<path fill="#cba94b" d="M34 3h1v1h-1z"/>
+</g>
+<g id="wake">
+<path fill="#4f9bb0" d="M4 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM22 24h1v1h-1zM28 24h1v1h-1zM34 24h1v1h-1zM40 24h1v1h-1zM46 24h1v1h-1zM52 24h1v1h-1zM58 24h1v1h-1zM64 24h1v1h-1z"/>
+<path fill="#9fd1e0" d="M2 24h2v1h-2zM8 24h2v1h-2zM14 24h2v1h-2zM20 24h2v1h-2zM26 24h2v1h-2zM32 24h2v1h-2zM38 24h2v1h-2zM44 24h2v1h-2zM50 24h2v1h-2zM56 24h2v1h-2zM62 24h2v1h-2zM68 24h2v1h-2z"/>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 16" width="48" height="64" shape-rendering="crispEdges">
+<g id="mast">
+<path fill="#4e3c30" d="M6 1h1v1h-1zM6 12h1v3h-1z"/>
+<path fill="#8c6a45" d="M5 1h1v1h-1zM5 13h1v2h-1z"/>
+</g>
+<g id="outline">
+<path fill="#222020" d="M1 3h1v9h-1zM4 3h1v7h-1zM7 3h1v7h-1zM10 3h1v7h-1zM3 10h2v2h-2zM6 10h2v2h-2zM9 10h1v2h-1zM2 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1z"/>
+</g>
+<g id="cloth-hartmark">
+<path fill="#6c2d22" d="M3 4h1v3h-1zM3 8h1v2h-1z"/>
+<path fill="#8a3a2c" d="M2 4h1v2h-1zM2 7h1v1h-1zM2 9h1v3h-1z"/>
+<path fill="#d9b44a" d="M2 3h2v1h-2zM2 6h1v1h-1zM2 8h1v1h-1zM3 7h1v1h-1z"/>
+</g>
+<g id="cloth-franiona">
+<path fill="#5f7a45" d="M5 3h2v1h-2zM5 6h1v1h-1zM5 8h1v1h-1zM6 7h1v1h-1z"/>
+<path fill="#a98c3a" d="M6 4h1v3h-1zM6 8h1v2h-1z"/>
+<path fill="#d9b44a" d="M5 4h1v2h-1zM5 7h1v1h-1zM5 9h1v3h-1z"/>
+</g>
+<g id="cloth-lowmere">
+<path fill="#465770" d="M9 4h1v3h-1zM9 8h1v2h-1z"/>
+<path fill="#5a6f8f" d="M8 4h1v2h-1zM8 7h1v1h-1zM8 9h1v3h-1z"/>
+<path fill="#efe4c6" d="M8 3h2v1h-2zM8 6h1v1h-1zM8 8h1v1h-1zM9 7h1v1h-1z"/>
+</g>
+<g id="crossbar">
+<path fill="#4e3c30" d="M2 2h9v1h-9z"/>
+<path fill="#8c6a45" d="M1 2h1v1h-1z"/>
+</g>
+<g id="finial">
+<path fill="#d9b44a" d="M0 2h1v1h-1zM11 2h1v1h-1z"/>
+<path fill="#e6a93a" d="M6 0h1v1h-1z"/>
+<path fill="#f5d26b" d="M5 0h1v1h-1z"/>
+</g>
+<g id="base">
+<path fill="#4a4a50" d="M6 15h2v1h-2z"/>
+<path fill="#6b6b70" d="M4 15h2v1h-2z"/>
+</g>
+</svg>

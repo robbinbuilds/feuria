@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-petra-lind">
+  <g id="body-petra-lind_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M28 0h5v1h-5zM26 1h2v1h-2zM33 1h4v1h-4zM25 2h1v1h-1zM25 8h1v1h-1zM37 2h1v1h-1zM37 15h1v3h-1zM37 29h1v1h-1zM37 35h1v1h-1zM37 59h1v1h-1zM24 3h1v1h-1zM24 20h1v2h-1zM24 33h1v4h-1zM24 49h1v3h-1zM24 59h1v1h-1zM38 3h1v2h-1zM38 7h1v4h-1zM38 12h1v3h-1zM38 60h1v1h-1zM23 4h1v2h-1zM23 8h1v1h-1zM23 15h1v1h-1zM23 22h1v3h-1zM23 32h1v1h-1zM23 40h1v9h-1zM23 52h1v7h-1zM23 60h1v2h-1zM34 4h1v1h-1zM34 20h1v1h-1zM34 50h1v3h-1zM36 5h1v1h-1zM36 24h1v5h-1zM36 36h1v2h-1zM36 39h1v10h-1zM39 5h1v2h-1zM39 11h1v1h-1zM22 6h1v2h-1zM22 10h1v5h-1zM22 25h1v7h-1zM32 6h1v1h-1zM32 22h1v1h-1zM24 7h3v1h-3zM24 62h3v1h-3zM23 9h2v1h-2zM29 9h1v1h-1zM29 16h1v1h-1zM29 50h1v7h-1zM29 58h1v1h-1zM28 14h1v2h-1zM28 17h1v1h-1zM24 16h4v1h-4zM31 17h1v1h-1zM31 62h1v1h-1zM27 18h1v1h-1zM32 18h5v1h-5zM25 19h2v1h-2zM33 19h1v1h-1zM33 42h1v3h-1zM33 60h1v1h-1zM35 21h1v3h-1zM35 38h1v1h-1zM35 53h1v5h-1zM39 29h2v1h-2zM37 30h2v3h-2zM41 30h1v2h-1zM42 32h1v3h-1zM35 33h2v1h-2zM35 58h2v1h-2zM37 34h3v1h-3zM40 35h2v1h-2zM22 37h2v1h-2zM21 38h1v1h-1zM22 39h3v1h-3zM34 49h2v1h-2zM29 57h2v1h-2zM29 59h2v1h-2zM30 60h1v1h-1zM31 61h2v1h-2zM34 61h4v1h-4zM27 63h4v1h-4z"/>
+  </g>
+  <g id="body-petra-lind_boot" data-part="boot">
+    <path data-tone="base" fill="#5f432f" d="M33 58h1v1h-1zM31 59h2v1h-2zM34 59h2v1h-2zM24 60h5v1h-5zM27 61h3v1h-3z"/>
+    <path data-tone="shadow" fill="#4a3424" d="M30 58h2v1h-2zM34 58h1v1h-1zM28 59h1v1h-1zM33 59h1v1h-1zM36 59h1v1h-1zM29 60h1v1h-1zM34 60h4v1h-4zM26 61h1v1h-1zM30 61h1v1h-1zM28 62h2v1h-2z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M31 60h2v1h-2zM24 61h2v1h-2zM27 62h1v1h-1zM30 62h1v1h-1z"/>
+  </g>
+  <g id="body-petra-lind_coat" data-part="coat"><path data-tone="fix" fill="#6d5235" d="M34 34h1v2h-1z"/><path data-tone="fix" fill="#8c6a45" d="M32 35h2v1h-2z"/>
+    <path data-tone="base" fill="#4a4a50" d="M33 45h1v3h-1z"/>
+    <path data-tone="base" fill="#8c6a45" d="M27 19h1v1h-1zM25 20h3v1h-3zM25 21h5v1h-5zM25 33h5v1h-5zM24 22h7v1h-7zM24 23h9v2h-9zM24 31h9v1h-9zM24 41h9v1h-9zM24 45h9v3h-9zM23 25h10v6h-10zM35 29h1v3h-1zM25 32h8v1h-8zM31 33h2v1h-2zM25 34h4v1h-4zM32 34h1v1h-1zM25 35h2v1h-2zM32 36h2v1h-2zM28 37h6v1h-6zM25 38h9v1h-9zM25 39h10v1h-10zM24 40h11v1h-11zM34 41h1v7h-1zM24 42h8v3h-8zM28 48h5v1h-5z"/>
+    <path data-tone="base" fill="#a5835a" d="M30 33h1v1h-1z"/>
+    <path data-tone="base" fill="#a8714d" d="M32 20h1v1h-1zM33 21h1v3h-1zM33 25h1v1h-1zM33 33h1v2h-1zM33 26h2v7h-2z"/>
+    
+    <path data-tone="shadow" fill="#39393e" d="M33 48h1v1h-1z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M28 19h1v2h-1zM30 21h1v1h-1zM31 22h1v1h-1zM31 34h1v1h-1zM35 26h1v3h-1zM35 39h1v9h-1zM36 29h1v3h-1zM23 31h1v1h-1zM24 32h1v1h-1zM35 32h2v1h-2zM29 34h1v1h-1zM27 35h2v1h-2zM25 36h2v1h-2zM34 36h1v3h-1zM33 41h1v1h-1zM32 42h1v3h-1zM24 48h4v1h-4zM34 48h2v1h-2zM28 49h5v1h-5z"/>
+    <path data-tone="shadow" fill="#806646" d="M30 34h1v1h-1z"/>
+    <path data-tone="shadow" fill="#83583c" d="M32 19h1v1h-1zM32 21h1v1h-1zM33 20h1v1h-1zM33 24h1v1h-1zM34 21h1v3h-1zM34 25h1v1h-1zM34 33h1v1h-1z"/>
+    
+  </g>
+  <g id="body-petra-lind_coat-button" data-part="coat button">
+    <path data-tone="shadow" fill="#806646" d="M35 36h1v2h-1z"/>
+  </g>
+  <g id="body-petra-lind_coat-chest-pocket" data-part="coat chest pocket">
+    <path data-tone="shadow" fill="#806646" d="M34 24h2v1h-2zM35 25h1v1h-1z"/>
+  </g>
+  <g id="body-petra-lind_coat-collar" data-part="coat collar">
+    <path data-tone="shadow" fill="#6d5235" d="M28 18h2v1h-2zM29 19h1v1h-1zM29 20h2v1h-2z"/>
+  </g>
+  <g id="body-petra-lind_eye" data-part="eye">
+    <path data-tone="pupil" fill="#222020" d="M35 10h1v1h-1z"/>
+    <path data-tone="white" fill="#f2efe6" d="M34 10h1v1h-1z"/>
+  </g>
+  <g id="body-petra-lind_face" data-part="face">
+    <path data-tone="base" fill="#f5c29f" d="M33 5h2v1h-2zM33 6h3v1h-3zM32 7h4v1h-4zM32 16h4v1h-4zM31 8h6v1h-6zM30 9h7v1h-7zM26 10h1v1h-1zM29 10h5v1h-5zM36 10h1v1h-1zM26 11h11v1h-11zM27 12h10v1h-10zM29 13h8v2h-8zM30 15h6v1h-6z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M35 5h1v1h-1zM36 6h1v2h-1zM36 15h1v2h-1zM37 8h1v7h-1zM27 10h1v1h-1zM26 12h1v1h-1zM27 13h2v1h-2zM29 15h1v1h-1zM30 16h2v1h-2zM32 17h5v1h-5z"/>
+  </g>
+  <g id="body-petra-lind_hair" data-part="hair">
+    <path data-tone="base" fill="#c9c7c0" d="M28 1h4v1h-4zM26 2h10v1h-10zM25 3h9v1h-9zM35 3h2v1h-2zM24 4h9v1h-9zM24 5h8v1h-8zM37 5h1v2h-1zM23 6h1v1h-1zM27 6h4v2h-4zM26 8h3v1h-3zM25 9h1v1h-1zM23 10h2v3h-2zM23 13h3v1h-3zM24 14h3v1h-3z"/>
+    <path data-tone="shadow" fill="#7e7e7f" d="M28 10h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9c9b95" d="M32 1h1v1h-1zM32 5h1v1h-1zM36 2h1v1h-1zM34 3h1v1h-1zM37 3h1v1h-1zM37 7h1v1h-1zM33 4h1v1h-1zM35 4h3v1h-3zM38 5h1v2h-1zM24 6h3v1h-3zM31 6h1v2h-1zM23 7h1v1h-1zM23 14h1v1h-1zM29 8h2v1h-2zM26 9h3v1h-3zM25 10h1v3h-1zM26 13h1v1h-1zM27 14h1v1h-1zM24 15h4v1h-4z"/>
+  </g>
+  <g id="body-petra-lind_hand" data-part="hand">
+    <path data-tone="base" fill="#f5c29f" d="M35 34h1v1h-1zM29 35h2v1h-2z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M36 34h1v1h-1zM31 35h1v1h-1zM35 35h2v1h-2zM29 36h3v1h-3z"/>
+  </g>
+  <g id="body-petra-lind_mallet-handle" data-part="mallet handle">
+    <path data-tone="base" fill="#e8a16a" d="M27 36h1v1h-1zM24 37h1v1h-1z"/>
+    <path data-tone="shadow" fill="#b47d52" d="M37 33h2v1h-2zM28 36h1v1h-1zM25 37h3v1h-3zM22 38h3v1h-3z"/>
+  </g>
+  <g id="body-petra-lind_neck" data-part="neck">
+    <path data-tone="base" fill="#f5c29f" d="M30 18h1v1h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M29 17h2v1h-2zM31 18h1v1h-1zM31 20h1v1h-1zM30 19h2v1h-2z"/>
+  </g>
+  <g id="body-petra-lind_nose" data-part="nose">
+    <path data-tone="base" fill="#f5c29f" d="M38 11h1v1h-1z"/>
+  </g>
+  <g id="body-petra-lind_shirt" data-part="shirt">
+    <path data-tone="shadow" fill="#806646" d="M31 21h1v1h-1z"/>
+  </g>
+  <g id="body-petra-lind_trousers" data-part="trousers">
+    <path data-tone="base" fill="#4a4a50" d="M25 49h2v1h-2zM25 50h3v2h-3zM25 58h3v1h-3zM30 50h3v3h-3zM24 52h4v6h-4zM30 53h4v3h-4zM31 56h3v1h-3zM32 57h1v1h-1z"/>
+    <path data-tone="shadow" fill="#39393e" d="M27 49h1v1h-1zM33 49h1v4h-1zM28 50h1v9h-1zM34 53h1v4h-1zM30 56h1v1h-1zM31 57h1v1h-1zM33 57h2v1h-2zM24 58h1v1h-1zM32 58h1v1h-1zM25 59h3v1h-3z"/>
+  </g>
+  <g id="body-petra-lind_wooden-mallet-head" data-part="wooden mallet head">
+    <path data-tone="base" fill="#a5835a" d="M39 30h1v2h-1zM39 32h2v1h-2zM40 33h1v1h-1z"/>
+    <path data-tone="shadow" fill="#806646" d="M40 30h1v2h-1zM41 32h1v2h-1zM39 33h1v1h-1zM40 34h2v1h-2z"/>
+  </g>
+<g id="pencil"><path data-tone="#2e2c2e" fill="#2e2c2e" d="M24 9h4v1h-4z"/><path data-tone="#c99470" fill="#c99470" d="M23 9h1v1h-1z"/></g><g id="ambio-spark"><path data-tone="#222020" fill="#222020" d="M28 21h1v1h-1zM29 22h1v3h-1zM26 23h1v2h-1zM27 25h2v1h-2z"/><path data-tone="#ff9a2e" fill="#ff9a2e" d="M27 23h2v2h-2z"/><path data-tone="#ffd76a" fill="#ffd76a" d="M28 22h1v1h-1z"/></g></g>
+</svg>

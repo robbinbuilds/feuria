@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">
+<g id="outline">
+<path fill="#222020" d="M7 0h2v1h-2zM7 15h2v1h-2zM6 1h1v4h-1zM6 11h1v4h-1zM9 1h1v4h-1zM9 11h1v4h-1zM4 5h2v1h-2zM4 10h2v1h-2zM10 5h2v1h-2zM10 10h2v1h-2zM1 6h3v1h-3zM1 9h3v1h-3zM12 6h3v1h-3zM12 9h3v1h-3zM0 7h1v2h-1zM15 7h1v2h-1z"/>
+</g>
+<g id="spark">
+<path fill="#4aa0e0" d="M8 1h1v4h-1zM8 11h1v4h-1zM9 5h1v1h-1zM9 10h1v1h-1zM11 6h1v1h-1zM1 8h4v1h-4zM11 8h4v1h-4zM5 9h1v1h-1zM10 9h2v1h-2z"/>
+<path fill="#7fc8f0" d="M7 1h1v4h-1zM7 11h1v4h-1zM6 5h1v1h-1zM6 10h1v1h-1zM4 6h2v1h-2zM10 6h1v1h-1zM1 7h4v1h-4zM11 7h4v1h-4zM4 9h1v1h-1z"/>
+</g>
+<g id="spark-core">
+<path fill="#bfe8ff" d="M7 5h2v1h-2zM7 10h2v1h-2zM6 6h4v1h-4zM6 9h4v1h-4zM5 7h6v2h-6z"/>
+</g>
+</svg>

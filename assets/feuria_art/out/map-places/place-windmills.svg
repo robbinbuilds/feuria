@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16" width="88" height="64" shape-rendering="crispEdges">
+<g id="ground">
+<path fill="#b8b675" d="M10 11h1v1h-1zM1 12h2v1h-2zM1 14h2v1h-2zM10 12h3v1h-3zM18 12h3v1h-3zM0 13h3v1h-3zM10 13h12v1h-12zM10 14h11v1h-11zM9 15h9v1h-9z"/>
+</g>
+<g id="windmill-back">
+<path fill="#222020" d="M14 2h3v1h-3zM13 3h1v1h-1zM13 7h1v2h-1zM17 3h1v1h-1zM17 8h1v1h-1zM12 4h1v2h-1zM12 9h1v3h-1zM18 4h1v2h-1zM18 9h1v3h-1zM13 12h5v1h-5z"/>
+<path fill="#312819" d="M15 10h1v2h-1z"/>
+<path fill="#b2943d" d="M16 4h2v1h-2zM17 5h1v1h-1z"/>
+<path fill="#b8aa8a" d="M16 6h1v3h-1zM16 9h2v3h-2z"/>
+<path fill="#d9b44a" d="M13 4h2v1h-2zM13 5h1v1h-1zM15 5h1v1h-1z"/>
+<path fill="#e0cfa8" d="M14 6h2v3h-2zM13 9h3v1h-3zM13 10h2v2h-2z"/>
+<path fill="#e1c36e" d="M15 3h1v1h-1z"/>
+</g>
+<g id="sails-back">
+<path fill="#4e3c30" d="M15 4h1v1h-1z"/>
+<path fill="#7c4d2b" d="M19 0h1v1h-1zM19 8h1v1h-1zM12 1h1v1h-1zM12 7h1v1h-1zM18 1h1v1h-1zM18 7h1v1h-1zM13 2h1v1h-1zM13 6h1v1h-1zM17 2h1v1h-1zM17 6h1v1h-1zM14 3h1v1h-1zM14 5h1v1h-1zM16 3h1v1h-1zM16 5h1v1h-1zM11 8h1v1h-1z"/>
+<path fill="#efe4c6" d="M20 0h1v1h-1zM13 1h1v1h-1zM19 1h1v1h-1zM19 9h1v1h-1zM18 2h1v1h-1zM18 8h1v1h-1zM12 6h1v1h-1zM11 7h1v1h-1zM17 7h1v1h-1zM10 8h1v1h-1z"/>
+</g>
+<g id="windmill-front">
+<path fill="#222020" d="M5 3h3v1h-3zM4 4h1v1h-1zM4 8h1v3h-1zM8 4h1v1h-1zM8 9h1v2h-1zM3 5h1v2h-1zM3 11h1v4h-1zM9 5h1v2h-1zM9 11h1v4h-1zM4 15h5v1h-5z"/>
+<path fill="#312819" d="M6 13h1v2h-1z"/>
+<path fill="#b2943d" d="M7 5h2v1h-2zM8 6h1v1h-1z"/>
+<path fill="#b8aa8a" d="M7 7h1v4h-1zM7 11h2v4h-2z"/>
+<path fill="#d9b44a" d="M4 5h2v1h-2zM4 6h1v1h-1zM6 6h1v1h-1z"/>
+<path fill="#e0cfa8" d="M5 7h2v2h-2zM5 10h2v1h-2zM5 9h1v1h-1zM4 11h3v2h-3zM4 13h2v2h-2z"/>
+<path fill="#e1c36e" d="M6 4h1v1h-1z"/>
+</g>
+<g id="sails-front">
+<path fill="#4e3c30" d="M6 5h1v1h-1z"/>
+<path fill="#7c4d2b" d="M1 0h1v1h-1zM1 10h1v1h-1zM11 0h1v1h-1zM11 10h1v1h-1zM2 1h1v1h-1zM2 9h1v1h-1zM10 1h1v1h-1zM10 9h1v1h-1zM3 2h1v1h-1zM3 8h1v1h-1zM9 2h1v1h-1zM9 8h1v1h-1zM4 3h1v1h-1zM4 7h1v1h-1zM8 3h1v1h-1zM8 7h1v1h-1zM5 4h1v1h-1zM5 6h1v1h-1zM7 4h1v1h-1zM7 6h1v1h-1z"/>
+<path fill="#efe4c6" d="M2 0h1v1h-1zM2 8h1v1h-1zM12 0h1v1h-1zM3 1h1v1h-1zM3 7h1v1h-1zM11 1h1v1h-1zM11 11h1v1h-1zM4 2h1v1h-1zM10 2h1v1h-1zM10 10h1v1h-1zM9 3h1v1h-1zM9 9h1v1h-1zM8 8h1v1h-1zM1 9h1v1h-1zM0 10h1v1h-1z"/>
+</g>
+<g id="orb-windows">
+<path fill="#f5d26b" d="M6 9h1v1h-1z"/>
+</g>
+</svg>

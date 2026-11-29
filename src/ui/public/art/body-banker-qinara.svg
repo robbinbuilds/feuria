@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-banker-qinara">
+  <g id="body-banker-qinara_outline" data-part="outline">
+    <path data-tone="base" fill="#222020" d="M33 0h2v1h-2zM35 1h2v1h-2zM35 21h2v1h-2zM35 51h2v1h-2zM37 2h1v1h-1zM37 4h1v1h-1zM37 6h1v1h-1zM37 13h1v1h-1zM37 16h1v1h-1zM37 22h1v1h-1zM37 62h1v1h-1zM28 3h1v1h-1zM28 5h1v1h-1zM28 18h1v1h-1zM27 4h1v1h-1zM27 13h1v1h-1zM27 15h1v3h-1zM27 22h1v1h-1zM27 34h1v1h-1zM36 5h1v1h-1zM36 12h1v1h-1zM36 17h1v2h-1zM38 7h1v2h-1zM38 15h1v1h-1zM38 23h1v1h-1zM38 63h1v1h-1zM30 8h1v1h-1zM30 20h1v1h-1zM33 8h1v1h-1zM39 9h1v6h-1zM39 24h1v2h-1zM39 49h1v10h-1zM39 62h1v1h-1zM25 10h1v2h-1zM25 24h1v2h-1zM35 10h1v1h-1zM35 19h1v1h-1zM35 50h1v1h-1zM26 12h1v1h-1zM26 14h1v1h-1zM26 23h1v1h-1zM29 19h1v1h-1zM34 20h1v1h-1zM28 21h2v1h-2zM24 26h1v2h-1zM24 49h1v1h-1zM24 51h1v6h-1zM40 26h1v3h-1zM40 38h1v1h-1zM40 46h1v3h-1zM40 59h1v3h-1zM23 28h1v2h-1zM23 31h1v1h-1zM23 47h1v2h-1zM23 57h1v5h-1zM41 29h1v9h-1zM41 39h1v7h-1zM22 30h1v1h-1zM22 32h1v15h-1zM25 50h2v1h-2zM24 62h3v1h-3zM27 63h10v1h-10z"/>
+  </g>
+  <g id="body-banker-qinara_black-collar" data-part="black collar">
+    <path data-tone="base" fill="#1a1818" d="M34 21h1v4h-1zM31 25h3v1h-3z"/>
+    <path data-tone="base" fill="#222020" d="M33 22h1v2h-1zM32 24h2v1h-2z"/>
+    <path data-tone="base" fill="#232223" d="M30 21h1v1h-1zM30 25h1v1h-1zM31 22h1v2h-1z"/>
+    <path data-tone="base" fill="#2e2c2e" d="M30 22h1v2h-1zM30 24h2v1h-2z"/>
+  </g>
+  <g id="body-banker-qinara_face" data-part="face">
+    <path data-tone="base" fill="#aea183" d="M38 13h1v1h-1zM37 14h1v2h-1z"/>
+    <path data-tone="base" fill="#bf977c" d="M32 8h1v1h-1zM34 9h1v2h-1zM34 19h1v1h-1zM35 11h1v2h-1zM35 17h1v2h-1zM36 16h1v1h-1zM28 17h1v1h-1zM29 18h1v1h-1zM30 19h1v1h-1zM31 20h3v1h-3z"/>
+    <path data-tone="base" fill="#f5c29f" d="M31 8h1v1h-1zM29 9h5v1h-5zM28 10h6v1h-6zM28 11h3v2h-3zM33 11h2v2h-2zM28 13h7v1h-7zM28 14h9v2h-9zM28 16h4v1h-4zM34 16h2v1h-2zM29 17h6v1h-6zM30 18h5v1h-5zM31 19h3v1h-3z"/>
+  </g>
+  <g id="body-banker-qinara_hair" data-part="hair">
+    <path data-tone="base" fill="#aea183" d="M27 14h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_hair-bun" data-part="hair bun">
+    <path data-tone="base" fill="#1a1818" d="M34 1h1v1h-1zM34 8h1v1h-1zM36 2h1v3h-1zM36 6h1v1h-1zM36 11h1v1h-1zM28 4h1v1h-1zM28 9h1v1h-1zM35 5h1v1h-1zM35 9h1v1h-1zM30 7h4v1h-4zM37 7h1v2h-1zM29 8h1v1h-1zM38 9h1v3h-1zM27 10h1v1h-1zM27 12h1v1h-1zM26 11h2v1h-2zM37 12h2v1h-2z"/>
+    <path data-tone="base" fill="#222020" d="M33 1h1v1h-1zM33 2h3v1h-3zM29 3h1v3h-1zM35 3h1v1h-1zM34 4h2v1h-2zM34 5h1v1h-1zM29 6h7v1h-7zM28 7h2v1h-2zM34 7h3v1h-3zM27 8h2v1h-2zM35 8h2v1h-2zM26 9h2v1h-2zM36 9h2v2h-2zM26 10h1v1h-1zM37 11h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_ivory-hem" data-part="ivory hem">
+    <path data-tone="base" fill="#c4baa4" d="M24 58h1v1h-1zM26 59h1v1h-1zM39 59h1v3h-1zM24 61h3v1h-3zM37 61h1v1h-1zM27 62h10v1h-10zM38 62h1v1h-1z"/>
+    <path data-tone="base" fill="#efe3c8" d="M24 59h2v1h-2zM37 59h2v1h-2zM24 60h15v1h-15zM27 61h10v1h-10zM38 61h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_ivory-sleeve" data-part="ivory sleeve">
+    <path data-tone="base" fill="#c4baa4" d="M38 31h1v2h-1zM38 49h1v1h-1zM25 33h1v15h-1zM25 49h1v1h-1zM39 33h1v2h-1zM39 36h1v3h-1zM39 46h1v3h-1zM40 35h1v1h-1zM40 39h1v7h-1zM23 46h1v1h-1zM24 48h2v1h-2zM37 50h2v1h-2z"/>
+    <path data-tone="base" fill="#efe3c8" d="M24 30h1v2h-1zM24 46h1v2h-1zM37 31h1v2h-1zM37 49h1v1h-1zM23 32h2v14h-2zM37 33h2v2h-2zM37 36h2v3h-2zM37 46h2v3h-2zM37 35h3v1h-3zM37 39h3v7h-3z"/>
+  </g>
+  <g id="body-banker-qinara_neck" data-part="neck">
+    <path data-tone="base" fill="#bf977c" d="M31 21h1v1h-1zM33 21h1v1h-1zM32 22h1v2h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M32 21h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_nose" data-part="nose">
+    <path data-tone="base" fill="#f5c29f" d="M38 14h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_red-robe" data-part="red robe">
+    <path data-tone="base" fill="#9e2a22" d="M34 34h1v15h-1zM34 50h1v2h-1zM33 49h1v1h-1zM38 51h1v7h-1zM24 57h1v1h-1zM25 58h2v1h-2zM37 58h2v1h-2zM27 59h10v1h-10z"/>
+    <path data-tone="base" fill="#d2452f" d="M28 34h6v15h-6zM27 49h6v1h-6zM27 50h7v1h-7zM25 51h9v1h-9zM37 51h1v1h-1zM25 52h13v6h-13zM27 58h10v1h-10z"/>
+  </g>
+  <g id="body-banker-qinara_red-sleeve" data-part="red sleeve">
+    <path data-tone="base" fill="#9e2a22" d="M29 22h1v4h-1zM36 22h1v1h-1zM37 23h1v1h-1zM38 24h1v2h-1zM39 26h1v3h-1zM24 29h1v1h-1zM40 29h1v3h-1zM40 33h1v2h-1zM40 36h1v2h-1zM23 30h1v1h-1zM36 30h3v1h-3zM39 32h2v1h-2z"/>
+    <path data-tone="base" fill="#d2452f" d="M28 22h1v1h-1zM35 22h1v1h-1zM27 23h2v1h-2zM35 23h2v1h-2zM26 24h3v2h-3zM35 24h3v1h-3zM34 25h4v1h-4zM25 26h1v1h-1zM35 26h4v1h-4zM36 27h3v2h-3zM24 28h1v1h-1zM36 29h4v1h-4zM39 30h1v2h-1z"/>
+  </g>
+  <g id="body-banker-qinara_robe-trim" data-part="robe trim">
+    <path data-tone="base" fill="#9e2a22" d="M36 31h1v18h-1zM36 50h1v1h-1zM26 34h1v1h-1zM26 49h1v1h-1zM35 49h2v1h-2z"/>
+    <path data-tone="base" fill="#c4baa4" d="M27 35h1v14h-1zM34 49h1v1h-1z"/>
+    <path data-tone="base" fill="#d2452f" d="M26 35h1v14h-1zM35 48h1v1h-1z"/>
+    <path data-tone="base" fill="#efe3c8" d="M35 33h1v15h-1z"/>
+  </g>
+  <g id="body-banker-qinara_counting-frame" data-part="counting frame">
+    <path data-tone="base" fill="#1d1a1a" d="M27 28h1v1h-1zM27 31h1v1h-1zM29 28h1v1h-1zM29 31h1v1h-1zM31 28h1v1h-1zM31 31h1v1h-1zM33 28h1v1h-1zM33 31h1v1h-1zM28 30h2v1h-2zM31 30h2v1h-2z"/>
+    <path data-tone="base" fill="#222020" d="M26 26h9v1h-9zM26 33h9v1h-9zM25 27h1v3h-1zM25 32h1v1h-1zM35 27h1v3h-1zM35 32h1v1h-1z"/>
+    <path data-tone="base" fill="#9e2a22" d="M26 28h1v1h-1zM26 30h1v2h-1zM34 28h1v1h-1zM34 30h1v2h-1zM26 29h9v1h-9zM26 32h9v1h-9z"/>
+    <path data-tone="base" fill="#d2452f" d="M26 27h9v1h-9z"/>
+    <path data-tone="base" fill="#efe3c8" d="M28 28h1v1h-1zM28 31h1v1h-1zM30 28h1v1h-1zM30 30h1v2h-1zM32 28h1v1h-1zM32 31h1v1h-1zM27 30h1v1h-1zM33 30h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_hands" data-part="hands">
+    <path data-tone="base" fill="#bf977c" d="M25 31h1v1h-1zM35 31h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M25 30h1v1h-1zM35 30h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_eyebrow" data-part="eyebrow">
+    <path data-tone="base" fill="#2e2c2e" d="M31 11h2v1h-2z"/>
+  </g>
+  <g id="body-banker-qinara_eye" data-part="eye">
+    <path data-tone="base" fill="#222020" d="M36 13h1v1h-1z"/>
+    <path data-tone="base" fill="#312819" d="M32 12h1v1h-1z"/>
+    <path data-tone="base" fill="#f2efe6" d="M31 12h1v1h-1zM35 13h1v1h-1z"/>
+  </g>
+  <g id="body-banker-qinara_mouth" data-part="mouth">
+    <path data-tone="base" fill="#c9706a" d="M32 16h2v1h-2z"/>
+  </g>
+  <g id="body-banker-qinara_hairpin" data-part="hairpin">
+    <path data-tone="base" fill="#222020" d="M39 1h1v1h-1zM39 3h1v1h-1zM38 2h1v1h-1zM38 4h1v1h-1zM40 2h1v1h-1zM37 3h1v1h-1z"/>
+    <path data-tone="base" fill="#e6a93a" d="M39 2h1v1h-1zM38 3h1v1h-1z"/>
+  </g>
+</g>
+</svg>

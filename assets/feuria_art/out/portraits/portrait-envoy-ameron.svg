@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="portrait-envoy-ameron">
+  <g id="portrait-envoy-ameron_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M29 0h5v1h-5zM27 1h2v1h-2zM34 1h2v1h-2zM26 2h1v1h-1zM36 2h2v1h-2zM24 3h2v1h-2zM38 3h1v1h-1zM38 23h1v2h-1zM38 32h1v1h-1zM38 43h1v1h-1zM23 4h1v2h-1zM23 23h1v2h-1zM39 4h1v1h-1zM39 21h1v2h-1zM39 25h1v2h-1zM40 5h1v1h-1zM40 20h1v1h-1zM40 27h1v2h-1zM40 33h1v1h-1zM22 6h1v2h-1zM22 21h1v1h-1zM22 25h1v2h-1zM35 6h1v2h-1zM35 21h1v1h-1zM35 36h1v2h-1zM41 6h1v2h-1zM41 56h1v1h-1zM41 61h1v1h-1zM21 8h1v2h-1zM21 19h1v2h-1zM21 27h1v1h-1zM42 8h1v2h-1zM42 18h1v1h-1zM20 10h1v2h-1zM20 16h1v3h-1zM29 10h1v1h-1zM43 10h1v2h-1zM43 16h1v2h-1zM19 12h1v4h-1zM19 51h1v1h-1zM44 12h1v4h-1zM40 19h2v1h-2zM30 21h1v1h-1zM30 30h1v1h-1zM32 21h2v1h-2zM23 22h2v1h-2zM31 22h1v1h-1zM33 22h1v1h-1zM25 24h1v1h-1zM20 28h2v1h-2zM37 28h1v1h-1zM37 31h1v1h-1zM37 45h1v1h-1zM17 29h3v1h-3zM39 29h4v1h-4zM15 30h2v1h-2zM43 30h3v1h-3zM12 31h3v1h-3zM46 31h3v1h-3zM11 32h1v2h-1zM29 32h2v1h-2zM49 32h1v1h-1zM49 44h1v1h-1zM50 33h1v3h-1zM10 34h1v4h-1zM51 36h1v3h-1zM51 45h1v1h-1zM51 49h1v1h-1zM9 38h1v6h-1zM52 39h1v5h-1zM36 42h1v1h-1zM36 58h1v1h-1zM48 43h1v1h-1zM48 62h1v1h-1zM8 44h1v6h-1zM53 44h1v3h-1zM54 47h1v4h-1zM7 50h1v9h-1zM7 62h1v1h-1zM55 51h1v4h-1zM56 55h1v3h-1zM56 61h1v2h-1zM57 58h1v3h-1zM6 59h1v3h-1zM27 59h1v1h-1zM32 59h1v1h-1zM46 59h1v1h-1zM8 63h40v1h-40zM49 63h7v1h-7z"/>
+  </g>
+  <g id="portrait-envoy-ameron_coat" data-part="coat">
+    <path data-tone="base" fill="#353985" d="M20 29h3v1h-3zM17 30h7v1h-7zM39 30h3v1h-3zM15 31h11v1h-11zM41 31h4v1h-4zM12 32h16v2h-16zM43 32h5v1h-5zM44 33h5v3h-5zM11 34h17v1h-17zM11 35h18v2h-18zM44 36h6v3h-6zM11 37h19v1h-19zM10 38h21v1h-21zM10 39h22v1h-22zM43 39h8v2h-8zM10 40h23v1h-23zM10 41h24v2h-24zM42 41h9v1h-9zM41 42h7v1h-7zM10 43h25v1h-25zM40 43h7v1h-7zM9 44h27v2h-27zM39 44h8v1h-8zM39 45h7v2h-7zM9 46h26v2h-26zM39 47h6v1h-6zM9 48h28v2h-28zM40 48h5v1h-5zM52 48h1v2h-1zM40 49h4v2h-4zM8 50h11v1h-11zM20 50h18v2h-18zM51 50h2v1h-2zM8 51h10v1h-10zM40 51h3v2h-3zM50 51h4v2h-4zM8 52h29v1h-29zM8 53h28v2h-28zM8 57h28v1h-28zM40 53h2v2h-2zM49 53h5v2h-5zM8 55h30v2h-30zM40 55h1v1h-1zM48 55h7v2h-7zM47 57h8v1h-8zM8 58h19v1h-19zM49 58h7v1h-7zM7 59h19v2h-19zM50 59h6v1h-6zM51 60h5v1h-5zM8 61h18v1h-18zM51 61h4v1h-4z"/>
+    <path data-tone="shadow" fill="#252a63" d="M22 28h1v1h-1zM23 29h1v1h-1zM24 30h1v1h-1zM42 30h1v1h-1zM42 53h1v2h-1zM26 31h1v1h-1zM26 59h1v3h-1zM39 31h2v1h-2zM45 31h1v1h-1zM45 47h1v2h-1zM28 32h1v3h-1zM41 32h2v1h-2zM48 32h1v1h-1zM43 33h1v1h-1zM43 51h1v2h-1zM49 33h1v3h-1zM49 59h1v1h-1zM29 35h1v2h-1zM50 36h1v3h-1zM50 60h1v1h-1zM30 37h1v1h-1zM31 38h1v1h-1zM32 39h1v1h-1zM51 39h1v3h-1zM33 40h1v1h-1zM34 41h1v2h-1zM48 42h4v1h-4zM35 43h1v1h-1zM35 46h1v2h-1zM47 43h1v2h-1zM36 44h1v2h-1zM36 53h1v2h-1zM38 44h1v1h-1zM38 50h1v2h-1zM38 55h1v2h-1zM46 45h1v2h-1zM53 47h1v4h-1zM37 48h1v2h-1zM39 48h1v1h-1zM44 49h1v2h-1zM19 50h1v1h-1zM18 51h1v1h-1zM54 51h1v4h-1zM37 52h2v1h-2zM41 55h1v1h-1zM55 55h1v3h-1zM55 61h1v1h-1zM40 56h1v2h-1zM36 57h3v1h-3zM27 58h9v1h-9zM47 58h2v1h-2zM56 58h1v3h-1zM7 61h1v1h-1zM8 62h19v1h-19zM51 62h5v1h-5z"/>
+  </g>
+  <g id="portrait-envoy-ameron_coat-collar" data-part="coat collar">
+    <path data-tone="base" fill="#252a63" d="M37 25h1v2h-1zM38 27h1v2h-1z"/>
+    <path data-tone="base" fill="#cba94b" d="M23 25h1v1h-1zM23 26h3v1h-3zM23 27h4v1h-4zM24 28h3v1h-3zM25 29h3v1h-3zM27 30h1v1h-1z"/>
+    <path data-tone="base" fill="#e4ecf0" d="M37 29h1v1h-1z"/>
+    <path data-tone="shadow" fill="#1d214d" d="M38 25h1v2h-1zM37 27h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9e843a" d="M39 27h1v2h-1zM38 29h1v3h-1zM37 32h1v1h-1zM36 33h1v5h-1z"/>
+    <path data-tone="shadow" fill="#cba94b" d="M24 25h1v1h-1zM24 29h1v1h-1zM26 26h1v1h-1zM22 27h1v1h-1zM27 27h1v2h-1zM23 28h1v1h-1zM28 29h1v2h-1zM25 30h2v1h-2zM27 31h3v1h-3z"/>
+    <path data-tone="shadow" fill="#b1b8bb" d="M37 30h1v1h-1z"/>
+  </g>
+  <g id="portrait-envoy-ameron_coat-lapel" data-part="coat lapel">
+    <path data-tone="base" fill="#353985" d="M39 32h1v1h-1zM39 42h1v1h-1zM37 33h2v1h-2zM41 33h1v1h-1zM37 34h6v4h-6zM36 38h7v1h-7zM37 39h5v2h-5zM38 41h3v1h-3z"/>
+    <path data-tone="shadow" fill="#252a63" d="M40 32h1v1h-1zM40 42h1v1h-1zM39 33h1v1h-1zM39 43h1v1h-1zM42 33h1v1h-1zM42 39h1v2h-1zM43 34h1v5h-1zM36 39h1v1h-1zM37 41h1v1h-1zM41 41h1v1h-1zM38 42h1v1h-1z"/>
+  </g>
+  <g id="portrait-envoy-ameron_ear" data-part="ear">
+    <path data-tone="base" fill="#c7ab80" d="M22 17h2v1h-2zM22 19h2v1h-2zM21 18h3v1h-3zM22 20h4v1h-4zM23 21h3v1h-3zM25 22h1v1h-1z"/>
+  </g>
+  <g id="portrait-envoy-ameron_eye" data-part="eye">
+    <path data-tone="base" fill="#2a2340" d="M29 15h3v1h-3zM35 15h4v1h-4zM30 16h1v1h-1z"/>
+  </g>
+  <g id="portrait-envoy-ameron_eyebrow" data-part="eyebrow">
+    <path data-tone="base" fill="#987e34" d="M29 13h3v1h-3zM35 13h4v1h-4zM28 14h2v1h-2zM31 14h1v1h-1zM35 14h2v1h-2z"/>
+  </g>
+  <g id="portrait-envoy-ameron_face" data-part="face">
+    <path data-tone="shadow" fill="#9c5752" d="M31 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM32 22h1v1h-1zM34 22h2v1h-2z"/>
+  </g>
+  <g id="portrait-envoy-ameron_forehead" data-part="forehead">
+    <path data-tone="base" fill="#e9b28c" d="M30 8h7v2h-7zM30 24h7v1h-7zM30 10h8v1h-8zM29 11h9v1h-9zM27 12h2v1h-2zM32 12h3v1h-3zM32 25h3v1h-3zM27 13h1v1h-1zM32 13h2v3h-2zM26 14h1v1h-1zM26 15h2v1h-2zM25 16h4v1h-4zM31 16h8v1h-8zM24 17h15v2h-15zM26 19h13v1h-13zM26 20h4v1h-4zM37 20h2v1h-2zM26 21h3v1h-3zM37 21h1v1h-1zM27 22h3v1h-3zM36 22h2v1h-2zM28 23h9v1h-9z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M37 8h1v2h-1zM37 23h1v2h-1zM38 10h1v2h-1zM38 21h1v2h-1zM29 12h3v1h-3zM35 12h4v1h-4zM28 13h1v1h-1zM28 15h1v1h-1zM34 13h1v3h-1zM27 14h1v1h-1zM27 23h1v1h-1zM30 14h1v1h-1zM30 22h1v1h-1zM37 14h3v1h-3zM39 15h1v6h-1zM29 16h1v1h-1zM29 21h1v1h-1zM24 19h2v1h-2zM30 20h7v1h-7zM26 22h1v1h-1zM28 24h2v1h-2zM30 25h2v1h-2zM35 25h2v1h-2zM32 26h3v1h-3z"/>
+  </g>
+  <g id="portrait-envoy-ameron_gold-trim" data-part="gold trim">
+    <path data-tone="base" fill="#353985" d="M29 33h3v1h-3zM30 34h3v2h-3zM31 36h3v1h-3zM32 37h2v1h-2zM33 38h2v1h-2zM34 39h1v1h-1zM35 40h1v2h-1z"/>
+    <path data-tone="base" fill="#cba94b" d="M24 23h1v1h-1z"/>
+    <path data-tone="base" fill="#cba94b" d="M36 46h2v1h-2zM37 53h2v1h-2zM28 59h3v1h-3zM47 59h1v1h-1zM27 60h4v2h-4zM48 60h1v1h-1zM49 61h1v1h-1z"/>
+    <path data-tone="shadow" fill="#252a63" d="M29 34h1v1h-1zM30 36h1v1h-1zM31 37h1v1h-1zM32 38h1v1h-1zM33 39h1v1h-1zM34 40h1v1h-1zM35 42h1v1h-1zM36 43h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9e843a" d="M25 23h1v1h-1zM24 24h1v1h-1zM25 25h2v1h-2zM27 26h1v1h-1zM28 27h1v2h-1zM29 29h1v2h-1zM30 31h1v1h-1zM31 32h1v1h-1zM32 33h1v1h-1zM33 34h1v2h-1zM34 36h1v2h-1zM35 38h1v2h-1zM36 40h1v2h-1zM37 42h1v3h-1zM38 45h1v4h-1zM38 49h2v1h-2zM39 50h1v8h-1z"/>
+    <path data-tone="shadow" fill="#cba94b" d="M36 47h2v1h-2zM37 54h2v1h-2zM31 59h1v3h-1zM48 59h1v1h-1zM48 61h1v1h-1zM47 60h1v1h-1zM49 60h1v1h-1zM50 61h1v1h-1zM27 62h5v1h-5zM49 62h2v1h-2z"/>
+  </g>
+  <g id="portrait-envoy-ameron_hair" data-part="hair">
+    <path data-tone="base" fill="#d9b44a" d="M35 3h2v1h-2zM36 4h2v1h-2zM32 5h3v1h-3zM36 5h3v1h-3zM31 6h3v1h-3zM36 6h4v1h-4zM38 7h2v1h-2zM38 8h3v1h-3zM39 9h2v1h-2zM39 10h3v2h-3zM39 12h4v1h-4zM40 13h3v3h-3zM40 16h2v1h-2zM41 17h1v1h-1z"/>
+    <path data-tone="base" fill="#e2c675" d="M29 1h4v1h-4zM27 2h8v1h-8zM26 3h9v1h-9zM24 4h12v1h-12zM24 5h8v1h-8zM23 6h8v1h-8zM23 7h7v1h-7zM22 8h7v2h-7zM21 10h7v1h-7zM21 11h6v1h-6zM20 12h6v2h-6zM20 14h5v1h-5zM21 15h4v1h-4zM21 16h1v1h-1zM40 17h1v1h-1z"/>
+    <path data-tone="shadow" fill="#987e34" d="M35 2h1v1h-1zM37 3h1v1h-1zM38 4h1v1h-1zM38 9h1v1h-1zM39 5h1v1h-1zM39 13h1v1h-1zM34 6h1v1h-1zM40 6h1v2h-1zM31 7h4v1h-4zM36 7h1v1h-1zM41 8h1v2h-1zM41 18h1v1h-1zM42 10h1v2h-1zM42 16h1v2h-1zM43 12h1v4h-1z"/>
+    <path data-tone="shadow" fill="#987e34" d="M37 7h1v1h-1z"/>
+    <path data-tone="shadow" fill="#a98c3a" d="M33 1h1v1h-1zM35 5h1v1h-1zM30 7h1v1h-1zM29 8h1v2h-1zM28 10h1v1h-1zM27 11h2v1h-2zM26 12h1v2h-1zM25 14h1v2h-1zM20 15h1v1h-1zM22 16h3v1h-3zM21 17h1v1h-1zM40 18h1v1h-1z"/>
+  </g>
+  <g id="portrait-envoy-ameron_hand" data-part="hand">
+    <path data-tone="base" fill="#e9b28c" d="M37 58h3v1h-3zM33 59h9v1h-9zM32 60h9v1h-9zM42 60h4v1h-4zM32 61h8v1h-8zM43 61h4v1h-4z"/>
+    <path data-tone="base" fill="#f2efe6" d="M42 61h1v1h-1z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M40 58h1v1h-1zM40 61h1v1h-1zM42 59h1v1h-1zM41 60h1v1h-1zM46 60h1v1h-1zM47 61h1v1h-1zM32 62h16v1h-16z"/>
+  </g>
+  <g id="portrait-envoy-ameron_neck" data-part="neck">
+    <path data-tone="base" fill="#e9b28c" d="M28 25h1v1h-1zM29 26h2v1h-2zM35 26h1v1h-1zM29 27h7v1h-7zM30 28h6v1h-6zM31 29h5v2h-5zM32 31h4v1h-4zM33 32h3v1h-3z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M26 23h1v1h-1zM26 24h2v1h-2zM27 25h1v1h-1zM29 25h1v1h-1zM29 28h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM31 31h1v1h-1zM36 26h1v7h-1zM30 29h1v1h-1zM32 32h1v1h-1zM33 33h3v1h-3z"/>
+  </g>
+  <g id="portrait-envoy-ameron_scroll" data-part="scroll">
+    <path data-tone="base" fill="#a8501e" d="M50 43h1v2h-1z"/>
+    <path data-tone="base" fill="#efe3c8" d="M47 45h3v1h-3zM47 46h5v1h-5zM46 47h6v1h-6zM46 48h5v1h-5zM45 49h5v2h-5zM44 51h5v2h-5zM43 53h5v2h-5zM42 55h5v2h-5zM41 57h5v1h-5zM43 58h3v1h-3z"/>
+    <path data-tone="shadow" fill="#833e17" d="M49 43h1v1h-1zM51 43h1v1h-1zM51 44h2v1h-2zM52 45h1v1h-1z"/>
+    <path data-tone="shadow" fill="#bab19c" d="M48 44h1v1h-1zM48 53h1v2h-1zM50 45h1v1h-1zM50 49h1v2h-1zM52 46h1v2h-1zM51 48h1v1h-1zM49 51h1v2h-1zM47 55h1v2h-1zM46 57h1v2h-1zM41 58h2v1h-2zM43 59h3v1h-3z"/>
+  </g>
+  <g id="portrait-envoy-ameron_shirt" data-part="shirt">
+    <path data-tone="base" fill="#e9b28c" d="M34 34h1v1h-1z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M35 34h1v1h-1zM34 35h2v1h-2z"/>
+  </g>
+  <g id="portrait-envoy-ameron_smile" data-part="smile">
+    <path data-tone="base" fill="#c9706a" d="M31 21h1v1h-1zM36 21h1v1h-1zM32 22h4v1h-4z"/>
+    <path data-tone="base" fill="#c99470" d="M30 20h1v1h-1zM37 20h1v1h-1z"/>
+    <path data-tone="base" fill="#e9b28c" d="M31 22h1v1h-1zM36 22h1v1h-1z"/>
+    <path data-tone="base" fill="#f2efe6" d="M32 21h4v1h-4z"/>
+  </g>
+  <g id="portrait-envoy-ameron_ameron-star-badge" data-part="ameron star badge">
+    <path data-tone="base" fill="#cba94b" d="M13 46h1v1h-1zM13 50h1v1h-1zM15 46h1v1h-1zM15 50h1v1h-1zM17 46h1v1h-1zM17 50h1v1h-1zM14 47h3v1h-3zM14 49h3v1h-3zM13 48h2v1h-2zM16 48h2v1h-2z"/>
+    <path data-tone="base" fill="#dbc381" d="M15 48h1v1h-1z"/>
+  </g>
+</g>
+</svg>

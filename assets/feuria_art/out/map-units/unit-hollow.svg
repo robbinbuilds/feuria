@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 10" width="28" height="40" shape-rendering="crispEdges">
+<g id="load">
+<path fill="#222020" d="M1 0h5v1h-5zM0 1h1v2h-1zM6 1h1v2h-1zM2 3h3v1h-3z"/>
+<path fill="#7c4d2b" d="M3 1h1v2h-1z"/>
+<path fill="#a5835a" d="M1 2h2v1h-2zM4 2h2v1h-2z"/>
+<path fill="#c7ab80" d="M1 1h2v1h-2zM4 1h2v1h-2z"/>
+</g>
+<g id="arms">
+<path fill="#222020" d="M0 3h1v2h-1zM6 3h1v2h-1zM1 5h1v1h-1zM5 5h1v1h-1z"/>
+<path fill="#8c6a45" d="M1 3h1v2h-1zM5 3h1v2h-1z"/>
+</g>
+<g id="head">
+<path fill="#c9c7c0" d="M3 4h2v1h-2z"/>
+<path fill="#f2efe6" d="M2 4h1v1h-1z"/>
+</g>
+<g id="body">
+<path fill="#222020" d="M1 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1z"/>
+<path fill="#8f8f92" d="M4 5h1v1h-1zM3 6h2v1h-2z"/>
+<path fill="#a2a2a4" d="M2 5h1v2h-1z"/>
+</g>
+<g id="aether-window">
+<path fill="#bfe8ff" d="M3 5h1v1h-1z"/>
+</g>
+<g id="legs">
+<path fill="#222020" d="M1 7h1v2h-1zM5 7h1v2h-1zM3 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1z"/>
+<path fill="#8c6a45" d="M2 7h1v2h-1zM4 7h1v2h-1z"/>
+</g>
+</svg>

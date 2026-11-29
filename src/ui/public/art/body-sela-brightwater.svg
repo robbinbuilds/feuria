@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-sela-brightwater">
+  <g id="body-sela-brightwater_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M25 0h3v1h-3zM24 1h1v1h-1zM24 8h1v1h-1zM24 14h1v2h-1zM28 1h8v1h-8zM23 2h1v1h-1zM23 7h1v1h-1zM23 9h1v5h-1zM36 2h1v1h-1zM36 22h1v1h-1zM36 46h1v2h-1zM36 52h1v6h-1zM22 3h1v4h-1zM37 3h1v1h-1zM37 31h1v9h-1zM38 4h1v3h-1zM38 18h1v1h-1zM38 22h1v1h-1zM38 30h1v1h-1zM38 40h1v8h-1zM39 7h1v4h-1zM39 14h1v4h-1zM39 21h1v1h-1zM39 28h1v2h-1zM39 48h1v3h-1zM39 59h1v3h-1zM32 9h1v1h-1zM39 11h2v1h-2zM39 13h2v1h-2zM41 12h1v1h-1zM29 14h1v2h-1zM29 18h1v1h-1zM25 16h1v1h-1zM25 23h1v3h-1zM25 46h1v5h-1zM29 16h2v1h-2zM26 17h1v1h-1zM26 21h1v2h-1zM26 26h1v4h-1zM26 34h1v12h-1zM26 51h1v11h-1zM28 17h2v1h-2zM31 17h2v1h-2zM27 18h1v1h-1zM27 20h1v1h-1zM27 30h1v4h-1zM33 18h2v1h-2zM28 19h1v1h-1zM33 19h1v1h-1zM35 19h3v1h-3zM34 20h1v1h-1zM34 62h1v1h-1zM35 21h1v1h-1zM40 22h1v5h-1zM36 23h2v1h-2zM38 27h2v1h-2zM36 51h3v1h-3zM36 58h3v1h-3zM36 62h3v1h-3zM31 55h1v5h-1zM33 61h3v1h-3zM27 62h2v1h-2zM29 63h5v1h-5z"/>
+  </g>
+  <g id="body-sela-brightwater_boot" data-part="boot">
+    <path data-tone="base" fill="#5f432f" d="M32 60h1v1h-1z"/>
+    <path data-tone="base" fill="#6e4630" d="M32 58h3v1h-3zM32 59h6v1h-6zM29 60h3v1h-3zM36 60h2v1h-2z"/>
+    <path data-tone="shadow" fill="#4a3424" d="M33 60h2v1h-2zM36 61h3v1h-3z"/>
+    <path data-tone="shadow" fill="#553625" d="M35 58h1v1h-1zM35 60h1v1h-1zM27 59h1v1h-1zM30 59h1v1h-1zM38 59h1v2h-1zM27 60h2v1h-2zM29 61h4v1h-4z"/>
+  </g>
+  <g id="body-sela-brightwater_boot-sole" data-part="boot sole">
+    <path data-tone="shadow" fill="#4a3424" d="M27 61h2v1h-2zM29 62h5v1h-5z"/>
+  </g>
+  <g id="body-sela-brightwater_collar" data-part="collar">
+    <path data-tone="base" fill="#5a6f8f" d="M29 19h1v1h-1z"/>
+    <path data-tone="shadow" fill="#46566f" d="M30 19h1v1h-1zM29 20h5v1h-5zM33 21h1v1h-1z"/>
+  </g>
+  <g id="body-sela-brightwater_crystal" data-part="crystal"><path data-tone="fix" fill="#7fc8f0" d="M39 22h1v2h-1zM38 24h2v1h-2z"/>
+    <path data-tone="base" fill="#cfe6f5" d="M38 23h1v1h-1z"/>
+    
+  </g>
+  <g id="body-sela-brightwater_eye" data-part="eye">
+    
+    
+  </g>
+  <g id="body-sela-brightwater_face" data-part="face">
+    <path data-tone="base" fill="#f5c29f" d="M35 6h2v1h-2zM34 7h4v1h-4zM33 8h5v2h-5zM33 16h5v1h-5zM32 10h3v1h-3zM28 11h1v1h-1zM31 11h4v1h-4zM28 12h11v1h-11zM30 13h8v2h-8zM31 15h7v1h-7zM35 17h3v1h-3z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M37 6h1v1h-1zM38 7h1v5h-1zM38 13h1v5h-1zM29 11h1v1h-1zM39 12h1v1h-1zM28 13h2v1h-2zM30 15h1v1h-1zM31 16h2v1h-2zM33 17h2v1h-2zM35 18h3v1h-3z"/>
+  </g>
+  <g id="body-sela-brightwater_hair" data-part="hair">
+    <path data-tone="base" fill="#a5835a" d="M29 2h6v1h-6zM28 3h8v1h-8zM27 4h10v1h-10zM26 5h9v1h-9zM25 6h9v1h-9zM25 7h8v1h-8zM25 8h7v1h-7zM24 9h7v1h-7zM24 10h4v1h-4zM30 10h1v1h-1zM24 11h3v2h-3zM25 13h2v1h-2zM25 14h3v1h-3zM26 15h2v1h-2zM27 16h1v1h-1z"/>
+    <path data-tone="shadow" fill="#806646" d="M35 2h1v1h-1zM36 3h1v1h-1zM37 4h1v1h-1zM35 5h3v1h-3zM34 6h1v1h-1zM33 7h1v1h-1zM32 8h1v1h-1zM31 9h1v2h-1zM28 10h2v1h-2zM27 11h1v3h-1zM27 17h1v1h-1zM30 11h1v1h-1zM24 13h1v1h-1zM28 14h1v3h-1zM25 15h1v1h-1zM26 16h1v1h-1z"/>
+  </g>
+  <g id="body-sela-brightwater_hair-bun" data-part="hair bun">
+    <path data-tone="base" fill="#a5835a" d="M25 1h2v1h-2zM24 2h4v1h-4zM23 3h4v1h-4zM23 4h3v1h-3zM23 5h2v1h-2z"/>
+    <path data-tone="shadow" fill="#806646" d="M27 1h1v1h-1zM27 3h1v1h-1zM28 2h1v1h-1zM26 4h1v1h-1zM25 5h1v1h-1zM23 6h2v1h-2zM24 7h1v1h-1z"/>
+  </g>
+  <g id="body-sela-brightwater_hand" data-part="hand">
+    <path data-tone="base" fill="#f5c29f" d="M36 25h3v1h-3zM37 26h1v1h-1z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M37 27h1v1h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M37 24h1v1h-1zM39 25h1v1h-1zM36 26h1v1h-1zM38 26h2v1h-2z"/>
+  </g>
+  <g id="body-sela-brightwater_neck" data-part="neck">
+    <path data-tone="base" fill="#f5c29f" d="M31 18h1v1h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M30 17h1v2h-1zM32 18h1v1h-1zM31 19h2v1h-2z"/>
+  </g>
+  <g id="body-sela-brightwater_nose" data-part="nose">
+    <path data-tone="base" fill="#f5c29f" d="M40 12h1v1h-1z"/>
+  </g>
+  <g id="body-sela-brightwater_sleeve" data-part="sleeve">
+    <path data-tone="base" fill="#5a6f8f" d="M37 28h1v1h-1zM36 29h2v1h-2z"/>
+    <path data-tone="shadow" fill="#46566f" d="M38 28h1v2h-1zM36 30h2v1h-2z"/>
+  </g>
+  <g id="body-sela-brightwater_trouser" data-part="trouser">
+    <path data-tone="base" fill="#8c6a45" d="M27 52h8v2h-8zM27 54h4v1h-4zM32 54h3v3h-3zM27 55h3v3h-3zM28 58h2v1h-2z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M35 52h1v5h-1zM31 54h1v1h-1zM30 55h1v4h-1zM32 57h4v1h-4zM27 58h1v1h-1zM28 59h2v1h-2z"/>
+  </g>
+  <g id="body-sela-brightwater_work-smock" data-part="work smock">
+    <path data-tone="base" fill="#4f5a35" d="M36 48h1v2h-1z"/>
+    <path data-tone="base" fill="#5a6f8f" d="M27 28h1v1h-1zM28 30h1v1h-1z"/>
+    <path data-tone="base" fill="#7a8496" d="M27 21h5v1h-5zM27 22h6v1h-6zM34 22h1v2h-1zM34 25h1v1h-1zM26 23h5v2h-5zM34 24h2v1h-2zM27 25h4v1h-4zM27 26h8v1h-8zM27 27h9v1h-9zM27 34h9v6h-9zM27 45h9v1h-9zM27 50h9v1h-9zM28 28h8v1h-8zM28 31h8v3h-8zM28 29h7v1h-7zM29 30h6v1h-6zM27 40h10v5h-10zM26 46h9v2h-9zM26 48h10v2h-10zM37 48h1v2h-1z"/>
+    <path data-tone="shadow" fill="#46566f" d="M27 29h1v1h-1z"/>
+    <path data-tone="shadow" fill="#5f6675" d="M28 20h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM35 22h1v2h-1zM35 25h1v2h-1zM35 29h1v2h-1zM35 46h1v2h-1zM36 24h1v1h-1zM36 27h1v2h-1zM36 31h1v9h-1zM26 25h1v1h-1zM26 50h1v1h-1zM37 40h1v5h-1zM37 46h1v2h-1zM36 45h2v1h-2zM38 48h1v2h-1zM36 50h3v1h-3zM27 51h9v1h-9z"/>
+  </g>
+  <g id="body-sela-brightwater_loupe" data-part="loupe"><path data-tone="fix" fill="#312819" d="M36 11h1v1h-1z"/><path data-tone="fix" fill="#c9c7c0" d="M35 11h1v1h-1z"/><path data-tone="fix" fill="#9e843a" d="M35 10h3v1h-3zM37 11h1v1h-1z"/>
+  </g>
+  <g id="body-sela-brightwater_pocket" data-part="pocket"><path data-tone="fix" fill="#5f6675" d="M31 24h3v2h-3z"/>
+  </g>
+  <g id="body-sela-brightwater_pocket-tools" data-part="pocket-tools"><path data-tone="fix" fill="#e6a93a" d="M32 23h1v1h-1z"/><path data-tone="fix" fill="#a2a2a4" d="M33 22h1v2h-1zM31 23h1v1h-1z"/>
+  </g>
+<g id="ambio-spark"><path data-tone="#222020" fill="#222020" d="M28 21h1v1h-1zM29 22h1v3h-1zM26 23h1v2h-1zM27 25h2v1h-2z"/><path data-tone="#ff9a2e" fill="#ff9a2e" d="M27 23h2v2h-2z"/><path data-tone="#ffd76a" fill="#ffd76a" d="M28 22h1v1h-1z"/></g></g>
+</svg>

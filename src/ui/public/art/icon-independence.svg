@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">
+<g id="outline">
+<path fill="#222020" d="M7 0h2v1h-2zM3 1h4v1h-4zM9 1h4v1h-4zM2 2h1v6h-1zM2 13h1v1h-1zM13 2h1v6h-1zM13 13h1v1h-1zM3 8h1v1h-1zM3 14h1v1h-1zM12 8h1v1h-1zM12 14h1v1h-1zM1 9h6v1h-6zM9 9h6v1h-6zM0 10h1v2h-1zM15 10h1v2h-1zM1 12h1v1h-1zM14 12h1v1h-1zM4 15h8v1h-8z"/>
+</g>
+<g id="hull-mast">
+<path fill="#8c6a45" d="M7 1h2v1h-2zM7 9h2v1h-2zM1 10h14v2h-14zM2 12h1v1h-1zM13 12h1v1h-1zM3 13h10v1h-10zM4 14h8v1h-8z"/>
+</g>
+<g id="sail">
+<path fill="#5a6f8f" d="M10 2h3v6h-3zM10 8h2v1h-2z"/>
+<path fill="#8a3a2c" d="M3 2h3v6h-3zM4 8h2v1h-2z"/>
+<path fill="#d9b44a" d="M6 2h4v7h-4z"/>
+</g>
+<g id="ink-lines">
+<path fill="#222020" d="M3 12h10v1h-10z"/>
+</g>
+</svg>

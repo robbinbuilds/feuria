@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="portrait-dunmar-reed">
+  <g id="portrait-dunmar-reed_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M26 2h11v1h-11zM25 3h1v1h-1zM25 29h1v1h-1zM37 3h3v1h-3zM23 4h2v1h-2zM40 4h1v1h-1zM40 52h1v1h-1zM22 5h1v1h-1zM22 31h1v1h-1zM41 5h1v1h-1zM41 38h1v3h-1zM21 6h1v1h-1zM21 27h1v4h-1zM21 35h1v1h-1zM42 6h2v1h-2zM20 7h1v1h-1zM20 26h1v1h-1zM20 36h1v1h-1zM44 7h1v2h-1zM44 12h1v1h-1zM44 33h1v3h-1zM44 37h1v1h-1zM19 8h1v1h-1zM19 37h1v2h-1zM18 9h1v2h-1zM18 20h1v1h-1zM45 9h1v3h-1zM45 13h1v4h-1zM45 21h1v2h-1zM45 27h1v6h-1zM45 38h1v1h-1zM17 11h1v9h-1zM17 22h1v1h-1zM17 26h1v1h-1zM17 43h1v1h-1zM17 48h1v1h-1zM43 11h1v1h-1zM43 36h1v1h-1zM35 12h1v1h-1zM39 12h1v1h-1zM39 53h1v1h-1zM42 12h1v1h-1zM42 37h1v1h-1zM42 44h1v1h-1zM46 17h1v4h-1zM46 23h1v4h-1zM28 18h1v1h-1zM28 51h1v2h-1zM20 20h2v1h-2zM18 21h3v1h-3zM18 25h3v1h-3zM16 23h1v1h-1zM16 27h1v1h-1zM15 24h1v1h-1zM15 28h1v1h-1zM14 25h1v1h-1zM14 29h1v1h-1zM13 26h1v1h-1zM13 30h1v2h-1zM12 27h1v1h-1zM12 32h1v4h-1zM11 28h1v1h-1zM11 51h1v6h-1zM10 29h1v1h-1zM23 29h1v1h-1zM23 32h1v2h-1zM23 43h1v1h-1zM23 47h1v1h-1zM9 30h1v6h-1zM26 31h1v1h-1zM26 51h1v1h-1zM22 34h2v1h-2zM10 36h2v1h-2zM10 42h2v1h-2zM32 36h1v1h-1zM16 39h3v1h-3zM46 39h2v1h-2zM49 39h1v1h-1zM49 50h1v1h-1zM14 40h2v1h-2zM48 40h1v1h-1zM50 40h2v1h-2zM12 41h2v1h-2zM52 41h1v1h-1zM53 42h3v1h-3zM7 43h3v1h-3zM56 43h2v1h-2zM6 44h1v1h-1zM53 44h1v1h-1zM58 44h2v1h-2zM4 45h2v1h-2zM40 45h2v1h-2zM60 45h2v1h-2zM3 46h1v1h-1zM62 46h1v1h-1zM62 56h1v1h-1zM2 47h1v1h-1zM2 58h1v1h-1zM63 47h1v9h-1zM63 57h1v4h-1zM1 48h1v1h-1zM1 56h1v1h-1zM0 49h1v7h-1zM0 57h1v4h-1zM27 49h1v1h-1zM29 53h1v1h-1zM38 54h1v1h-1zM30 55h1v1h-1zM37 55h1v1h-1zM36 56h1v1h-1zM34 57h2v1h-2zM34 58h1v1h-1zM33 60h1v1h-1zM1 61h32v1h-32zM34 61h29v1h-29z"/>
+  </g>
+  <g id="portrait-dunmar-reed_ear" data-part="ear">
+    <path data-tone="base" fill="#c7ab80" d="M22 28h1v2h-1zM22 30h2v1h-2zM23 31h1v1h-1z"/>
+  </g>
+  <g id="portrait-dunmar-reed_eye" data-part="eye">
+    <path data-tone="base" fill="#312819" d="M33 20h2v3h-2zM42 20h1v1h-1zM42 22h1v1h-1zM42 21h2v1h-2z"/>
+  </g>
+  <g id="portrait-dunmar-reed_eye-white" data-part="eye white">
+    <path data-tone="base" fill="#f2efe6" d="M31 20h2v3h-2zM41 20h1v3h-1z"/>
+  </g>
+  <g id="portrait-dunmar-reed_eyebrow" data-part="eyebrow">
+    <path data-tone="base" fill="#593826" d="M31 18h4v2h-4zM40 18h4v2h-4z"/>
+  </g>
+  <g id="portrait-dunmar-reed_face" data-part="face">
+    <path data-tone="base" fill="#e9b28c" d="M30 12h4v1h-4zM29 13h15v4h-15zM29 17h2v1h-2zM35 17h5v1h-5zM35 20h5v3h-5zM44 17h1v4h-1zM29 18h1v1h-1zM35 18h4v2h-4zM28 19h2v1h-2zM27 20h3v3h-3zM21 21h1v1h-1zM20 22h3v1h-3zM43 22h1v1h-1zM20 23h4v1h-4zM27 23h17v1h-17zM27 30h17v1h-17zM21 24h22v2h-22zM22 26h21v1h-21zM23 27h20v1h-20zM24 28h1v1h-1zM26 28h18v2h-18zM27 31h11v1h-11zM41 31h3v2h-3zM28 32h9v1h-9zM29 33h14v1h-14zM30 34h13v1h-13zM33 35h10v1h-10zM35 36h7v1h-7z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M34 12h1v1h-1zM36 12h1v1h-1zM38 12h1v1h-1zM43 12h1v1h-1zM43 20h1v1h-1zM43 24h1v4h-1zM43 33h1v3h-1zM44 13h1v4h-1zM44 21h1v2h-1zM44 28h1v5h-1zM31 17h4v1h-4zM40 17h4v1h-4zM45 17h1v4h-1zM45 24h1v3h-1zM30 18h1v5h-1zM39 18h1v2h-1zM40 20h1v3h-1zM22 21h1v1h-1zM22 27h1v1h-1zM23 22h1v1h-1zM23 28h1v1h-1zM24 23h1v1h-1zM24 29h1v1h-1zM44 23h2v1h-2zM20 24h1v1h-1zM21 26h1v1h-1zM25 28h1v1h-1zM26 30h1v1h-1zM38 31h3v1h-3zM27 32h1v1h-1zM37 32h1v1h-1zM28 33h1v1h-1zM29 34h1v1h-1zM30 35h3v1h-3zM33 36h2v1h-2zM42 36h1v1h-1zM35 37h7v1h-7z"/>
+  </g>
+  <g id="portrait-dunmar-reed_hair" data-part="hair">
+    <path data-tone="base" fill="#7c4d2b" d="M26 3h10v1h-10zM25 4h14v1h-14zM23 5h17v1h-17zM22 6h19v1h-19zM21 7h22v1h-22zM20 8h23v1h-23zM19 9h25v1h-25zM19 10h24v1h-24zM18 11h12v1h-12zM37 11h1v1h-1zM40 11h2v1h-2zM18 12h11v1h-11zM18 13h10v5h-10zM18 18h9v1h-9zM19 19h1v1h-1zM22 19h5v1h-5zM23 20h3v1h-3zM24 21h2v1h-2zM25 22h1v1h-1z"/>
+    <path data-tone="shadow" fill="#603c21" d="M36 3h1v1h-1zM39 4h1v1h-1zM40 5h1v1h-1zM41 6h1v1h-1zM43 7h1v2h-1zM44 9h1v1h-1zM44 11h1v1h-1zM43 10h2v1h-2zM30 11h7v1h-7zM38 11h2v1h-2zM42 11h1v1h-1zM29 12h1v1h-1zM37 12h1v1h-1zM40 12h2v1h-2zM28 13h1v5h-1zM27 18h1v2h-1zM18 19h1v1h-1zM20 19h2v1h-2zM19 20h1v1h-1zM22 20h1v1h-1zM26 20h1v3h-1zM23 21h1v1h-1zM24 22h1v1h-1zM25 23h2v1h-2z"/>
+  </g>
+  <g id="portrait-dunmar-reed_mouth" data-part="mouth">
+    <path data-tone="base" fill="#8c6a45" d="M38 32h3v1h-3z"/>
+  </g>
+  <g id="portrait-dunmar-reed_neck" data-part="neck">
+    <path data-tone="base" fill="#e9b28c" d="M24 30h1v2h-1zM24 32h2v1h-2zM24 33h3v1h-3zM24 34h4v1h-4zM24 35h5v1h-5zM24 36h7v1h-7zM24 37h10v1h-10zM23 38h17v4h-17zM24 42h16v2h-16zM25 44h15v1h-15zM25 45h14v1h-14zM26 46h13v1h-13zM27 47h11v1h-11zM28 48h10v1h-10zM28 49h9v1h-9zM29 50h8v1h-8zM29 51h7v1h-7zM30 52h6v1h-6zM30 53h5v1h-5zM31 54h4v1h-4zM31 55h3v2h-3zM32 57h1v3h-1z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M25 30h1v2h-1zM25 46h1v1h-1zM26 32h1v1h-1zM26 47h1v1h-1zM27 33h1v1h-1zM27 48h1v1h-1zM28 34h1v1h-1zM28 50h1v1h-1zM29 35h1v1h-1zM29 52h1v1h-1zM31 36h1v1h-1zM31 57h1v1h-1zM34 37h1v1h-1zM34 55h1v2h-1zM40 38h1v7h-1zM23 42h1v1h-1zM24 44h1v1h-1zM39 45h1v2h-1zM38 47h1v2h-1zM37 49h1v2h-1zM36 51h1v2h-1zM35 53h1v2h-1zM30 54h1v1h-1zM33 57h1v3h-1zM32 60h1v1h-1z"/>
+  </g>
+  <g id="portrait-dunmar-reed_nose" data-part="nose">
+    <path data-tone="base" fill="#c9706a" d="M44 24h1v4h-1z"/>
+  </g>
+  <g id="portrait-dunmar-reed_pick-handle" data-part="pick handle">
+    <path data-tone="base" fill="#8c6a45" d="M18 22h1v1h-1zM17 23h2v1h-2zM16 24h2v1h-2zM15 25h2v1h-2zM14 26h2v1h-2zM13 27h2v1h-2zM12 28h2v1h-2z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M19 22h1v2h-1zM18 24h2v1h-2zM17 25h1v1h-1zM16 26h1v1h-1zM15 27h1v1h-1zM14 28h1v1h-1zM12 29h2v1h-2z"/>
+  </g>
+  <g id="portrait-dunmar-reed_pick-hook" data-part="pick hook">
+    <path data-tone="base" fill="#8f8f92" d="M10 30h2v2h-2zM10 32h1v3h-1z"/>
+    <path data-tone="shadow" fill="#6f6f71" d="M11 29h1v1h-1zM11 32h1v3h-1zM12 30h1v2h-1zM10 35h2v1h-2z"/>
+  </g>
+  <g id="portrait-dunmar-reed_shirt" data-part="shirt">
+    <path data-tone="base" fill="#cba94b" d="M46 40h1v1h-1zM47 41h1v5h-1zM19 45h1v1h-1zM42 45h1v1h-1zM19 46h2v1h-2zM41 46h2v1h-2zM19 47h3v1h-3zM41 47h3v1h-3zM18 48h5v1h-5zM41 48h7v3h-7zM16 49h7v1h-7zM16 50h8v1h-8zM16 51h9v1h-9zM41 51h8v2h-8zM15 52h12v1h-12zM15 53h13v1h-13zM40 53h9v1h-9zM15 54h14v2h-14zM39 54h10v1h-10zM38 55h11v1h-11zM15 56h15v2h-15zM37 56h12v1h-12zM36 57h13v1h-13zM15 58h16v2h-16zM35 58h14v1h-14zM34 59h15v1h-15z"/>
+    <path data-tone="shadow" fill="#9e833a" d="M47 40h1v1h-1zM46 41h1v1h-1zM48 41h1v5h-1zM48 47h1v4h-1zM20 45h1v1h-1zM43 45h1v2h-1zM21 46h1v1h-1zM47 46h2v1h-2zM22 47h1v1h-1zM44 47h1v1h-1zM16 48h1v1h-1zM23 48h1v2h-1zM24 50h1v1h-1zM25 51h1v1h-1zM49 51h1v9h-1zM27 52h1v1h-1zM28 53h1v1h-1zM29 54h1v2h-1zM30 56h1v2h-1zM31 58h1v2h-1zM15 60h17v1h-17zM34 60h16v1h-16z"/>
+  </g>
+  <g id="portrait-dunmar-reed_shirt-collar" data-part="shirt collar">
+    <path data-tone="base" fill="#cba94b" d="M22 35h1v1h-1zM21 36h2v1h-2zM21 44h2v1h-2zM20 37h3v1h-3zM20 38h2v1h-2zM42 38h2v1h-2zM19 39h3v1h-3zM42 39h3v2h-3zM18 40h4v4h-4zM41 41h4v1h-4zM41 42h5v1h-5zM41 43h1v1h-1zM43 43h3v1h-3zM17 44h2v1h-2zM44 44h2v2h-2zM17 45h1v2h-1zM22 45h2v1h-2zM45 46h1v1h-1zM24 47h1v1h-1zM39 47h1v2h-1zM24 48h2v1h-2zM25 49h1v1h-1zM38 49h2v2h-2zM37 51h3v1h-3zM37 52h2v1h-2zM36 53h2v1h-2zM36 54h1v1h-1zM35 55h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9e833a" d="M23 35h1v3h-1zM23 44h1v1h-1zM43 37h1v1h-1zM43 44h1v1h-1zM22 38h1v6h-1zM44 38h1v1h-1zM44 46h1v1h-1zM45 39h1v3h-1zM46 42h1v5h-1zM42 43h1v1h-1zM19 44h2v1h-2zM41 44h1v1h-1zM18 45h1v2h-1zM21 45h1v1h-1zM24 45h1v1h-1zM24 49h1v1h-1zM22 46h3v1h-3zM40 46h1v6h-1zM16 47h3v1h-3zM25 47h1v1h-1zM45 47h3v1h-3zM26 48h1v2h-1zM25 50h3v1h-3zM27 51h1v1h-1zM39 52h1v1h-1zM38 53h1v1h-1zM37 54h1v1h-1zM36 55h1v1h-1zM35 56h1v1h-1z"/>
+  </g>
+  <g id="portrait-dunmar-reed_shirt-shoulder" data-part="shirt shoulder">
+    <path data-tone="base" fill="#cba94b" d="M16 42h1v1h-1zM54 43h1v1h-1zM54 44h3v1h-3zM54 45h5v1h-5zM54 46h7v1h-7zM54 56h7v2h-7zM54 47h8v9h-8zM54 58h6v2h-6z"/>
+    <path data-tone="shadow" fill="#9e833a" d="M17 40h1v3h-1zM16 43h1v4h-1zM53 43h1v1h-1zM55 43h1v1h-1zM57 44h1v1h-1zM59 45h1v1h-1zM61 46h1v1h-1zM61 56h1v2h-1zM62 47h1v9h-1zM60 58h1v2h-1zM54 60h6v1h-6z"/>
+  </g>
+  <g id="portrait-dunmar-reed_shirt-sleeve" data-part="shirt sleeve">
+    <path data-tone="base" fill="#cba94b" d="M10 43h1v1h-1zM7 44h4v1h-4zM6 45h5v1h-5zM4 46h7v1h-7zM3 47h8v1h-8zM2 48h9v1h-9zM1 49h10v2h-10zM1 51h9v4h-9zM1 59h9v1h-9zM2 55h8v2h-8zM1 57h1v1h-1zM3 57h7v2h-7zM61 58h1v2h-1z"/>
+    <path data-tone="shadow" fill="#9e833a" d="M11 43h1v8h-1zM10 51h1v9h-1zM1 55h1v1h-1zM1 58h1v1h-1zM2 57h1v1h-1zM62 57h1v3h-1zM1 60h10v1h-10zM60 60h3v1h-3z"/>
+  </g>
+  <g id="portrait-dunmar-reed_suspender-strap" data-part="suspender strap">
+    <path data-tone="base" fill="#7c4d2b" d="M14 41h2v1h-2zM49 41h2v1h-2zM12 42h3v10h-3zM49 42h3v3h-3zM49 45h4v4h-4zM50 49h3v11h-3zM12 52h2v5h-2zM11 57h3v3h-3z"/>
+    <path data-tone="shadow" fill="#603c21" d="M16 40h1v2h-1zM49 40h1v1h-1zM49 49h1v1h-1zM51 41h1v1h-1zM15 42h1v10h-1zM52 42h1v3h-1zM53 45h1v15h-1zM14 52h1v8h-1zM11 60h4v1h-4zM50 60h4v1h-4z"/>
+  </g>
+</g>
+</svg>

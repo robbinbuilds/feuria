@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="portrait-hobb-underbough">
+  <g id="portrait-hobb-underbough_outline" data-part="outline">
+    <path data-tone="line" fill="#222020" d="M29 0h5v1h-5zM27 1h2v1h-2zM34 1h4v1h-4zM26 2h1v1h-1zM34 2h1v1h-1zM38 2h2v1h-2zM25 3h1v1h-1zM40 3h1v1h-1zM24 4h1v2h-1zM41 4h1v1h-1zM42 5h1v1h-1zM23 6h1v1h-1zM43 6h1v1h-1zM22 7h1v6h-1zM44 7h1v2h-1zM44 61h1v1h-1zM45 9h1v2h-1zM46 11h1v2h-1zM21 13h1v3h-1zM47 13h1v1h-1zM47 34h1v1h-1zM48 14h1v2h-1zM48 18h1v10h-1zM48 29h1v3h-1zM48 33h1v1h-1zM48 35h1v1h-1zM9 16h3v1h-3zM9 32h3v1h-3zM20 16h1v8h-1zM20 25h1v1h-1zM49 16h1v2h-1zM49 28h1v1h-1zM49 32h1v1h-1zM8 17h1v1h-1zM8 33h1v1h-1zM12 17h2v1h-2zM7 18h1v2h-1zM7 34h1v1h-1zM14 18h1v2h-1zM14 61h1v1h-1zM6 20h1v1h-1zM6 35h1v1h-1zM15 20h1v1h-1zM15 26h1v1h-1zM5 21h1v2h-1zM5 28h1v1h-1zM5 36h1v1h-1zM16 21h1v1h-1zM16 27h1v1h-1zM17 22h1v1h-1zM17 28h1v1h-1zM4 23h1v2h-1zM4 27h1v1h-1zM4 37h1v2h-1zM4 40h1v2h-1zM11 23h1v1h-1zM18 23h1v1h-1zM18 29h1v1h-1zM11 24h2v1h-2zM19 24h2v1h-2zM3 25h1v2h-1zM3 39h1v1h-1zM3 42h1v3h-1zM10 25h1v3h-1zM10 29h1v1h-1zM13 25h2v1h-2zM9 28h1v1h-1zM6 29h2v1h-2zM8 30h2v1h-2zM16 30h3v1h-3zM12 31h4v1h-4zM49 36h2v1h-2zM51 37h1v4h-1zM52 41h1v2h-1zM53 43h1v2h-1zM2 45h1v17h-1zM54 45h1v2h-1zM55 47h1v2h-1zM56 49h1v3h-1zM57 52h1v2h-1zM58 54h1v3h-1zM59 57h1v3h-1zM60 60h1v2h-1zM3 62h11v1h-11zM15 62h29v1h-29zM45 62h15v1h-15z"/>
+  </g>
+  <g id="portrait-hobb-underbough_axe-blade" data-part="axe blade">
+    <path data-tone="base" fill="#4a4a50" d="M9 17h2v1h-2zM8 18h4v1h-4zM8 19h5v1h-5zM7 20h5v2h-5zM7 22h4v1h-4zM6 23h4v2h-4zM7 25h2v2h-2zM8 27h1v1h-1z"/>
+    <path data-tone="base" fill="#6b6b70" d="M12 18h1v1h-1z"/>
+    <path data-tone="base" fill="#c9c7c0" d="M6 21h1v2h-1zM5 23h1v2h-1zM4 25h3v1h-3zM5 26h2v1h-2zM6 27h2v1h-2z"/>
+    <path data-tone="shadow" fill="#39393e" d="M12 20h1v2h-1zM11 22h1v1h-1zM10 23h1v2h-1zM9 25h1v3h-1z"/>
+    <path data-tone="shadow" fill="#434a59" d="M11 17h1v1h-1z"/>
+    <path data-tone="shadow" fill="#535357" d="M13 18h1v2h-1z"/>
+    <path data-tone="shadow" fill="#9c9b95" d="M4 26h1v1h-1zM5 27h1v1h-1zM6 28h3v1h-3zM8 29h2v1h-2z"/>
+  </g>
+  <g id="portrait-hobb-underbough_axe-handle" data-part="axe handle">
+    <path data-tone="base" fill="#7c4d2b" d="M13 20h1v1h-1zM13 21h2v1h-2zM12 22h4v1h-4zM13 23h4v1h-4zM15 24h3v1h-3zM16 25h3v1h-3zM17 26h3v1h-3zM18 27h3v1h-3zM19 28h2v1h-2z"/>
+    <path data-tone="shadow" fill="#603c21" d="M14 20h1v1h-1zM15 21h1v1h-1zM15 25h1v1h-1zM16 22h1v1h-1zM16 26h1v1h-1zM12 23h1v1h-1zM17 23h1v1h-1zM17 27h1v1h-1zM13 24h2v1h-2zM18 24h1v1h-1zM18 28h1v1h-1zM19 25h1v1h-1zM20 26h1v1h-1zM21 27h1v2h-1zM19 29h3v1h-3z"/>
+  </g>
+  <g id="portrait-hobb-underbough_axe-head" data-part="axe head">
+    <path data-tone="base" fill="#a5835a" d="M9 33h2v1h-2zM8 34h1v1h-1zM7 35h1v1h-1zM6 36h1v1h-1zM5 37h2v1h-2zM5 38h1v2h-1z"/>
+    <path data-tone="shadow" fill="#806646" d="M11 33h3v1h-3zM9 34h2v1h-2zM13 34h2v1h-2zM8 35h1v1h-1zM15 35h1v1h-1zM7 36h1v2h-1zM16 36h1v2h-1zM6 38h1v2h-1zM17 38h1v2h-1zM4 39h1v1h-1zM4 42h1v1h-1zM5 40h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_beard" data-part="beard">
+    <path data-tone="base" fill="#c9c7c0" d="M30 18h1v1h-1zM29 19h2v1h-2zM28 20h4v2h-4zM28 22h5v2h-5zM28 24h6v2h-6zM39 25h3v1h-3zM28 26h16v2h-16zM29 28h16v2h-16zM30 30h15v2h-15zM31 32h14v1h-14zM32 33h13v1h-13zM33 34h11v1h-11zM34 35h9v1h-9zM36 36h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M35 36h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9c9b95" d="M31 18h1v2h-1zM31 33h1v1h-1zM32 20h1v2h-1zM32 34h1v1h-1zM33 22h1v2h-1zM33 35h1v1h-1zM34 24h1v2h-1zM42 25h1v1h-1zM44 25h1v3h-1zM44 34h1v1h-1zM28 28h1v1h-1zM45 28h1v6h-1zM29 30h1v1h-1zM30 32h1v1h-1zM43 35h1v1h-1zM37 36h6v1h-6z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M34 36h1v1h-1zM35 37h2v1h-2z"/>
+  </g>
+  <g id="portrait-hobb-underbough_eye" data-part="eye">
+    <path data-tone="base" fill="#4a4a50" d="M35 15h2v1h-2zM36 16h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M42 14h1v1h-1zM40 15h2v1h-2zM43 15h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_eyebrow" data-part="eyebrow">
+    <path data-tone="base" fill="#a2a2a4" d="M35 13h3v1h-3zM42 13h2v1h-2zM34 14h5v1h-5zM41 14h1v1h-1zM43 14h2v1h-2z"/>
+  </g>
+  <g id="portrait-hobb-underbough_face" data-part="face">
+    <path data-tone="base" fill="#f5c29f" d="M38 12h4v1h-4zM39 13h2v1h-2zM39 14h1v1h-1zM33 15h1v1h-1zM37 15h2v1h-2zM32 16h3v1h-3zM37 16h3v1h-3zM32 17h8v2h-8zM33 19h8v1h-8zM33 20h4v1h-4zM34 21h2v1h-2zM34 22h1v1h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M37 12h1v1h-1zM42 12h1v1h-1zM38 13h1v1h-1zM41 13h1v1h-1zM41 19h1v1h-1zM40 14h1v1h-1zM40 16h1v3h-1zM34 15h1v1h-1zM34 23h1v1h-1zM39 15h1v1h-1zM35 16h1v1h-1zM35 22h1v1h-1zM31 17h1v1h-1zM32 19h1v1h-1zM37 20h4v1h-4zM33 21h1v1h-1zM36 21h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_hair" data-part="hair">
+    <path data-tone="base" fill="#5f7a45" d="M33 13h1v1h-1zM32 14h1v1h-1zM31 15h1v1h-1zM30 16h1v1h-1zM29 17h1v1h-1zM28 18h1v1h-1zM27 19h1v1h-1zM26 20h1v2h-1zM25 22h2v2h-2zM24 24h3v1h-3zM24 25h2v2h-2zM25 27h1v2h-1z"/>
+    <path data-tone="shadow" fill="#3d4629" d="M27 21h1v2h-1z"/>
+    <path data-tone="shadow" fill="#4a5f35" d="M37 11h2v1h-2zM35 12h2v1h-2zM34 13h1v1h-1zM33 14h1v1h-1zM32 15h1v1h-1zM31 16h1v1h-1zM30 17h1v1h-1zM29 18h1v1h-1zM28 19h1v1h-1zM27 20h1v1h-1zM27 23h1v2h-1zM26 25h1v4h-1zM24 27h1v1h-1zM25 29h1v2h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_hood" data-part="hood">
+    <path data-tone="base" fill="#5f7a45" d="M29 1h4v1h-4zM27 2h6v1h-6zM35 2h2v1h-2zM26 3h13v1h-13zM25 4h12v1h-12zM38 4h2v1h-2zM25 5h11v1h-11zM38 5h3v1h-3zM24 6h18v1h-18zM23 7h20v2h-20zM23 9h21v1h-21zM23 10h14v1h-14zM39 10h5v1h-5zM23 11h12v1h-12zM43 11h2v1h-2zM43 58h2v1h-2zM23 12h10v1h-10zM44 12h1v1h-1zM44 59h1v1h-1zM22 13h10v1h-10zM45 13h1v1h-1zM45 60h1v1h-1zM22 14h9v1h-9zM45 14h2v1h-2zM45 21h2v6h-2zM22 15h8v1h-8zM44 15h3v1h-3zM44 18h3v3h-3zM21 16h8v1h-8zM44 16h4v2h-4zM21 17h7v1h-7zM21 18h6v1h-6zM21 19h5v1h-5zM21 20h4v1h-4zM21 21h3v2h-3zM21 23h2v3h-2zM22 26h1v3h-1zM46 27h1v1h-1zM46 29h1v3h-1zM46 33h1v1h-1zM46 28h2v1h-2zM46 32h2v1h-2zM22 29h2v1h-2zM23 30h1v2h-1zM44 35h2v1h-2zM43 36h1v1h-1zM43 57h1v1h-1zM39 37h4v1h-4zM29 38h1v1h-1zM39 38h3v1h-3zM30 39h1v1h-1zM39 39h1v1h-1zM39 51h1v1h-1zM31 40h1v1h-1zM32 42h1v1h-1zM33 43h1v1h-1zM34 44h1v2h-1zM35 46h1v1h-1zM36 47h1v1h-1zM36 48h2v1h-2zM37 49h2v1h-2zM38 50h1v1h-1zM39 52h2v1h-2zM40 53h2v1h-2zM41 54h1v1h-1zM41 55h2v1h-2zM42 56h2v1h-2z"/>
+    <path data-tone="base" fill="#c9c7c0" d="M44 21h1v1h-1z"/>
+    <path data-tone="shadow" fill="#4a5f35" d="M33 1h1v2h-1zM33 42h1v1h-1zM33 44h1v1h-1zM37 2h1v1h-1zM37 4h1v1h-1zM37 47h1v1h-1zM37 50h1v1h-1zM39 3h1v1h-1zM39 40h1v1h-1zM39 49h1v2h-1zM39 53h1v1h-1zM40 4h1v1h-1zM40 51h1v1h-1zM40 54h1v1h-1zM36 5h1v1h-1zM36 46h1v1h-1zM36 49h1v1h-1zM41 5h1v1h-1zM41 52h1v1h-1zM41 56h1v1h-1zM42 6h1v1h-1zM42 38h1v1h-1zM42 53h1v2h-1zM42 57h1v1h-1zM43 7h1v2h-1zM43 12h1v1h-1zM43 37h1v1h-1zM43 55h1v1h-1zM43 59h1v1h-1zM44 9h1v2h-1zM44 13h1v1h-1zM44 56h1v2h-1zM44 60h1v1h-1zM37 10h2v1h-2zM35 11h2v1h-2zM39 11h4v1h-4zM45 11h1v2h-1zM45 27h1v1h-1zM45 58h1v2h-1zM33 12h2v1h-2zM32 13h1v1h-1zM32 40h1v1h-1zM32 43h1v1h-1zM46 13h1v1h-1zM46 34h1v2h-1zM46 60h1v1h-1zM31 14h1v1h-1zM31 39h1v1h-1zM47 14h1v2h-1zM47 18h1v10h-1zM47 29h1v3h-1zM47 33h1v1h-1zM30 15h1v1h-1zM30 38h1v1h-1zM30 40h1v1h-1zM29 16h1v1h-1zM29 39h1v1h-1zM48 16h1v2h-1zM48 28h1v1h-1zM48 32h1v1h-1zM28 17h1v1h-1zM27 18h1v1h-1zM27 35h1v1h-1zM26 19h1v1h-1zM26 34h1v1h-1zM25 20h1v1h-1zM24 21h1v2h-1zM24 29h1v3h-1zM23 23h1v6h-1zM21 26h1v1h-1zM22 30h1v1h-1zM23 32h2v1h-2zM24 33h2v1h-2zM27 36h2v1h-2zM44 36h2v1h-2zM28 37h2v1h-2zM40 39h2v1h-2zM31 41h2v1h-2zM34 43h1v1h-1zM34 46h1v1h-1zM35 44h1v2h-1zM35 47h1v1h-1zM38 48h1v1h-1zM38 51h1v1h-1zM45 61h2v1h-2z"/>
+    <path data-tone="shadow" fill="#9c9b95" d="M44 22h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_jerkin-fastener" data-part="jerkin fastener">
+    <path data-tone="shadow" fill="#452b1d" d="M37 53h2v1h-2z"/>
+  </g>
+  <g id="portrait-hobb-underbough_jerkin-strap" data-part="jerkin strap">
+    <path data-tone="base" fill="#6e4630" d="M14 32h3v1h-3zM15 33h2v1h-2zM16 34h2v1h-2zM17 35h1v1h-1zM17 36h2v1h-2zM47 36h1v1h-1zM18 37h1v1h-1zM18 39h1v1h-1zM18 49h1v1h-1zM48 37h2v4h-2zM18 38h2v1h-2zM19 40h1v1h-1zM19 47h1v1h-1zM19 41h2v6h-2zM49 41h1v8h-1z"/>
+    <path data-tone="shadow" fill="#553625" d="M12 32h2v1h-2zM17 32h1v2h-1zM17 37h1v1h-1zM14 33h1v1h-1zM15 34h1v1h-1zM18 34h1v2h-1zM18 40h1v1h-1zM16 35h1v1h-1zM47 35h1v1h-1zM47 37h1v1h-1zM19 36h1v2h-1zM19 39h1v1h-1zM19 48h1v2h-1zM48 36h1v1h-1zM48 41h1v1h-1zM20 40h1v1h-1zM20 47h1v1h-1zM50 40h1v9h-1zM49 49h2v1h-2zM18 50h2v1h-2z"/>
+    <path data-tone="shadow" fill="#603c21" d="M44 37h1v1h-1zM44 38h2v1h-2zM21 39h1v1h-1zM21 41h1v7h-1zM45 39h1v1h-1z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M20 38h2v1h-2z"/>
+    <path data-tone="shadow" fill="#806646" d="M50 37h1v3h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_leather-jerkin" data-part="leather jerkin">
+    <path data-tone="base" fill="#1d1a1a" d="M39 57h1v3h-1z"/>
+    <path data-tone="base" fill="#593826" d="M37 60h2v1h-2zM41 60h1v1h-1z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M19 30h2v1h-2zM20 31h2v1h-2zM21 32h1v1h-1zM21 33h2v1h-2zM21 34h3v1h-3zM22 35h4v2h-4zM22 37h5v1h-5zM22 38h6v2h-6zM46 38h1v2h-1zM42 39h2v1h-2zM22 40h7v1h-7zM41 40h6v1h-6zM22 41h8v2h-8zM40 41h7v1h-7zM40 42h8v3h-8zM40 48h8v2h-8zM22 43h9v1h-9zM22 44h10v2h-10zM39 45h9v3h-9zM22 46h11v1h-11zM22 47h12v1h-12zM20 48h15v2h-15zM20 50h16v1h-16zM41 50h8v1h-8zM19 51h3v1h-3zM23 51h14v2h-14zM42 51h7v1h-7zM18 52h3v1h-3zM43 52h6v2h-6zM18 53h18v1h-18zM18 54h21v1h-21zM44 54h4v1h-4zM18 55h20v1h-20zM39 55h1v2h-1zM45 55h3v2h-3zM17 56h20v2h-20zM40 57h1v1h-1zM46 57h2v2h-2zM17 58h22v1h-22zM40 58h2v1h-2zM16 59h23v1h-23zM41 59h1v1h-1zM47 59h1v1h-1zM16 60h21v1h-21zM42 60h1v1h-1z"/>
+    <path data-tone="shadow" fill="#161414" d="M39 61h1v1h-1z"/>
+    <path data-tone="shadow" fill="#452b1d" d="M39 60h1v1h-1z"/>
+    <path data-tone="shadow" fill="#603c21" d="M21 30h1v1h-1zM21 35h1v1h-1zM21 40h1v1h-1zM21 52h1v1h-1zM19 31h1v1h-1zM22 31h1v2h-1zM22 51h1v1h-1zM20 32h1v1h-1zM23 33h1v1h-1zM24 34h1v1h-1zM26 35h1v2h-1zM46 36h1v1h-1zM46 59h1v1h-1zM27 37h1v1h-1zM45 37h2v1h-2zM28 38h1v2h-1zM43 38h1v1h-1zM43 54h1v1h-1zM43 60h1v1h-1zM47 38h1v4h-1zM47 60h1v2h-1zM44 39h1v1h-1zM44 55h1v1h-1zM29 40h1v1h-1zM30 41h1v2h-1zM48 42h1v8h-1zM48 54h1v6h-1zM31 43h1v1h-1zM32 44h1v2h-1zM33 46h1v1h-1zM34 47h1v1h-1zM35 48h1v2h-1zM39 48h1v1h-1zM39 54h1v1h-1zM36 50h1v1h-1zM36 53h1v1h-1zM40 50h1v1h-1zM40 55h1v2h-1zM40 59h1v1h-1zM49 50h1v4h-1zM37 51h1v2h-1zM37 56h1v2h-1zM41 51h1v1h-1zM41 57h1v1h-1zM42 52h1v1h-1zM42 58h1v2h-1zM38 55h1v1h-1zM45 57h1v1h-1zM15 61h24v1h-24zM40 61h4v1h-4z"/>
+  </g>
+  <g id="portrait-hobb-underbough_mustache" data-part="mustache">
+    <path data-tone="base" fill="#c9c7c0" d="M37 21h4v1h-4zM36 22h7v1h-7zM35 23h8v1h-8zM35 24h3v1h-3z"/>
+    <path data-tone="base" fill="#e9b28c" d="M38 24h1v1h-1z"/>
+    <path data-tone="shadow" fill="#9c9b95" d="M41 21h1v1h-1zM43 22h1v2h-1zM43 25h1v1h-1zM42 24h2v1h-2zM35 25h4v1h-4z"/>
+    <path data-tone="shadow" fill="#b58a6d" d="M39 24h3v1h-3z"/>
+  </g>
+  <g id="portrait-hobb-underbough_neck" data-part="neck">
+    <path data-tone="base" fill="#8a3a2c" d="M37 37h1v1h-1zM37 39h1v3h-1zM36 38h2v1h-2z"/>
+    <path data-tone="shadow" fill="#6b2d22" d="M38 37h1v5h-1zM36 39h1v1h-1zM37 42h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_nose" data-part="nose">
+    <path data-tone="base" fill="#4a4a50" d="M42 15h1v2h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M41 16h1v1h-1zM43 16h1v1h-1zM41 17h3v2h-3zM41 20h3v1h-3zM42 19h2v1h-2zM42 21h2v1h-2z"/>
+  </g>
+  <g id="portrait-hobb-underbough_shoulder-strap" data-part="shoulder strap">
+    <path data-tone="base" fill="#5f7a45" d="M26 29h2v3h-2zM26 32h3v1h-3zM27 33h2v1h-2zM28 34h3v1h-3zM29 35h3v1h-3zM30 36h2v1h-2zM32 37h2v1h-2zM32 38h3v1h-3zM33 39h2v1h-2zM34 40h2v1h-2zM35 41h1v2h-1zM36 43h2v1h-2zM37 44h1v1h-1z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M18 32h1v1h-1zM19 33h1v2h-1zM20 36h1v1h-1zM33 40h1v1h-1zM34 41h1v1h-1z"/>
+    <path data-tone="base" fill="#8c6a45" d="M36 44h1v1h-1zM37 45h1v1h-1z"/>
+    <path data-tone="base" fill="#a8714d" d="M38 43h1v2h-1z"/>
+    <path data-tone="shadow" fill="#4a5f35" d="M27 25h1v4h-1zM27 34h1v1h-1zM28 29h1v3h-1zM28 35h1v1h-1zM29 32h1v2h-1zM29 36h1v1h-1zM26 33h1v1h-1zM31 34h1v1h-1zM32 35h1v2h-1zM30 37h2v1h-2zM35 39h1v1h-1zM36 40h1v3h-1zM38 45h1v2h-1z"/>
+    <path data-tone="shadow" fill="#603c21" d="M16 31h3v1h-3zM19 32h1v1h-1zM18 33h1v1h-1zM20 33h1v2h-1zM19 35h2v1h-2zM21 36h1v1h-1zM20 37h2v1h-2zM32 39h1v1h-1zM33 41h1v1h-1zM34 42h1v1h-1zM35 43h1v1h-1z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M36 45h1v1h-1zM37 46h1v1h-1z"/>
+    <path data-tone="shadow" fill="#83583c" d="M39 41h1v4h-1z"/>
+    <path data-tone="shadow" fill="#bf977c" d="M34 37h1v1h-1zM35 38h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_sleeve" data-part="sleeve">
+    <path data-tone="base" fill="#8c6a45" d="M11 34h1v1h-1zM9 35h5v1h-5zM9 36h6v1h-6zM8 37h7v1h-7zM7 38h9v2h-9zM6 40h11v1h-11zM5 41h12v1h-12zM5 42h13v1h-13zM4 43h14v2h-14zM51 43h1v2h-1zM3 45h14v1h-14zM3 47h14v9h-14zM51 45h2v2h-2zM3 46h15v1h-15zM51 47h3v2h-3zM51 49h4v1h-4zM50 50h5v2h-5zM50 52h6v2h-6zM49 54h8v3h-8zM3 56h13v3h-13zM49 57h9v3h-9zM3 59h12v1h-12zM3 60h11v1h-11zM48 60h11v1h-11z"/>
+    <path data-tone="shadow" fill="#6d5235" d="M12 34h1v1h-1zM14 35h1v1h-1zM14 60h1v1h-1zM15 36h1v2h-1zM15 59h1v1h-1zM16 38h1v2h-1zM16 56h1v3h-1zM17 40h1v2h-1zM17 45h1v1h-1zM17 47h1v9h-1zM51 41h1v2h-1zM18 42h1v3h-1zM52 43h1v2h-1zM53 45h1v2h-1zM54 47h1v2h-1zM55 49h1v3h-1zM56 52h1v2h-1zM57 54h1v3h-1zM58 57h1v3h-1zM59 60h1v1h-1zM3 61h11v1h-11zM48 61h12v1h-12z"/>
+    <path data-tone="shadow" fill="#806646" d="M18 46h1v1h-1z"/>
+  </g>
+  <g id="portrait-hobb-underbough_backfill" data-part="backfill">
+    <path data-tone="base" fill="#1d1a1a" d="M38 57h1v1h-1z"/>
+    <path data-tone="base" fill="#4a5f35" d="M24 28h1v1h-1zM25 31h1v2h-1zM25 34h1v1h-1zM29 31h1v1h-1zM31 38h1v1h-1zM38 47h1v1h-1z"/>
+    <path data-tone="base" fill="#553625" d="M20 39h1v1h-1zM18 48h1v1h-1z"/>
+    <path data-tone="base" fill="#5f7a45" d="M37 5h1v1h-1zM25 21h1v1h-1zM24 23h1v1h-1zM38 52h1v1h-1z"/>
+    <path data-tone="base" fill="#603c21" d="M31 42h1v1h-1zM33 45h1v1h-1zM38 56h1v1h-1zM40 60h1v1h-1z"/>
+    <path data-tone="base" fill="#6b2d22" d="M38 42h1v1h-1z"/>
+    <path data-tone="base" fill="#6d5235" d="M18 41h1v1h-1zM18 45h1v1h-1zM15 60h1v1h-1z"/>
+    <path data-tone="base" fill="#6e4630" d="M18 47h1v1h-1z"/>
+    <path data-tone="base" fill="#7c4d2b" d="M40 40h1v1h-1zM18 51h1v1h-1zM22 52h1v1h-1z"/>
+    <path data-tone="base" fill="#8c6a45" d="M8 36h1v1h-1z"/>
+    <path data-tone="base" fill="#9c9b95" d="M44 23h1v2h-1zM30 33h1v1h-1zM45 34h1v1h-1z"/>
+    <path data-tone="base" fill="#bf977c" d="M33 36h1v1h-1z"/>
+  </g>
+</g>
+</svg>

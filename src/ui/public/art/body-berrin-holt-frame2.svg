@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" shape-rendering="crispEdges">
+<g id="body-berrin-holt">
+  <g id="body-berrin-holt_outline" data-part="outline">
+    <path data-tone="base" fill="#222020" d="M33 0h2v1h-2zM36 0h3v1h-3zM31 1h2v1h-2zM35 1h1v1h-1zM35 20h1v1h-1zM35 29h1v1h-1zM35 32h1v20h-1zM39 1h2v1h-2zM30 2h1v2h-1zM30 26h1v1h-1zM41 2h1v1h-1zM41 15h1v1h-1zM42 3h1v1h-1zM42 13h1v2h-1zM29 4h1v1h-1zM29 14h1v2h-1zM43 4h1v2h-1zM43 11h1v2h-1zM28 5h1v1h-1zM28 12h1v2h-1zM28 58h1v4h-1zM27 6h1v6h-1zM44 6h1v5h-1zM27 16h2v1h-2zM40 16h1v2h-1zM26 17h1v1h-1zM25 18h1v2h-1zM25 57h1v1h-1zM37 18h3v1h-3zM36 19h1v1h-1zM36 21h1v1h-1zM36 31h1v1h-1zM24 20h1v2h-1zM24 53h1v1h-1zM24 58h1v4h-1zM23 22h1v3h-1zM23 54h1v2h-1zM22 25h1v4h-1zM30 27h2v1h-2zM31 28h1v1h-1zM31 58h1v4h-1zM21 29h1v4h-1zM21 51h1v1h-1zM32 29h2v1h-2zM37 29h1v1h-1zM37 61h1v2h-1zM34 30h4v1h-4zM34 57h4v1h-4zM20 33h1v7h-1zM19 40h1v7h-1zM18 47h1v3h-1zM19 50h2v1h-2zM22 52h3v1h-3zM32 52h3v1h-3zM32 53h1v1h-1zM32 62h1v1h-1zM28 54h2v2h-2zM33 54h1v2h-1zM33 59h1v1h-1zM24 56h2v1h-2zM29 56h2v2h-2zM34 56h1v1h-1zM38 58h1v1h-1zM39 59h1v1h-1zM35 60h4v1h-4zM24 62h4v1h-4zM33 63h4v1h-4z"/>
+  </g>
+  <g id="body-berrin-holt_coat" data-part="coat">
+    <path data-tone="base" fill="#4a3424" d="M27 18h2v1h-2zM29 19h1v1h-1zM30 20h1v4h-1zM30 25h1v1h-1zM30 24h2v1h-2zM34 31h2v1h-2zM25 32h3v1h-3zM33 32h2v1h-2zM28 33h3v1h-3zM34 33h1v18h-1zM31 34h1v2h-1zM20 49h1v1h-1zM23 51h5v1h-5zM32 51h3v1h-3zM28 52h4v1h-4z"/>
+    <path data-tone="base" fill="#5f432f" d="M29 16h1v1h-1zM27 17h4v1h-4zM26 18h1v1h-1zM29 18h2v1h-2zM30 19h1v1h-1zM25 20h1v1h-1zM24 22h1v3h-1zM31 22h2v1h-2zM31 23h1v1h-1zM23 25h2v3h-2zM23 28h3v1h-3zM22 29h4v1h-4zM22 30h6v1h-6zM22 31h7v1h-7zM22 32h3v1h-3zM28 32h4v1h-4zM28 51h4v1h-4zM21 33h4v2h-4zM31 33h3v1h-3zM32 34h2v2h-2zM21 35h7v1h-7zM21 36h13v4h-13zM21 49h13v2h-13zM20 40h14v7h-14zM19 47h15v2h-15zM19 49h1v1h-1zM22 51h1v1h-1z"/>
+  </g>
+  <g id="body-berrin-holt_coat-collar" data-part="coat collar">
+    <path data-tone="base" fill="#4a3424" d="M30 16h1v1h-1zM31 18h1v2h-1zM32 20h1v2h-1z"/>
+    <path data-tone="base" fill="#5f432f" d="M32 19h1v1h-1zM33 20h1v2h-1z"/>
+  </g>
+  <g id="body-berrin-holt_coat-pocket" data-part="coat pocket">
+    <path data-tone="base" fill="#4a3424" d="M25 33h1v1h-1zM25 34h3v1h-3zM28 35h3v1h-3z"/>
+    <path data-tone="base" fill="#5f432f" d="M26 33h2v1h-2zM28 34h3v1h-3z"/>
+  </g>
+  <g id="body-berrin-holt_coat-sleeve" data-part="coat sleeve">
+    <path data-tone="base" fill="#4a3424" d="M26 20h1v1h-1zM26 28h1v1h-1zM25 22h1v6h-1zM26 29h2v1h-2zM34 29h1v1h-1zM28 30h1v1h-1zM33 30h1v2h-1zM29 31h3v1h-3zM32 32h1v1h-1z"/>
+    <path data-tone="base" fill="#5f432f" d="M26 19h3v1h-3zM27 20h3v1h-3zM25 21h5v1h-5zM26 22h4v6h-4zM27 28h4v1h-4zM32 28h1v1h-1zM32 31h1v1h-1zM28 29h4v1h-4zM29 30h4v1h-4z"/>
+  </g>
+  <g id="body-berrin-holt_face" data-part="face">
+    <path data-tone="base" fill="#bf977c" d="M36 1h1v2h-1zM36 18h1v1h-1zM37 3h1v1h-1zM37 10h1v1h-1zM38 4h1v2h-1zM38 8h1v2h-1zM39 6h1v2h-1zM31 9h1v1h-1zM31 16h1v2h-1zM28 10h1v2h-1zM30 10h1v1h-1zM30 14h1v2h-1zM43 10h1v1h-1zM29 12h1v2h-1zM42 12h1v1h-1zM41 14h1v1h-1zM40 15h1v1h-1zM37 17h3v1h-3zM32 18h1v1h-1zM33 19h3v1h-3z"/>
+    <path data-tone="base" fill="#f5c29f" d="M37 1h2v1h-2zM37 2h4v1h-4zM38 3h4v1h-4zM39 4h4v2h-4zM40 6h4v2h-4zM42 8h2v1h-2zM32 9h2v1h-2zM39 9h5v1h-5zM31 10h3v1h-3zM38 10h5v1h-5zM29 11h14v1h-14zM30 12h12v2h-12zM31 14h10v1h-10zM31 15h9v1h-9zM32 16h8v1h-8zM32 17h5v1h-5zM33 18h3v1h-3z"/>
+  </g>
+  <g id="body-berrin-holt_gray-hair" data-part="gray hair">
+    <path data-tone="base" fill="#7e7e7f" d="M33 1h1v1h-1zM31 2h1v2h-1zM30 4h1v1h-1zM30 9h1v1h-1zM29 5h1v1h-1zM29 10h1v1h-1zM28 6h1v4h-1zM38 7h1v1h-1zM31 8h3v1h-3zM34 9h1v1h-1zM37 9h1v1h-1zM34 10h3v1h-3z"/>
+    <path data-tone="base" fill="#a2a2a4" d="M34 1h1v1h-1zM32 2h4v1h-4zM32 3h5v1h-5zM31 4h7v1h-7zM30 5h8v1h-8zM29 6h10v1h-10zM29 7h9v1h-9zM29 8h2v1h-2zM34 8h4v1h-4zM29 9h1v1h-1zM35 9h2v1h-2z"/>
+  </g>
+  <g id="body-berrin-holt_shoe" data-part="shoe">
+    <path data-tone="base" fill="#232223" d="M34 58h1v1h-1zM34 59h5v1h-5zM32 60h1v1h-1zM25 61h3v1h-3zM36 61h1v1h-1zM33 62h4v1h-4z"/>
+    <path data-tone="base" fill="#2e2c2e" d="M35 58h3v1h-3zM33 60h2v1h-2zM32 61h4v1h-4z"/>
+  </g>
+  <g id="body-berrin-holt_tie" data-part="tie">
+    <path data-tone="base" fill="#201b31" d="M34 20h1v2h-1z"/>
+    <path data-tone="base" fill="#4e3c30" d="M35 21h1v1h-1z"/>
+  </g>
+  <g id="body-berrin-holt_trousers" data-part="trousers">
+    <path data-tone="base" fill="#232223" d="M25 52h1v2h-1zM25 58h1v2h-1zM24 54h1v2h-1zM26 56h1v2h-1zM33 57h1v2h-1zM32 59h1v1h-1zM25 60h3v1h-3z"/>
+    <path data-tone="base" fill="#2e2c2e" d="M26 52h2v1h-2zM26 58h2v2h-2zM26 53h6v1h-6zM25 54h3v2h-3zM30 54h3v2h-3zM27 56h2v2h-2zM31 56h3v1h-3zM31 57h2v1h-2zM32 58h1v1h-1z"/>
+  </g>
+  <g id="body-berrin-holt_eye" data-part="eye">
+    <path data-tone="base" fill="#312819" d="M40 8h1v1h-1z"/>
+    <path data-tone="base" fill="#f2efe6" d="M39 8h1v1h-1zM41 8h1v1h-1z"/>
+  </g>
+  <g id="body-berrin-holt_clerk-book" data-part="clerk book">
+    <path data-tone="base" fill="#222020" d="M33 22h7v1h-7zM33 28h7v1h-7zM32 23h1v2h-1zM32 27h1v1h-1zM40 23h1v5h-1z"/>
+    <path data-tone="base" fill="#6c2d22" d="M33 23h1v1h-1zM33 25h1v1h-1z"/>
+    <path data-tone="base" fill="#8a3a2c" d="M34 24h4v2h-4zM34 26h5v1h-5z"/>
+    <path data-tone="base" fill="#ad756b" d="M34 23h5v1h-5z"/>
+    <path data-tone="base" fill="#d9b44a" d="M33 24h1v1h-1zM33 26h1v1h-1z"/>
+    <path data-tone="base" fill="#e0cfa8" d="M33 27h7v1h-7z"/>
+    <path data-tone="base" fill="#efe4c6" d="M39 23h1v1h-1zM39 26h1v1h-1z"/>
+  </g>
+  <g id="body-berrin-holt_hand" data-part="hand">
+    <path data-tone="base" fill="#bf977c" d="M38 25h2v1h-2zM36 29h1v1h-1z"/>
+    <path data-tone="base" fill="#f5c29f" d="M38 24h2v1h-2z"/>
+  </g>
+  <g id="body-berrin-holt_ink-stained-cuff" data-part="ink stained cuff">
+    <path data-tone="base" fill="#2b2118" d="M31 26h1v1h-1z"/>
+    <path data-tone="base" fill="#c9c7c0" d="M32 26h1v1h-1z"/>
+    <path data-tone="base" fill="#f2efe6" d="M31 25h2v1h-2z"/>
+  </g>
+  <g id="body-berrin-holt_ambio-spark" data-part="ambio spark">
+    <path data-tone="base" fill="#ff9a2e" d="M31 21h1v1h-1z"/>
+    <path data-tone="base" fill="#ffd76a" d="M31 20h1v1h-1z"/>
+  </g>
+</g>
+</svg>

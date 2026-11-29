@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 16" width="104" height="64" shape-rendering="crispEdges">
+<g id="ridge">
+<path fill="#222020" d="M10 8h1v1h-1zM8 9h2v1h-2zM16 10h3v1h-3zM2 12h1v1h-1zM23 12h1v1h-1zM1 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM25 14h1v1h-1z"/>
+<path fill="#44573a" d="M13 12h1v1h-1zM10 13h1v1h-1zM17 13h1v1h-1zM7 14h1v1h-1zM21 14h1v1h-1zM4 15h1v1h-1zM11 15h1v1h-1zM18 15h1v1h-1z"/>
+<path fill="#4a5f36" d="M15 10h1v1h-1zM23 13h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h2v1h-2zM6 15h3v1h-3zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h3v1h-3zM19 15h2v1h-2zM22 15h3v1h-3z"/>
+<path fill="#5f7a45" d="M10 10h2v1h-2zM8 11h11v1h-11zM8 12h5v1h-5zM14 12h6v1h-6zM2 13h1v1h-1zM7 13h3v1h-3zM11 13h6v1h-6zM18 13h5v1h-5zM1 14h1v1h-1zM3 14h3v1h-3zM8 14h2v1h-2zM11 14h3v1h-3zM15 14h3v1h-3zM19 14h2v1h-2zM23 14h1v1h-1z"/>
+<path fill="#6b6b70" d="M2 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM22 14h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM21 15h1v1h-1zM25 15h1v1h-1z"/>
+<path fill="#86a543" d="M10 9h1v1h-1zM8 10h2v1h-2zM3 13h1v1h-1z"/>
+</g>
+<g id="beacon-west">
+<path fill="#222020" d="M3 5h5v1h-5zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v6h-1zM7 7h1v6h-1zM4 13h3v1h-3z"/>
+<path fill="#2e2c2e" d="M3 6h1v1h-1zM7 6h1v1h-1zM4 7h3v1h-3z"/>
+<path fill="#6b6b70" d="M6 8h1v3h-1zM6 12h1v1h-1zM5 11h2v1h-2z"/>
+<path fill="#7c4d2b" d="M4 6h1v1h-1zM6 6h1v1h-1z"/>
+<path fill="#8f8f92" d="M5 8h1v3h-1zM5 12h1v1h-1z"/>
+<path fill="#a2a2a4" d="M4 8h1v5h-1z"/>
+<path fill="#a5835a" d="M5 6h1v1h-1z"/>
+</g>
+<g id="beacon-middle">
+<path fill="#222020" d="M11 2h5v1h-5zM10 3h1v1h-1zM16 3h1v1h-1zM11 4h1v6h-1zM15 4h1v6h-1zM12 10h3v1h-3z"/>
+<path fill="#2e2c2e" d="M11 3h1v1h-1zM15 3h1v1h-1zM12 4h3v1h-3z"/>
+<path fill="#6b6b70" d="M14 5h1v3h-1zM14 9h1v1h-1zM13 8h2v1h-2z"/>
+<path fill="#7c4d2b" d="M12 3h1v1h-1zM14 3h1v1h-1z"/>
+<path fill="#8f8f92" d="M13 5h1v3h-1zM13 9h1v1h-1z"/>
+<path fill="#a2a2a4" d="M12 5h1v5h-1z"/>
+<path fill="#a5835a" d="M13 3h1v1h-1z"/>
+</g>
+<g id="beacon-east">
+<path fill="#222020" d="M19 4h5v1h-5zM18 5h1v1h-1zM24 5h1v1h-1zM19 6h1v6h-1zM23 6h1v6h-1zM20 12h3v1h-3z"/>
+<path fill="#2e2c2e" d="M19 5h1v1h-1zM23 5h1v1h-1zM20 6h3v1h-3z"/>
+<path fill="#6b6b70" d="M22 7h1v3h-1zM22 11h1v1h-1zM21 10h2v1h-2z"/>
+<path fill="#7c4d2b" d="M20 5h1v1h-1zM22 5h1v1h-1z"/>
+<path fill="#8f8f92" d="M21 7h1v3h-1zM21 11h1v1h-1z"/>
+<path fill="#a2a2a4" d="M20 7h1v5h-1z"/>
+<path fill="#a5835a" d="M21 5h1v1h-1z"/>
+</g>
+</svg>

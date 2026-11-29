@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" width="96" height="80" shape-rendering="crispEdges">
+<g id="ground">
+<path fill="#aaa865" d="M18 18h5v1h-5zM17 19h2v1h-2z"/>
+</g>
+<g id="weavers-hall">
+<path fill="#222020" d="M4 4h14v1h-14zM3 5h1v2h-1zM18 5h1v3h-1zM16 6h1v1h-1zM2 7h1v1h-1zM2 9h1v3h-1zM15 7h1v1h-1zM1 8h1v1h-1z"/>
+<path fill="#4a5b75" d="M2 8h13v1h-13z"/>
+<path fill="#5a6f8f" d="M4 6h12v1h-12zM3 7h12v1h-12z"/>
+<path fill="#8292aa" d="M4 5h13v1h-13z"/>
+<path fill="#aca48f" d="M17 5h1v2h-1zM16 7h2v1h-2zM15 8h4v1h-4z"/>
+<path fill="#bfb69e" d="M15 9h4v1h-4zM15 10h2v1h-2zM15 11h1v1h-1z"/>
+<path fill="#efe4c6" d="M3 9h12v1h-12zM3 10h1v2h-1zM5 10h2v2h-2zM8 10h2v2h-2zM11 10h2v2h-2zM14 10h1v2h-1zM8 12h1v1h-1z"/>
+</g>
+<g id="drying-cloth">
+<path fill="#5a6f8f" d="M21 6h1v3h-1z"/>
+<path fill="#8a3a2c" d="M20 6h1v4h-1z"/>
+<path fill="#8c6a45" d="M19 6h1v4h-1zM23 6h1v4h-1z"/>
+<path fill="#a5835a" d="M19 5h5v1h-5z"/>
+<path fill="#d9b44a" d="M22 6h1v4h-1z"/>
+</g>
+<g id="house-right">
+<path fill="#222020" d="M17 10h5v1h-5zM23 10h1v1h-1zM23 12h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM15 12h1v1h-1zM21 12h1v1h-1zM18 17h6v1h-6z"/>
+<path fill="#58667e" d="M18 13h3v1h-3z"/>
+<path fill="#6b7d9a" d="M17 12h4v1h-4z"/>
+<path fill="#8f9cb2" d="M17 11h5v1h-5z"/>
+<path fill="#aca48f" d="M23 11h1v1h-1zM22 12h1v1h-1zM21 13h3v1h-3z"/>
+<path fill="#bfb69e" d="M21 14h3v3h-3z"/>
+<path fill="#efe4c6" d="M17 14h4v1h-4zM19 15h2v1h-2zM18 16h2v1h-2z"/>
+</g>
+<g id="house-left">
+<path fill="#222020" d="M2 12h6v1h-6zM9 12h1v1h-1zM1 13h1v1h-1zM8 13h1v1h-1zM0 14h1v1h-1zM0 16h1v3h-1zM7 14h1v1h-1zM1 19h8v1h-8z"/>
+<path fill="#4a5b75" d="M0 15h7v1h-7z"/>
+<path fill="#5a6f8f" d="M1 14h6v1h-6z"/>
+<path fill="#8292aa" d="M2 13h6v1h-6z"/>
+<path fill="#bfb69e" d="M7 16h1v3h-1z"/>
+<path fill="#efe4c6" d="M1 16h6v1h-6zM1 17h1v2h-1zM3 17h1v1h-1zM5 17h1v1h-1zM3 18h4v1h-4z"/>
+</g>
+<g id="house-front">
+<path fill="#222020" d="M10 12h5v1h-5zM16 12h1v1h-1zM16 14h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM17 15h1v4h-1zM8 14h1v1h-1zM8 16h1v3h-1zM14 14h1v1h-1zM7 15h1v1h-1zM9 19h8v1h-8z"/>
+<path fill="#5f6e84" d="M8 15h6v1h-6z"/>
+<path fill="#7486a1" d="M9 14h5v1h-5z"/>
+<path fill="#95a3b8" d="M10 13h5v1h-5z"/>
+<path fill="#a3987f" d="M16 13h1v1h-1zM15 14h1v1h-1zM14 15h3v1h-3z"/>
+<path fill="#b6a98e" d="M14 16h3v3h-3z"/>
+<path fill="#e3d3b1" d="M9 16h5v1h-5zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v2h-1zM9 18h3v1h-3z"/>
+</g>
+<g id="loom-windows">
+<path fill="#f5d26b" d="M4 10h1v2h-1zM7 10h1v2h-1zM13 10h1v2h-1zM10 11h1v1h-1z"/>
+<path fill="#fff1b0" d="M10 10h1v1h-1z"/>
+</g>
+<g id="orb-windows">
+<path fill="#f5d26b" d="M18 15h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1z"/>
+<path fill="#fff1b0" d="M4 17h1v1h-1z"/>
+</g>
+<g id="doors">
+<path fill="#312819" d="M20 16h1v1h-1zM2 17h1v2h-1zM12 17h1v2h-1z"/>
+</g>
+</svg>

@@ -1,0 +1,89 @@
+{
+ "size": [
+  400,
+  180
+ ],
+ "details": false,
+ "places_note": "anchor points for elements generated separately (no icons drawn on the neutral map)",
+ "note": "1 screen high, 1.25 screens wide (screen = 320x180 map window)",
+ "west_power": "ameron",
+ "east_power": "qinara",
+ "zones": {
+  "franiona": 2851,
+  "hartmark": 2881,
+  "lowmere": 8554
+ },
+ "places": {
+  "hartmark-town": {
+   "x": 196,
+   "y": 80,
+   "kind": "town"
+  },
+  "franiona-town": {
+   "x": 156,
+   "y": 98,
+   "kind": "town"
+  },
+  "lowmere-town": {
+   "x": 254,
+   "y": 74,
+   "kind": "town"
+  },
+  "academy-of-lutes": {
+   "x": 264,
+   "y": 66,
+   "kind": "academy"
+  },
+  "greywood": {
+   "x": 215,
+   "y": 79,
+   "kind": "forest",
+   "note": "forest area, no icon"
+  },
+  "harbour-west": {
+   "x": 145,
+   "y": 83,
+   "kind": "harbour"
+  },
+  "harbour-north": {
+   "x": 232,
+   "y": 52,
+   "kind": "harbour"
+  },
+  "harbour-south": {
+   "x": 238,
+   "y": 126,
+   "kind": "harbour"
+  },
+  "bridge": {
+   "x": 226,
+   "y": 96,
+   "kind": "bridge"
+  },
+  "marches-watch": {
+   "x": 296,
+   "y": 66,
+   "kind": "watch"
+  },
+  "stables": {
+   "x": 186,
+   "y": 86,
+   "kind": "stables"
+  },
+  "windmills": {
+   "x": 138,
+   "y": 120,
+   "kind": "windmills"
+  },
+  "ameron-port": {
+   "x": 60,
+   "y": 66,
+   "kind": "ameron"
+  },
+  "qinara-port": {
+   "x": 342,
+   "y": 90,
+   "kind": "qinara"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 14" width="32" height="56" shape-rendering="crispEdges">
+<g id="cloth">
+<path fill="#222020" d="M7 2h1v8h-1zM4 9h1v1h-1zM2 10h2v1h-2zM5 10h2v1h-2z"/>
+<path fill="#465770" d="M6 3h1v1h-1zM6 5h1v4h-1zM4 8h1v1h-1zM2 9h2v1h-2zM5 9h2v1h-2z"/>
+<path fill="#5a6f8f" d="M2 3h4v2h-4zM2 5h2v1h-2zM2 6h1v2h-1zM5 7h1v2h-1zM3 8h1v1h-1z"/>
+</g>
+<g id="trim">
+<path fill="#bab29a" d="M6 2h1v1h-1z"/>
+<path fill="#efe4c6" d="M2 2h4v1h-4z"/>
+</g>
+<g id="emblem">
+<path fill="#7c4d2b" d="M4 6h1v1h-1z"/>
+<path fill="#efe4c6" d="M6 4h1v1h-1zM4 5h2v1h-2zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h2v1h-2zM2 8h1v1h-1z"/>
+</g>
+<g id="pole">
+<path fill="#4e3c30" d="M1 2h1v11h-1z"/>
+</g>
+<g id="crossbar">
+<path fill="#4e3c30" d="M1 1h6v1h-6z"/>
+</g>
+<g id="finial">
+<path fill="#efe4c6" d="M1 0h1v1h-1zM7 1h1v1h-1z"/>
+</g>
+<g id="base">
+<path fill="#4a4a50" d="M1 13h2v1h-2z"/>
+<path fill="#6b6b70" d="M0 13h1v1h-1z"/>
+</g>
+</svg>

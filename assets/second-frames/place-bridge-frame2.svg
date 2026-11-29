@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 10" width="88" height="40" shape-rendering="crispEdges">
+<g id="water">
+<path fill="#1f4f63" d="M6 9h8v1h-8zM15 9h1v1h-1z"/>
+<path fill="#2e7088" d="M8 8h2v1h-2zM11 8h4v1h-4zM14 9h1v1h-1z"/>
+<path fill="#4f9bb0" d="M7 8h1v1h-1z"/>
+<path fill="#9fd1e0" d="M10 8h1v1h-1z"/>
+</g>
+<g id="stone-bridge">
+<path fill="#222020" d="M4 3h2v1h-2zM7 3h3v1h-3zM11 3h3v1h-3zM15 3h3v1h-3zM1 4h3v1h-3zM18 4h3v1h-3zM0 5h1v1h-1zM0 7h1v3h-1zM21 5h1v1h-1zM21 7h1v3h-1zM1 6h1v1h-1zM20 6h1v1h-1zM6 8h1v1h-1zM15 8h1v1h-1zM5 9h1v1h-1zM16 9h1v1h-1z"/>
+<path fill="#6b6b70" d="M3 6h1v1h-1zM6 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1z"/>
+<path fill="#707072" d="M17 4h1v1h-1zM1 5h1v1h-1zM20 5h1v1h-1zM20 7h1v2h-1zM7 6h8v1h-8zM19 6h1v1h-1zM6 7h1v1h-1zM15 7h1v1h-1zM5 8h1v1h-1zM16 8h1v1h-1zM1 9h4v1h-4zM17 9h4v1h-4z"/>
+<path fill="#8f8f92" d="M2 5h1v1h-1zM4 5h16v1h-16zM4 6h2v1h-2zM16 6h2v1h-2zM1 7h5v1h-5zM16 7h4v1h-4zM1 8h4v1h-4zM17 8h3v1h-3z"/>
+<path fill="#c9c7c0" d="M4 4h13v1h-13zM3 5h1v1h-1zM2 6h1v1h-1z"/>
+</g>
+<g id="arch-shadow">
+<path fill="#1f4f63" d="M7 7h8v1h-8z"/>
+</g>
+<g id="banner-hartmark">
+<path fill="#4e3c30" d="M6 0h1v4h-1z"/>
+<path fill="#6c2d22" d="M8 1h1v1h-1z"/>
+<path fill="#8a3a2c" d="M8 0h1v1h-1zM7 1h1v2h-1zM9 1h1v1h-1z"/>
+<path fill="#d9b44a" d="M7 0h1v1h-1z"/>
+</g>
+<g id="banner-franiona">
+<path fill="#4e3c30" d="M10 0h1v4h-1z"/>
+<path fill="#5f7a45" d="M11 0h1v1h-1z"/>
+<path fill="#a98c3a" d="M12 1h1v1h-1z"/>
+<path fill="#d9b44a" d="M12 0h1v1h-1zM11 1h1v2h-1zM13 1h1v1h-1z"/>
+</g>
+<g id="banner-lowmere">
+<path fill="#465770" d="M16 1h1v1h-1z"/>
+<path fill="#4e3c30" d="M14 0h1v4h-1z"/>
+<path fill="#5a6f8f" d="M16 0h1v1h-1zM15 1h1v2h-1zM17 1h1v1h-1z"/>
+<path fill="#efe4c6" d="M15 0h1v1h-1z"/>
+</g>
+</svg>

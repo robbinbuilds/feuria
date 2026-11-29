@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192" shape-rendering="crispEdges">
+<g id="outline">
+<path fill="#222020" d="M5 20h1v1h-1zM7 20h1v1h-1zM7 27h1v3h-1zM40 20h3v1h-3zM4 21h1v3h-1zM6 21h1v1h-1zM6 25h1v2h-1zM43 21h1v3h-1zM5 24h2v1h-2zM41 24h2v1h-2zM41 25h1v1h-1zM40 26h1v3h-1zM39 29h1v2h-1zM8 30h1v1h-1zM9 31h1v2h-1zM9 39h1v3h-1zM38 31h1v1h-1zM38 38h1v4h-1zM37 32h1v1h-1zM37 35h1v3h-1zM37 42h1v1h-1zM10 33h2v1h-2zM36 33h1v2h-1zM11 34h1v2h-1zM13 35h1v1h-1zM13 37h1v1h-1zM34 35h1v3h-1zM10 36h1v3h-1zM10 42h1v1h-1zM13 36h3v1h-3zM32 36h1v1h-1zM16 37h1v1h-1zM16 39h1v1h-1zM31 37h1v1h-1zM12 38h1v2h-1zM12 41h1v1h-1zM17 38h2v1h-2zM17 41h2v1h-2zM29 38h2v1h-2zM29 41h2v1h-2zM35 38h1v2h-1zM21 39h6v1h-6zM31 39h2v1h-2zM31 42h2v1h-2zM12 40h4v1h-4zM19 40h2v1h-2zM27 40h2v1h-2zM33 40h3v1h-3zM15 42h2v1h-2zM11 43h4v1h-4zM33 43h4v1h-4z"/>
+<path fill="#343336" d="M20 6h8v1h-8zM17 7h3v1h-3zM28 7h3v1h-3zM16 8h1v1h-1zM31 8h1v1h-1zM14 9h2v1h-2zM32 9h2v1h-2zM13 10h1v1h-1zM34 10h1v1h-1zM12 11h1v1h-1zM35 11h1v1h-1zM11 12h1v1h-1zM36 12h1v1h-1zM10 13h1v2h-1zM37 13h1v2h-1zM9 15h1v1h-1zM38 15h1v1h-1zM8 16h1v3h-1zM39 16h1v3h-1zM7 19h1v1h-1zM40 19h1v1h-1zM33 36h1v1h-1z"/>
+</g>
+<g id="cradle-base">
+<path fill="#2e2c2e" d="M35 32h1v3h-1zM13 33h1v2h-1zM12 35h1v3h-1zM36 35h1v2h-1zM21 37h1v1h-1zM35 37h2v1h-2zM11 38h1v3h-1zM21 38h6v1h-6zM28 38h1v1h-1zM37 38h1v4h-1zM19 39h2v1h-2zM27 39h2v1h-2zM30 39h1v1h-1zM17 40h2v1h-2zM29 40h2v1h-2zM32 40h1v1h-1zM10 41h2v1h-2zM15 41h2v1h-2zM31 41h2v1h-2zM11 42h4v1h-4zM33 42h4v1h-4z"/>
+<path fill="#4a4a50" d="M12 33h1v2h-1zM35 35h1v2h-1zM11 36h1v2h-1zM19 38h2v1h-2zM27 38h1v1h-1zM36 38h1v3h-1zM10 39h1v2h-1zM17 39h2v1h-2zM29 39h1v1h-1zM16 40h1v1h-1zM31 40h1v1h-1zM13 41h2v1h-2zM33 41h4v1h-4z"/>
+</g>
+<g id="cradle-support">
+<path fill="#2e2c2e" d="M7 23h1v3h-1zM40 23h1v3h-1zM7 26h2v1h-2zM39 26h1v3h-1zM8 27h1v2h-1zM8 29h2v1h-2zM38 29h1v2h-1zM9 30h1v1h-1zM10 31h1v1h-1zM37 31h1v1h-1zM10 32h2v1h-2zM36 32h1v1h-1z"/>
+<path fill="#4a4a50" d="M38 28h1v1h-1zM37 30h1v1h-1z"/>
+</g>
+<g id="glass-sphere">
+<path fill="#605e5e" d="M39 19h1v5h-1zM38 24h2v2h-2zM38 26h1v1h-1zM37 27h2v1h-2zM37 28h1v1h-1zM35 30h1v1h-1zM36 31h1v1h-1zM33 35h1v1h-1zM28 36h1v1h-1zM25 37h2v1h-2zM29 37h2v1h-2z"/>
+<path fill="#716c62" d="M36 13h1v2h-1zM37 15h1v1h-1zM37 16h2v6h-2zM36 22h3v2h-3zM36 24h2v1h-2zM35 25h3v2h-3zM34 27h3v2h-3zM33 29h3v1h-3zM32 30h2v1h-2zM31 31h3v1h-3zM30 32h3v1h-3zM28 33h4v1h-4zM26 34h5v1h-5zM23 35h7v1h-7zM19 36h9v1h-9zM17 37h1v1h-1zM22 37h3v1h-3z"/>
+<path fill="#8a8478" d="M20 7h8v1h-8zM17 8h14v1h-14zM16 9h16v1h-16zM14 10h3v1h-3zM14 15h3v1h-3zM19 10h15v1h-15zM13 11h3v1h-3zM19 11h16v1h-16zM12 12h3v1h-3zM17 12h19v1h-19zM11 13h3v1h-3zM16 13h20v1h-20zM11 14h2v1h-2zM11 31h2v1h-2zM15 14h21v1h-21zM10 15h2v1h-2zM19 15h18v1h-18zM9 16h2v2h-2zM13 16h4v1h-4zM18 16h19v1h-19zM13 17h24v1h-24zM9 18h28v1h-28zM8 19h14v1h-14zM8 25h14v1h-14zM25 19h12v1h-12zM8 20h13v1h-13zM8 24h13v1h-13zM26 20h11v1h-11zM8 21h12v3h-12zM27 21h10v1h-10zM27 22h9v2h-9zM26 24h10v1h-10zM25 25h10v1h-10zM9 26h26v1h-26zM9 27h25v2h-25zM10 29h23v1h-23zM10 30h22v1h-22zM14 31h17v1h-17zM12 32h1v1h-1zM15 32h15v1h-15zM15 33h13v1h-13zM16 34h10v1h-10zM17 35h6v1h-6z"/>
+</g>
+<g id="last-ember">
+<path fill="#9f9475" d="M22 19h3v1h-3zM22 25h3v1h-3zM21 20h1v1h-1zM21 24h1v1h-1zM25 20h1v1h-1zM25 24h1v1h-1zM20 21h1v3h-1zM26 21h1v3h-1z"/>
+<path fill="#b3955c" d="M22 20h3v1h-3zM22 24h3v1h-3zM21 21h2v1h-2zM21 23h2v1h-2zM24 21h2v1h-2zM24 23h2v1h-2zM21 22h1v1h-1zM25 22h1v1h-1z"/>
+<path fill="#e6a93a" d="M23 21h1v1h-1zM22 22h1v1h-1z"/>
+<path fill="#eb9232" d="M24 22h1v1h-1zM23 23h1v1h-1z"/>
+<path fill="#eec055" d="M23 22h1v1h-1z"/>
+</g>
+<g id="glass-shine">
+<path fill="#8c8882" d="M36 29h2v1h-2zM36 30h1v1h-1zM35 31h1v1h-1z"/>
+<path fill="#c9c7c0" d="M17 10h2v1h-2zM17 15h2v1h-2zM16 11h3v1h-3zM15 12h2v1h-2zM14 13h2v1h-2zM13 14h2v1h-2zM12 15h2v1h-2zM11 16h2v2h-2zM17 16h1v1h-1z"/>
+</g>
+<g id="cradle-side-arm">
+<path fill="#2e2c2e" d="M40 21h1v2h-1z"/>
+<path fill="#4a4a50" d="M7 21h1v2h-1z"/>
+</g>
+<g id="cradle-knob">
+<path fill="#2e2c2e" d="M5 21h1v1h-1zM42 21h1v2h-1zM6 22h1v1h-1zM5 23h2v1h-2zM41 23h2v1h-2z"/>
+<path fill="#4a4a50" d="M41 21h1v2h-1zM5 22h1v1h-1z"/>
+</g>
+<g id="cradle-bowl">
+<path fill="#2e2c2e" d="M13 31h1v1h-1zM13 32h2v1h-2zM14 33h1v1h-1zM34 33h1v1h-1zM14 34h2v1h-2zM33 34h2v1h-2zM15 35h2v1h-2zM32 35h1v1h-1zM16 36h3v1h-3zM31 36h1v1h-1zM18 37h3v1h-3z"/>
+</g>
+<g id="cradle-prong">
+<path fill="#2e2c2e" d="M34 30h1v3h-1zM33 33h1v1h-1zM32 34h1v1h-1zM14 35h1v1h-1zM31 35h1v1h-1zM29 36h2v1h-2zM27 37h2v1h-2z"/>
+<path fill="#4a4a50" d="M33 32h1v1h-1zM32 33h1v1h-1zM31 34h1v1h-1zM30 35h1v1h-1z"/>
+</g>
+</svg>
