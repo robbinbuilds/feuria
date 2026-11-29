@@ -13,7 +13,7 @@ import { rowsFor } from '../data/telemetry.ts';
 import { STATE_SPOT } from '../art/scene.ts';
 import { drawMap } from './mapview.ts';
 import { names } from '../names.ts';
-import { isMuted, music, sfx, toggleMuted } from './sound.ts';
+import { isMuted, music, narrator, sfx, toggleMuted } from './sound.ts';
 
 const YEARS_PLAYABLE = 4;
 
@@ -513,9 +513,16 @@ function writeEdition(id: string, now: GameState, body: { year: number; season: 
   if (useSamples) return;
   const inWords = E.WORLD_PARAMS.map((p) => { const side = E.zoneOf(config, p, now.params[p]); return side ? `${P[p]} is too ${side}. ${STANDING[`${p}:${side}`]}` : `${P[p]} is in balance.`; });
   // The paper is shown once, finished: the written edition when it arrives, or the plain one if it does not come in time.
+  let settled = false; // the text is settled once: by the generator, or by the clock
   const done = (text?: object) => {
-    if (edition?.id !== id || !edition.printing) return;
-    edition = { ...edition, ...(text ?? {}), written: text ? 'generator' : 'template', printing: false };
+    if (settled || edition?.id !== id || !edition.printing) return;
+    settled = true;
+    // The paper is held on the press a moment longer, until the narrator has its headline ready (five seconds at most),
+    // so the voice starts as the paper opens and not halfway through reading it.
+    const told = { ...edition, ...(text ?? {}), written: text ? 'generator' : 'template' };
+    edition = { ...told, printing: true };
+    const open = () => { if (edition?.id !== id || !edition.printing) return; edition = { ...edition, printing: false }; if (overlay === 'paper') render(); };
+    void Promise.race([narrator.prepare(told.headline, 'headline'), new Promise((r) => setTimeout(r, 5000))]).then(open);
     // No picture of Teo's fits this edition: the engraver draws one for the lead story. It is added to the page when it is done.
     const what = (text as { picture?: string } | undefined)?.picture;
     if (what && !edition.images.some((n) => hasArt(n))) {
@@ -1035,8 +1042,24 @@ function moodNow(): 'calm' | 'tense' {
   if (screen !== 'play' && screen !== 'scene') return 'calm';
   return state.crises.some((c) => c.status === 'active') || E.redZones(state).length > 0 || E.nearRed(state).length >= 3 ? 'tense' : 'calm';
 }
+// The narrator speaks twice: the briefing, and the headline of each newspaper as it is opened. Nothing else, to keep the cost down.
+const BRIEFING_WORDS = briefing.paragraphs.join(' ');
+let briefingTold: 'no' | 'trying' | 'yes' = 'no';
+let headlineSaid = '';
+function tellBriefing(): void {
+  if (briefingTold !== 'no' || screen !== 'briefing') return;
+  briefingTold = 'trying';
+  void narrator.say(BRIEFING_WORDS, 'briefing').then((ok) => { briefingTold = ok ? 'yes' : 'no'; if (screen === 'briefing') render(); else if (!headlineSaid) narrator.stop(); }); // the player has moved on: the telling stops
+}
+function narrate(): void {
+  if (screen !== 'briefing' && briefingTold !== 'no' && !headlineSaid && narrator.speaking()) { narrator.stop(); } // the story goes on: the briefing stops
+  // a newspaper that is open and finished: its headline is read out, once
+  const open = overlay === 'paper' && edition && !edition.printing ? `e:${edition.id}:${edition.headline}` : screen === 'ended' && paper ? `p:${paper.headline}` : '';
+  if (open && open !== headlineSaid) { headlineSaid = open; void narrator.say(open.startsWith('e:') ? edition!.headline : paper!.headline, 'headline'); }
+}
 function render(): void {
   music.set(moodNow());
+  narrate();
   const app = document.getElementById('app')!;
   if (screen === 'ended' || screen === 'yearDone') {
     const e = state.ended;
@@ -1068,7 +1091,7 @@ function render(): void {
   }
   let scroll = '';
   if (screen === 'briefing') scroll = `${img('ui-title', 'title')}${hasArt('ui-title') ? '' : `<h1>${esc(briefing.title)}</h1>`}${briefing.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
-      <div class="actions"><button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
+      <div class="actions">${briefingTold === 'yes' ? '' : `<button class="link" data-tell title="Hear the briefing told">▶ Hear it told</button> `}<button class="primary" data-start>${esc(briefing.accept)} →</button></div>`;
   else if (screen === 'loading') scroll = `<h1>The year turns…</h1><p class="muted">The story of this year is being written from everything that happened before it. Time stands still while you wait.</p>`;
   else if (screen === 'scene') {
     const intro = state.content!.intro ?? { title: `Year ${state.year}`, paragraphs: ['A new year begins.'] };
@@ -1102,6 +1125,7 @@ document.addEventListener('click', (ev) => {
   const el = (ev.target as HTMLElement).closest('[data-lore],[data-mute],[data-start],[data-go],[data-act],[data-select],[data-overlay]') as HTMLButtonElement | null;
   if (!el || el.disabled) return;
   if (el.hasAttribute('data-mute')) { toggleMuted(); return render(); }
+  if (el.hasAttribute('data-tell')) { briefingTold = 'no'; tellBriefing(); return; }
   if (el.dataset.lore) { loreKey = el.dataset.lore; overlay = 'lore'; sfx.paper(); return render(); }
   if (el.hasAttribute('data-start')) { sfx.click(); start(); }
   else if (el.hasAttribute('data-go')) { sfx.click(); screen = 'play'; render(); }
@@ -1134,6 +1158,9 @@ setInterval(() => {
 
 fit();
 void requestYear(state); // start writing year 1 while the player reads the briefing
+narrator.prepare(BRIEFING_WORDS, 'briefing'); // and have the narrator's recording ready
+// A browser lets sound start only after a click: the first click anywhere on the briefing starts the telling.
+document.addEventListener('pointerdown', () => { if (screen === 'briefing') tellBriefing(); }, { once: false });
 // The list of pictures comes first, so the first thing drawn is already the real art and not its stand-ins.
 let drawn = false;
 const first = () => { if (!drawn) { drawn = true; render(); } };

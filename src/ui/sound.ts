@@ -140,7 +140,7 @@ function fade(): void {
     for (const m of ['calm', 'tense'] as Mood[]) {
       const a = players[m];
       if (!a) continue;
-      const target = !muted && m === mood ? MUSIC_VOLUME : 0;
+      const target = !muted && m === mood ? (ducked ? DUCKED : MUSIC_VOLUME) : 0;
       const next = a.volume + Math.sign(target - a.volume) * Math.min(Math.abs(target - a.volume), MUSIC_VOLUME * step);
       a.volume = Math.max(0, Math.min(1, next));
       if (Math.abs(a.volume - target) > 0.001) moving = true;
@@ -163,11 +163,46 @@ export const music = {
   mood: () => mood,
 };
 
+// ---------- the narrator: one voice, used for the briefing and for the headline of each newspaper ----------
+const VOICE_VOLUME = 0.95;
+const DUCKED = 0.07; // the music steps back while the narrator speaks
+const recordings = new Map<string, Promise<string | null>>(); // text -> a link to its recording, asked for once
+let speaking: HTMLAudioElement | null = null;
+let ducked = false;
+function recording(text: string, kind: 'briefing' | 'headline'): Promise<string | null> {
+  if (typeof Audio === 'undefined' || typeof fetch === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return Promise.resolve(null); // nothing to play it with: nothing is asked for
+  if (!recordings.has(text)) recordings.set(text, fetch('/api/voice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, kind }) })
+    .then((r) => (r.ok ? r.blob() : null)).then((b) => (b ? URL.createObjectURL(b) : null)).catch(() => null));
+  return recordings.get(text)!;
+}
+function duck(on: boolean): void {
+  ducked = on;
+  for (const m of ['calm', 'tense'] as Mood[]) { const a = players[m]; if (a && !a.paused && m === mood && !muted) a.volume = on ? DUCKED : MUSIC_VOLUME; }
+}
+export const narrator = {
+  /** Asks for a recording ahead of time, so it is there when it is wanted. */
+  prepare(text: string, kind: 'briefing' | 'headline'): Promise<unknown> { return text && !muted ? recording(text, kind) : Promise.resolve(null); },
+  /** Speaks the words, in place of whatever the narrator was saying. Returns whether sound actually started. */
+  async say(text: string, kind: 'briefing' | 'headline'): Promise<boolean> {
+    const link = await recording(text, kind);
+    if (!link || muted || typeof Audio === 'undefined') return false;
+    narrator.stop();
+    const a = new Audio(link);
+    a.volume = VOICE_VOLUME;
+    speaking = a;
+    a.onended = () => { if (speaking === a) { speaking = null; duck(false); } };
+    try { await a.play(); duck(true); return true; } catch { if (speaking === a) speaking = null; return false; } // not allowed before the first click
+  },
+  stop(): void { if (speaking) { speaking.pause(); speaking = null; } duck(false); },
+  speaking: () => !!speaking,
+};
+
 export const isMuted = () => muted;
 export function toggleMuted(): boolean {
   muted = !muted;
   try { localStorage.setItem('feuria-muted', muted ? '1' : '0'); } catch { /* no storage */ }
   if (!muted) sfx.click();
+  if (muted) narrator.stop();
   if (mood) { const a = player(mood); if (a && !muted && a.paused) void a.play().catch(() => {}); fade(); } // the music follows the same switch
   return muted;
 }

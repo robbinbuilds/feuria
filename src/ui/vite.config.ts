@@ -16,6 +16,24 @@ function generator(): Plugin {
           res.setHeader('Content-Type', 'application/json');
           return res.end(JSON.stringify(checkAll()));
         }
+        if (req.method === 'POST' && req.url === '/api/voice') {
+          // Gradium: the briefing and the headlines, spoken. The recording is sent as sound; an error as a short text with status 503.
+          let raw = '';
+          for await (const chunk of req) raw += chunk;
+          try {
+            const input = JSON.parse(raw || '{}');
+            const { speak } = await import('../gen/voice.ts');
+            const { realNames } = await import('../gen/scenario.ts');
+            const text = String(input.text ?? '');
+            if (realNames(text).length) throw new Error('not spoken: a real-world name');
+            const { audio } = await speak(text, input.kind === 'briefing' ? 'briefing' : 'headline');
+            res.setHeader('Content-Type', 'audio/wav');
+            return res.end(audio);
+          } catch (err) {
+            res.statusCode = 503;
+            return res.end((err as Error).message.slice(0, 200));
+          }
+        }
         if (req.method === 'POST' && (req.url === '/api/log' || req.url === '/api/stats')) {
           // ClickHouse: every step of a game is written down, and the page asks it what earlier games did.
           let raw = '';
