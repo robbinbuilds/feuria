@@ -116,6 +116,10 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 - **Claude Code** as the coding assistant throughout.
 - Fonts: Cormorant Garamond and PT Sans Caption, from Google Fonts.
 
+## Licence
+
+The code and the generated art are under the [MIT licence](LICENSE). Three things are not: the photograph of the makers, the two music tracks, and the PDF documents in `docs/`.
+
 ## Team
 
 Robbin and Teo. Teo made the art, the art pipeline and the interface pass.
