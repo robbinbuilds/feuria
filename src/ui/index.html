@@ -447,6 +447,11 @@ button.mapname:hover { background:rgba(46,36,25,.55); text-decoration:none; }
 @media (prefers-reduced-motion: reduce) { .logo img { animation:none; } .logo img:first-child { visibility:visible; } }
 /* with the own-answer row under them, the two answers are a little lower: their words a size smaller so what they move still fits */
 .cmd.tall.three { gap:0; } .cmd.tall.three > span:first-child { font-size:calc(var(--s)*4.3px); line-height:1.05; -webkit-line-clamp:2; } .cmd.tall.three .fx { font-size:calc(var(--s)*3.8px); line-height:1.1; }
+/* The button bar of a scroll: it is the scroll's own bottom edge. The scroll has no padding under it, the bar carries that padding itself,
+   and it has exactly the paper's colour, so nothing shows through or below it and there is no visible band. */
+.scrolltext, .scroll.drawn .scrolltext { padding-bottom:0; }
+.scrolltext > :last-child:not(.actions) { margin-bottom:var(--pad); }
+.scrolltext .actions { position:sticky; bottom:0; margin:var(--gap) calc(var(--padx) * -1) 0; padding:calc(var(--gap)*1.5) var(--padx) var(--pad); background:#efe4c6; box-shadow:0 calc(var(--gap) * -2) calc(var(--gap) * 2) calc(var(--gap) * -0.5) #efe4c6; z-index:3; }
 </style>
 </head>
 <body>
