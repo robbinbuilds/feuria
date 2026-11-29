@@ -68,7 +68,7 @@ All calls are made by the local server (`src/ui/vite.config.ts`, a Vite plugin).
 - **Use during play:** Gemini names one object; the description passes the word checks; Espresso draws it; the game's converter turns it into pixel art.
 - **The converter** (written for the game, no dependencies): reads each path and cuts curves into straight pieces; fits the drawing into the target grid; samples nine points per pixel and takes the shape on top; snaps each colour to the shared 85-colour palette; limits a map piece to six colours and removes lone pixels; adds the outline; writes whole-pixel rectangles. An ink mode with ordered dither is used for the newspaper.
 - **Limits handled:** one request at a time, about a second apart, retries on "too many requests" and gateway errors; a drawing takes 35 to 60 seconds, so nothing waits for it; every drawing is cached by its description in `art-cache/`.
-- **The art set** (370 pictures in `src/ui/public/art/`) was made before play with the same model and Teo's own converter, which keeps Espresso's named parts as layers. See `assets/feuria_art/STYLE.md` and frame 9 of `/logic.html`.
+- **The art set** (372 pictures in `src/ui/public/art/`) was made before play with the same model and our own converter, which keeps Espresso's named parts as layers. See `assets/feuria_art/STYLE.md` and frame 9 of `/logic.html`.
 
 ### ClickHouse Cloud (`src/gen/clickhouse.ts`, `src/data/telemetry.ts`, `src/sim/load.ts`)
 

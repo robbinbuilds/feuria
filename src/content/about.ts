@@ -18,7 +18,7 @@ export const about = {
       `It is not a forecast. It is a way to think: to feel that standing still is also a choice, that every sensible decision sends a bill later, and that ambition is costly, risky, and the only thing that turns the tide.`,
     ] },
     { head: 'What is underneath', paragraphs: [
-      `A rules engine decides every number; the AI only ever writes words and can never change an outcome. Text is written by Google Gemini, drawings by F13 Espresso, the voice by Gradium, and every step of every game is recorded in ClickHouse, which is how the game can tell you what others chose. The art was made by Teo with the same drawing model and his own pixel converter.`,
+      `A rules engine decides every number; the AI only ever writes words and can never change an outcome. Text is written by Google Gemini, drawings by F13 Espresso, the voice by Gradium, and every step of every game is recorded in ClickHouse, which is how the game can tell you what others chose. The art was made with the same drawing model and our own pixel converter.`,
       `The code, the research behind the letters and a full technical explanation are public: github.com/robbinbuilds/feuria.`,
     ] },
   ],

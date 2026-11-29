@@ -89,7 +89,7 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 - **Free-text answers, refereed.** The player's own words are read into the fixed table by Gemini and then judged by an engine rule: an answer may not give more than it costs.
 - **Consequences written now, arriving later.** A generated event is planted in the engine and returns as an urgent letter that names the old decision.
 - **A world drawn while you play.** F13 Espresso draws one object as vectors; the game's own converter turns it into pixel art in the game's palette and places it on the map.
-- **An art set made the same way.** 372 layered SVG pictures, drawn by Espresso and by code and converted by Teo's pipeline (see [his notes](assets/feuria_art/STYLE.md)).
+- **An art set made the same way.** 372 layered SVG pictures, drawn by Espresso and by code and converted by our art pipeline (see [the style notes](assets/feuria_art/STYLE.md)).
 - **Every game recorded in ClickHouse.** One row per step; two materialized views answer "what did earlier games choose?" in about 5 ms while you play; the logic page shows 10,000 simulated games live.
 - **A narrator and adaptive music.** Gradium speaks the briefing and each headline; two tracks fade into each other with the state of the world; the sound effects are made in the browser.
 
@@ -120,7 +120,7 @@ The short version; the long one is in [docs/TECHNICAL.md](docs/TECHNICAL.md) and
 | `src/data/` | what is recorded about a game |
 | `src/art/` | which pictures exist and where each piece stands on the map |
 | `src/ui/` | the page, the logic canvas, the art check page, and the local server's endpoints |
-| `assets/` | Teo's art deliveries and his tools |
+| `assets/` | the art deliveries and the tools that made them |
 | `art-cache/`, `voice-cache/` | drawings and recordings made so far, kept so they are never made twice |
 | `docs/` | the technical document, hosting, the game design and its decision map, the research behind the letters |
 
